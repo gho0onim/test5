@@ -1,0 +1,2372 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>ملك التسويق للموبايل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root{
+    --bg:#08080d; --panel:#12121a; --panel2:#171724; --line:#2b2b3a;
+    --gold:#f5c518; --gold2:#ffdf6b; --gold-deep:#b8860b;
+    --ink:#f7f3e8; --muted:#a7a3b8; --good:#37d67a; --bad:#ff5d5d;
+    --radius:18px;
+  }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:"Cairo",system-ui,sans-serif; background:var(--bg); color:var(--ink);
+    min-height:100dvh; overflow-x:hidden;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button,input,select,textarea{ font-family:inherit; }
+  button{ cursor:pointer; min-height:2.5rem; }
+  ::selection{ background:var(--gold); color:#000; }
+
+  .rays{
+    position:fixed; inset:-60vmax; z-index:0; pointer-events:none; opacity:.07;
+    background:repeating-conic-gradient(from 0deg at 50% 50%, var(--gold) 0deg 6deg, transparent 6deg 14deg);
+    animation:spin 90s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg);} }
+  @media (prefers-reduced-motion: reduce){ .rays{ animation:none; } .pulse-dot,.sync-orb svg{ animation:none !important; } }
+
+  .stage{
+    position:relative; z-index:1; min-height:100dvh;
+    display:flex; align-items:center; justify-content:center;
+    padding:22px 18px 14px;
+  }
+  .stage-col{ display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .stage-row{ display:flex; align-items:center; }
+  .caption{ color:var(--muted); font-weight:700; font-size:.95rem; text-align:center; max-width:900px; margin:0; }
+  .caption b{ color:var(--gold2); }
+
+  /* ---------- PC browser + extension ---------- */
+  .pc{
+    width:min(860px,56vw); height:min(740px,90dvh); flex:none;
+    background:#0e0e15; border:3px solid #33334a; border-radius:22px; overflow:hidden;
+    box-shadow:14px 14px 0 rgba(245,197,24,.14), 0 30px 60px rgba(0,0,0,.6);
+    display:flex; flex-direction:column;
+  }
+  .pc-bar{
+    display:flex; align-items:center; gap:10px; padding:10px 14px;
+    background:#171724; border-bottom:2px solid var(--line); flex:none;
+  }
+  .dot{ width:13px; height:13px; border-radius:50%; flex:none; }
+  .addr{
+    flex:1; background:#0b0b12; border:1.5px solid var(--line); border-radius:999px;
+    padding:6px 16px; color:var(--muted); font-size:.85rem; font-weight:700;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; direction:ltr; text-align:left;
+  }
+  .ext-btn{
+    display:flex; align-items:center; gap:7px; background:linear-gradient(135deg,var(--gold2),var(--gold));
+    color:#1a1400; border:none; border-radius:999px; padding:6px 14px; font-weight:900; font-size:.85rem;
+    box-shadow:0 0 0 3px rgba(245,197,24,.25);
+  }
+  .pc-body{ flex:1; display:flex; min-height:0; }
+  .webpage{ flex:1; padding:20px; overflow:hidden; background:#0b0b12; min-width:0; }
+  .skel{ background:#1b1b28; border-radius:14px; }
+  .post{ background:#12121c; border:1.5px solid var(--line); border-radius:16px; padding:16px; margin-bottom:16px; }
+  .post-head{ display:flex; gap:12px; align-items:center; margin-bottom:12px; }
+  .avatar{ width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#3a3a55,#23233a); flex:none; }
+  .webpage-note{ color:var(--muted); font-weight:700; font-size:.9rem; text-align:center; margin-top:4px; }
+  .webpage-note b{ color:var(--gold2); }
+
+  .panel{
+    width:350px; flex:none; background:var(--panel); border-inline-start:3px solid var(--gold);
+    display:flex; flex-direction:column; min-height:0; position:relative;
+  }
+  .panel-head{ padding:14px 16px 10px; border-bottom:2px solid var(--line); flex:none; }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .crown-badge{
+    width:44px; height:44px; border-radius:14px; flex:none; display:grid; place-items:center;
+    background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold-deep));
+    box-shadow:4px 4px 0 rgba(245,197,24,.25);
+  }
+  .brand h2{ margin:0; font-size:1.15rem; font-weight:900; line-height:1.15; }
+  .brand p{ margin:0; color:var(--muted); font-size:.8rem; font-weight:700; }
+  .gold-text{ background:linear-gradient(90deg,var(--gold2),var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+  .tabs{ display:flex; gap:8px; padding:12px 0 2px; flex:none; flex-wrap:wrap; }
+  .tab{
+    border:2px solid var(--line); background:var(--panel2); color:var(--ink);
+    border-radius:999px; padding:6px 11px; font-weight:800; font-size:.86rem; white-space:nowrap;
+  }
+  .tab.on{ background:linear-gradient(135deg,var(--gold2),var(--gold)); color:#1a1400; border-color:var(--gold); }
+  .search-row{ display:flex; gap:8px; padding:12px 16px; flex:none; }
+  .search-row input, .search-row select{
+    background:#0b0b12; border:2px solid var(--line); color:var(--ink); border-radius:14px;
+    padding:10px 14px; font-weight:700; font-size:.95rem; min-height:46px; min-width:0;
+  }
+  .search-row input{ flex:1; }
+  .search-row select{ flex:none; max-width:42%; }
+  input:focus,select:focus,textarea:focus{ outline:2px solid var(--gold); outline-offset:1px; }
+
+  .scroll{ flex:1; overflow-y:auto; padding:4px 16px 20px; min-height:0; scrollbar-width:thin; scrollbar-color:#3a3a55 transparent; }
+  .scroll::-webkit-scrollbar{ width:6px; } .scroll::-webkit-scrollbar-thumb{ background:#3a3a55; border-radius:99px; }
+
+  .tool-card{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:right;
+    background:var(--panel2); border:2px solid var(--line); border-radius:var(--radius);
+    padding:12px 14px; margin-bottom:10px; color:var(--ink);
+    box-shadow:5px 5px 0 rgba(0,0,0,.35);
+  }
+  .tool-card:active{ transform:translate(2px,2px); box-shadow:2px 2px 0 rgba(0,0,0,.35); }
+  .plat-badge{
+    width:46px; height:46px; border-radius:14px; flex:none; display:grid; place-items:center;
+    font-weight:900; font-size:1.05rem; color:#fff; border:2px solid rgba(255,255,255,.25);
+  }
+  .tool-meta{ flex:1; min-width:0; }
+  .tool-meta h3{ margin:0; font-size:1rem; font-weight:800; line-height:1.3; }
+  .tool-meta p{ margin:2px 0 0; color:var(--muted); font-size:.82rem; font-weight:600; line-height:1.45; }
+  .plat-tag{ display:inline-block; font-size:.72rem; font-weight:800; padding:1px 9px; border-radius:999px; border:1.5px solid; margin-bottom:3px; }
+  .star-btn{
+    flex:none; width:42px; height:42px; border-radius:12px; display:grid; place-items:center;
+    background:#0b0b12; border:2px solid var(--line); color:#6b6880; padding:0;
+  }
+  .star-btn.on{ color:var(--gold); border-color:var(--gold); background:rgba(245,197,24,.12); }
+  .chev{ color:var(--muted); flex:none; font-weight:900; font-size:1.2rem; }
+
+  .empty{ text-align:center; padding:34px 18px; color:var(--muted); font-weight:700; }
+  .empty .big{ font-size:2.4rem; display:block; margin-bottom:8px; }
+  .empty h3{ color:var(--ink); margin:0 0 6px; font-weight:900; }
+  .empty p{ margin:0 0 14px; line-height:1.7; }
+
+  /* ---------- connector ---------- */
+  .connector{ flex:none; width:92px; display:flex; flex-direction:column; align-items:center; gap:8px; z-index:2; }
+  .connector .wire{ width:100%; border-top:4px dashed var(--gold); opacity:.75; }
+  .sync-orb{
+    width:58px; height:58px; border-radius:50%; display:grid; place-items:center; margin-top:-31px;
+    background:linear-gradient(135deg,var(--gold2),var(--gold)); color:#1a1400;
+    border:3px solid #0b0b12; box-shadow:0 0 0 4px rgba(245,197,24,.3), 0 10px 24px rgba(0,0,0,.5);
+  }
+  .sync-orb svg{ animation:spin 5s linear infinite; }
+  .connector span{ font-weight:900; color:var(--gold2); font-size:.85rem; background:#0b0b12; padding:2px 12px; border-radius:999px; border:1.5px solid var(--gold); }
+
+  /* ---------- phone ---------- */
+  .phone{
+    width:392px; height:min(820px,93dvh); flex:none; position:relative;
+    background:#000; border:3px solid #3a3a52; border-radius:50px; overflow:hidden;
+    box-shadow:-14px 14px 0 rgba(245,197,24,.14), 0 30px 60px rgba(0,0,0,.65);
+    display:flex; flex-direction:column;
+  }
+  .notch{ position:absolute; top:10px; inset-inline-start:50%; transform:translateX(50%); width:110px; height:24px; background:#000; border-radius:999px; z-index:30; border:1.5px solid #26263a; }
+  .app-head{
+    flex:none; padding:44px 18px 12px; background:linear-gradient(180deg,#191926,#10101a);
+    border-bottom:2px solid var(--line); display:flex; align-items:center; gap:11px;
+  }
+  .app-head h1{ margin:0; font-size:1.3rem; font-weight:900; line-height:1.15; }
+  .app-head p{ margin:0; color:var(--muted); font-size:.8rem; font-weight:700; }
+  .sync-pill{
+    margin-inline-start:auto; flex:none; display:flex; align-items:center; gap:7px;
+    border:2px solid var(--line); border-radius:999px; padding:5px 13px; font-size:.8rem; font-weight:800; color:var(--muted);
+    background:#0b0b12;
+  }
+  .sync-pill.ok{ color:var(--good); border-color:var(--good); }
+  .pulse-dot{ width:9px; height:9px; border-radius:50%; background:currentColor; animation:pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse{ 50%{ opacity:.25; } }
+
+  .screens{ flex:1; position:relative; min-height:0; display:flex; }
+  .screen{ display:none; flex:1; overflow-y:auto; padding:16px 16px 24px; scrollbar-width:none; }
+  .screen::-webkit-scrollbar{ display:none; }
+  .screen.on{ display:block; }
+
+  .bottom-nav{
+    flex:none; display:flex; background:rgba(16,16,26,.97); border-top:2px solid var(--line);
+    padding:8px 6px calc(8px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .nav-btn{
+    flex:1; background:none; border:none; color:var(--muted); font-weight:800; font-size:.72rem;
+    display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 1px; border-radius:14px; position:relative;
+    white-space:nowrap;
+  }
+  .nav-btn.on{ color:var(--gold); background:rgba(245,197,24,.1); }
+  .nav-badge{
+    position:absolute; top:2px; inset-inline-end:calc(50% - 24px); background:var(--gold); color:#1a1400;
+    font-size:.68rem; font-weight:900; min-width:19px; height:19px; border-radius:999px; display:grid; place-items:center; padding:0 5px;
+  }
+
+  .hero{
+    position:relative; overflow:hidden; border:3px solid var(--gold); border-radius:24px;
+    background:radial-gradient(120% 140% at 50% 0%, #2a2103 0%, #14141f 55%);
+    padding:22px 18px 18px; text-align:center; margin-bottom:16px;
+    box-shadow:7px 7px 0 rgba(245,197,24,.22);
+  }
+  .hero .crown-big{ display:grid; place-items:center; margin-bottom:6px; }
+  .hero h2{ margin:0; font-size:1.9rem; font-weight:900; line-height:1.2; }
+  .hero p{ margin:6px 0 14px; color:var(--muted); font-weight:700; font-size:.92rem; }
+  .stats{ display:flex; gap:8px; margin-bottom:14px; }
+  .stat{ flex:1; background:rgba(0,0,0,.45); border:1.5px solid var(--line); border-radius:14px; padding:8px 4px; }
+  .stat b{ display:block; font-size:1.25rem; color:var(--gold2); font-weight:900; line-height:1.2; }
+  .stat span{ font-size:.75rem; color:var(--muted); font-weight:800; }
+  .btn-gold{
+    background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,#e0a800); color:#1a1400; border:none;
+    border-radius:16px; padding:13px 22px; font-weight:900; font-size:1.05rem; width:100%;
+    box-shadow:5px 5px 0 rgba(0,0,0,.45);
+  }
+  .btn-gold:active{ transform:translate(2px,2px); box-shadow:2px 2px 0 rgba(0,0,0,.45); }
+  .btn-ghost{
+    background:var(--panel2); color:var(--ink); border:2px solid var(--line); border-radius:16px;
+    padding:11px 18px; font-weight:800; font-size:.95rem;
+  }
+  .sec-title{ display:flex; align-items:center; gap:9px; margin:20px 2px 12px; font-size:1.12rem; font-weight:900; }
+  .sec-title::after{ content:""; flex:1; border-top:2px dashed var(--line); }
+  .sec-title .more{ font-size:.82rem; color:var(--gold); background:none; border:none; font-weight:800; padding:6px 4px; min-height:36px; }
+
+  .link-card{
+    border:2px solid var(--line); border-radius:var(--radius); background:var(--panel);
+    padding:15px 16px; display:flex; gap:13px; align-items:center; box-shadow:5px 5px 0 rgba(0,0,0,.35);
+  }
+  .link-card .ic{ width:50px; height:50px; border-radius:15px; flex:none; display:grid; place-items:center; background:rgba(245,197,24,.13); color:var(--gold); border:2px solid rgba(245,197,24,.4); }
+  .link-card h3{ margin:0; font-size:1rem; font-weight:900; }
+  .link-card p{ margin:2px 0 0; color:var(--muted); font-size:.85rem; font-weight:600; line-height:1.5; }
+  .link-card button{ flex:none; }
+
+  .plat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .plat-cell{
+    background:var(--panel); border:2px solid var(--line); border-radius:16px; padding:12px 4px 9px;
+    display:flex; flex-direction:column; align-items:center; gap:7px; color:var(--ink); font-weight:800; font-size:.8rem;
+    box-shadow:4px 4px 0 rgba(0,0,0,.3);
+  }
+  .plat-cell .plat-badge{ width:44px; height:44px; }
+
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .chip{ border:2px solid var(--line); background:var(--panel2); color:var(--ink); border-radius:999px; padding:7px 16px; font-weight:800; font-size:.88rem; }
+  .chip.on{ background:linear-gradient(135deg,var(--gold2),var(--gold)); color:#1a1400; border-color:var(--gold); }
+  .tpl-card{ background:var(--panel); border:2px solid var(--line); border-radius:var(--radius); padding:14px 16px; margin-bottom:11px; box-shadow:5px 5px 0 rgba(0,0,0,.3); }
+  .tpl-card h3{ margin:0 0 6px; font-size:.98rem; font-weight:900; color:var(--gold2); }
+  .tpl-card p{ margin:0 0 11px; color:#ddd8ea; font-size:.92rem; line-height:1.75; font-weight:600; white-space:pre-wrap; }
+  .copy-btn{
+    display:inline-flex; align-items:center; gap:7px; background:rgba(245,197,24,.12); color:var(--gold2);
+    border:2px solid rgba(245,197,24,.45); border-radius:12px; padding:8px 16px; font-weight:800; font-size:.88rem;
+  }
+
+  .steps{ display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+  .step{ display:flex; gap:12px; align-items:flex-start; background:var(--panel); border:2px solid var(--line); border-radius:var(--radius); padding:13px 15px; }
+  .step .n{ width:32px; height:32px; flex:none; border-radius:50%; display:grid; place-items:center; font-weight:900; background:linear-gradient(135deg,var(--gold2),var(--gold)); color:#1a1400; }
+  .step p{ margin:3px 0 0; font-weight:700; font-size:.92rem; line-height:1.6; }
+  .step p span{ color:var(--muted); font-weight:600; }
+  .field{ margin-bottom:13px; }
+  .field label{ display:block; font-weight:800; font-size:.9rem; margin-bottom:6px; }
+  .field input,.field textarea,.field select{
+    width:100%; background:#0b0b12; border:2px solid var(--line); color:var(--ink); border-radius:14px;
+    padding:12px 14px; font-weight:700; font-size:1rem; min-height:48px;
+  }
+  .field textarea{ min-height:84px; resize:vertical; line-height:1.7; }
+  .code-box{
+    background:#0b0b12; border:2.5px dashed var(--gold); border-radius:16px; padding:14px;
+    font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.86rem; line-height:1.8;
+    word-break:break-all; direction:ltr; text-align:left; color:var(--gold2); margin-bottom:12px;
+  }
+  .qr-wrap{ display:flex; justify-content:center; margin:4px 0 14px; }
+  .qr-wrap > div{ background:#fff; padding:12px; border-radius:16px; }
+  .note{ color:var(--muted); font-size:.86rem; font-weight:600; line-height:1.7; }
+  .note b{ color:var(--gold2); }
+  .divider{ border:none; border-top:2px dashed var(--line); margin:22px 0; }
+  .card-actions{ display:flex; gap:9px; flex-wrap:wrap; }
+  .del-btn{
+    display:inline-flex; align-items:center; gap:7px; background:rgba(255,93,93,.1); color:#ff9a9a;
+    border:2px solid rgba(255,93,93,.45); border-radius:12px; padding:8px 16px; font-weight:800; font-size:.88rem;
+  }
+  .tpl-card .cat-tag{ display:inline-block; font-size:.72rem; font-weight:800; padding:1px 9px; border-radius:999px; border:1.5px solid var(--gold); color:var(--gold2); margin-bottom:5px; }
+  .plan-row{ display:flex; gap:11px; align-items:flex-start; }
+  .plan-date{
+    flex:none; text-align:center; background:rgba(245,197,24,.12); border:2px solid rgba(245,197,24,.45);
+    border-radius:13px; padding:6px 10px; font-weight:900; color:var(--gold2); font-size:.85rem; line-height:1.35; min-width:74px;
+  }
+  .plan-date span{ display:block; font-size:.72rem; color:var(--muted); font-weight:800; }
+  .import-msg{ display:none; margin-top:12px; border-radius:14px; padding:12px 15px; font-weight:800; font-size:.92rem; line-height:1.65; }
+  .import-msg.on{ display:block; }
+  .import-msg.err{ background:rgba(255,93,93,.12); border:2px solid rgba(255,93,93,.55); color:#ffb3b3; }
+  .import-msg.ok{ background:rgba(55,214,122,.1); border:2px solid rgba(55,214,122,.5); color:#9fe8bd; }
+  .sync-counts{
+    display:flex; gap:8px; margin-bottom:14px;
+  }
+  .sync-counts .stat{ background:var(--panel); }
+  .mini-list{ margin:10px 0 0; padding:0; list-style:none; }
+  .mini-list li{ padding:7px 0; border-top:1.5px dashed var(--line); font-weight:700; font-size:.9rem; line-height:1.55; }
+  .mini-list li span{ color:var(--muted); font-size:.8rem; font-weight:700; }
+
+  .sheet{
+    position:absolute; inset:0; z-index:40; background:#0d0d15; display:none; flex-direction:column;
+  }
+  .sheet.on{ display:flex; }
+  .sheet-head{
+    flex:none; display:flex; align-items:center; gap:11px; padding:16px;
+    border-bottom:2px solid var(--line); background:#14141f;
+  }
+  .phone .sheet-head{ padding-top:52px; }
+  .back-btn{ width:44px; height:44px; flex:none; border-radius:13px; background:var(--panel2); border:2px solid var(--line); color:var(--ink); display:grid; place-items:center; padding:0; }
+  .sheet-head h3{ margin:0; font-size:1.08rem; font-weight:900; line-height:1.3; }
+  .sheet-head p{ margin:1px 0 0; color:var(--muted); font-size:.8rem; font-weight:700; }
+  .sheet-body{ flex:1; overflow-y:auto; padding:18px 16px 26px; scrollbar-width:none; }
+  .sheet-body::-webkit-scrollbar{ display:none; }
+  .sheet-actions{ display:flex; gap:10px; margin:4px 0 16px; }
+  .sheet-actions .btn-gold{ flex:1; }
+  .result-box{
+    display:none; background:#0b0b12; border:2.5px solid var(--gold); border-radius:16px; padding:16px;
+    white-space:pre-wrap; line-height:1.9; font-weight:700; font-size:.98rem; margin-bottom:12px;
+    box-shadow:6px 6px 0 rgba(245,197,24,.18); word-break:break-word;
+  }
+  .result-box.on{ display:block; }
+  .result-actions{ display:none; gap:10px; }
+  .result-actions.on{ display:flex; }
+  .result-actions .copy-btn{ flex:1; justify-content:center; padding:12px; font-size:.95rem; }
+
+  .toast{
+    position:fixed; bottom:calc(26px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    inset-inline-start:50%; transform:translateX(50%) translateY(90px); z-index:100;
+    background:linear-gradient(135deg,var(--gold2),var(--gold)); color:#1a1400; font-weight:900;
+    padding:13px 24px; border-radius:999px; box-shadow:0 14px 34px rgba(0,0,0,.55);
+    transition:transform .35s cubic-bezier(.2,1.4,.4,1), opacity .25s ease; max-width:92vw; text-align:center; font-size:.95rem;
+    opacity:0; pointer-events:none;
+  }
+  .toast.on{ transform:translateX(50%) translateY(0); opacity:1; }
+  #confetti{ position:fixed; inset:0; z-index:90; pointer-events:none; }
+
+  /* ---------- شغل تسويق ---------- */
+  .work-warn{
+    border:3px solid var(--gold); border-radius:22px; padding:16px 17px; margin-bottom:16px;
+    background:radial-gradient(120% 150% at 50% 0%, #2a2103 0%, #14141f 60%);
+    box-shadow:6px 6px 0 rgba(245,197,24,.2);
+  }
+  .work-warn h2{ margin:0 0 7px; font-size:1.35rem; font-weight:900; line-height:1.3; }
+  .work-warn p{ margin:0; color:#e8e2d2; font-weight:700; font-size:.95rem; line-height:1.85; }
+  .work-warn p b{ color:var(--gold2); }
+  .work-jumps{ display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-bottom:6px; }
+  .work-jump{
+    background:var(--panel); border:2px solid var(--line); border-radius:16px; color:var(--ink);
+    padding:13px 5px 11px; font-weight:900; font-size:.86rem; line-height:1.4;
+    display:flex; flex-direction:column; align-items:center; gap:7px;
+    box-shadow:4px 4px 0 rgba(0,0,0,.3);
+  }
+  .work-jump .ic{ width:44px; height:44px; border-radius:13px; display:grid; place-items:center; background:rgba(245,197,24,.13); color:var(--gold); border:2px solid rgba(245,197,24,.4); }
+  .work-jump:active{ transform:translate(2px,2px); box-shadow:2px 2px 0 rgba(0,0,0,.3); }
+  .work-home{ display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:16px; }
+  .reply-copy{ width:100%; justify-content:center; padding:13px; font-size:1rem; }
+  .group-card{ background:var(--panel); border:2px solid var(--line); border-radius:var(--radius); padding:14px 16px; margin-bottom:11px; box-shadow:5px 5px 0 rgba(0,0,0,.3); }
+  .group-card h3{ margin:0 0 4px; font-size:1rem; font-weight:900; line-height:1.5; }
+  .group-card .gurl{ direction:ltr; text-align:left; color:var(--muted); font-size:.76rem; font-weight:600; word-break:break-all; margin:0 0 12px; line-height:1.5; }
+  .open-btn{
+    flex:1; display:inline-flex; align-items:center; justify-content:center; gap:7px; text-decoration:none;
+    background:linear-gradient(135deg,var(--gold2),var(--gold)); color:#1a1400; border-radius:12px;
+    padding:12px 14px; font-weight:900; font-size:.95rem; min-height:48px;
+  }
+  .plan-list{ margin:0 0 14px; padding:0; list-style:none; }
+  .plan-item{
+    display:flex; gap:12px; align-items:flex-start; background:var(--panel);
+    border:2px solid var(--line); border-radius:var(--radius); padding:13px 15px; margin-bottom:10px;
+    box-shadow:5px 5px 0 rgba(0,0,0,.3);
+  }
+  .plan-when{
+    flex:none; text-align:center; background:rgba(245,197,24,.12); border:2px solid rgba(245,197,24,.45);
+    border-radius:13px; padding:7px 9px; font-weight:900; color:var(--gold2); font-size:.85rem; line-height:1.35; min-width:70px;
+  }
+  .plan-item p{ margin:2px 0 0; font-weight:700; font-size:.93rem; line-height:1.7; }
+  .plan-item p span{ color:var(--muted); font-weight:600; }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:420px){ .field-row{ grid-template-columns:1fr; } }
+
+  .pc-preview{ display:none; }
+
+  @media (max-width:1180px){
+    .webpage{ display:none; }
+    .pc{ width:400px; }
+    .panel{ width:100%; border-inline-start:none; }
+  }
+  @media (max-width:1020px){
+    .stage{ padding:0; }
+    .pc,.connector,.caption{ display:none; }
+    .stage-col,.stage-row{ width:100%; }
+    .phone{ width:100%; height:100dvh; border:none; border-radius:0; box-shadow:none; }
+    .notch{ display:none; }
+    .app-head{ padding-top:calc(16px + env(safe-area-inset-top,0px)); }
+    .phone .sheet-head{ padding-top:calc(16px + env(safe-area-inset-top,0px)); }
+    .pc-preview{ display:block; }
+    .toast{ bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+  }
+</style>
+</head>
+<body>
+<div class="rays" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="stage">
+  <div class="stage-col">
+    <div class="stage-row">
+      <!-- ===== PC: browser with the extension panel ===== -->
+      <section class="pc" aria-label="شكل الإضافة على الكمبيوتر">
+        <div class="pc-bar">
+          <span class="dot" style="background:#ff5f57"></span>
+          <span class="dot" style="background:#febc2e"></span>
+          <span class="dot" style="background:#28c840"></span>
+          <div class="addr">facebook.com — وانت شغال على الكمبيوتر</div>
+          <button class="ext-btn" id="pcExtBtn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18l-1.6-9.2-4.9 3.7L12 5.5l-2.5 7-4.9-3.7L3 18zm0 2h18v2H3v-2z"/></svg>
+            ملك التسويق
+          </button>
+        </div>
+        <div class="pc-body">
+          <div class="webpage" aria-hidden="true">
+            <div class="post">
+              <div class="post-head"><div class="avatar"></div><div style="flex:1"><div class="skel" style="height:14px;width:45%"></div><div class="skel" style="height:11px;width:28%;margin-top:7px"></div></div></div>
+              <div class="skel" style="height:13px;width:92%"></div>
+              <div class="skel" style="height:13px;width:74%;margin-top:8px"></div>
+              <div class="skel" style="height:150px;margin-top:14px"></div>
+            </div>
+            <div class="post">
+              <div class="post-head"><div class="avatar"></div><div style="flex:1"><div class="skel" style="height:14px;width:38%"></div><div class="skel" style="height:11px;width:24%;margin-top:7px"></div></div></div>
+              <div class="skel" style="height:13px;width:85%"></div>
+              <div class="skel" style="height:13px;width:60%;margin-top:8px"></div>
+            </div>
+            <p class="webpage-note">دي صفحتك عادي… و<b>الإضافة</b> مفتوحة جنبها على طول، من غير ما تسيب شغلك</p>
+          </div>
+
+          <aside class="panel" aria-label="لوحة إضافة ملك التسويق">
+            <div class="panel-head">
+              <div class="brand">
+                <div class="crown-badge">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="#1a1400" aria-hidden="true"><path d="M3 18h18l-1.6-9.2-4.9 3.7L12 5.5l-2.5 7-4.9-3.7L3 18zm0 2h18v2H3v-2z"/></svg>
+                </div>
+                <div>
+                  <h2>ملك <span class="gold-text">التسويق</span></h2>
+                  <p id="pcGreet">الإضافة على الكمبيوتر</p>
+                </div>
+              </div>
+              <div class="tabs" role="tablist" aria-label="أقسام الإضافة">
+                <button class="tab on" type="button" data-pctab="tools">الأدوات</button>
+                <button class="tab" type="button" data-pctab="favs">المفضلة <span id="pcFavCount"></span></button>
+                <button class="tab" type="button" data-pctab="link">الربط بالموبايل</button>
+              </div>
+            </div>
+            <div class="search-row" id="pcSearchRow">
+              <input id="pcSearch" type="search" placeholder="دوّر على أداة…" aria-label="بحث في أدوات الإضافة">
+              <select id="pcPlat" aria-label="اختيار المنصة"></select>
+            </div>
+            <div class="scroll" id="pcScroll"></div>
+            <div class="sheet" id="pcSheet" aria-label="تشغيل أداة على الكمبيوتر"></div>
+          </aside>
+        </div>
+      </section>
+
+      <div class="connector" aria-hidden="true">
+        <div class="wire"></div>
+        <div class="sync-orb">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+        </div>
+        <span>مربوطين</span>
+      </div>
+
+      <!-- ===== Phone app ===== -->
+      <section class="phone" aria-label="برنامج ملك التسويق للموبايل">
+        <div class="notch" aria-hidden="true"></div>
+        <header class="app-head">
+          <div class="crown-badge">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#1a1400" aria-hidden="true"><path d="M3 18h18l-1.6-9.2-4.9 3.7L12 5.5l-2.5 7-4.9-3.7L3 18zm0 2h18v2H3v-2z"/></svg>
+          </div>
+          <div>
+            <h1>ملك <span class="gold-text">التسويق</span></h1>
+            <p>برنامج الموبايل</p>
+          </div>
+          <div class="sync-pill" id="syncPill"><span class="pulse-dot"></span><span id="syncPillText">لسه ما اتربطش</span></div>
+        </header>
+
+        <div class="screens">
+          <div class="screen on" id="screen-home">
+            <div class="hero">
+              <div class="crown-big">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="url(#goldGrad)" aria-hidden="true">
+                  <defs><linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf6b"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs>
+                  <path d="M3 18h18l-1.6-9.2-4.9 3.7L12 5.5l-2.5 7-4.9-3.7L3 18zm0 2h18v2H3v-2z"/>
+                </svg>
+              </div>
+              <h2>شغلك كله<br><span class="gold-text">في جيبك</span></h2>
+              <p>أهم أدوات التسويق على موبايلك، مربوطة بالإَضافة على الكمبيوتر بكود الربط</p>
+              <div class="stats">
+                <div class="stat"><b id="statTools">–</b><span>أداة شغالة</span></div>
+                <div class="stat"><b id="statPlats">–</b><span>منصة</span></div>
+                <div class="stat"><b>مجاني</b><span>من غير تسجيل</span></div>
+              </div>
+              <button class="btn-gold" id="boomBtn" type="button">فجّرها!</button>
+            </div>
+
+            <h3 class="sec-title" style="margin-top:0">شغل تسويق <button class="more" type="button" data-goto="work">افتح القسم ←</button></h3>
+            <div class="work-home" style="margin-top:0">
+              <button class="work-jump" type="button" data-goto-work="replies">
+                <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg></span>
+                ردود على التعليقات
+              </button>
+              <button class="work-jump" type="button" data-goto-work="groups">
+                <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
+                بحث جروبات فيسبوك
+              </button>
+              <button class="work-jump" type="button" data-goto-work="plan">
+                <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+                خطة نشر اليوم
+              </button>
+            </div>
+            <p class="note" style="margin:10px 2px 16px">ردود جاهزة تنسخها وتلصقها بنفسك، وروابط بحث جروبات تفتحها بنفسك — <b>مفيش رد تلقائي ولا دخول على حسابك</b>، عشان حسابك ما يتقفلش.</p>
+
+            <div class="link-card">
+              <div class="ic">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="13" height="10" rx="2"/><path d="M6 18h6"/><rect x="16" y="9" width="6" height="12" rx="2"/></svg>
+              </div>
+              <div style="flex:1;min-width:0">
+                <h3 id="homeLinkTitle">اربط الموبايل بالإَضافة</h3>
+                <p id="homeLinkText">ولّد كود الربط من هنا والصقه في الإضافة على الكمبيوتر، قوالبك المخصصة ومخطط المحتوى هيوصلوا هناك.</p>
+              </div>
+              <button class="btn-ghost" type="button" data-goto="link">اربط</button>
+            </div>
+
+            <h3 class="sec-title">المنصات</h3>
+            <div class="plat-grid" id="platGrid"></div>
+
+            <h3 class="sec-title">أدوات سريعة <button class="more" type="button" data-goto="tools">كل الأدوات ←</button></h3>
+            <div id="quickTools"></div>
+
+            <div id="homeFavsWrap" style="display:none">
+              <h3 class="sec-title">مفضلتك <button class="more" type="button" data-goto="favs">الكل ←</button></h3>
+              <div id="homeFavs"></div>
+            </div>
+          </div>
+
+          <div class="screen" id="screen-work">
+            <div class="work-warn">
+              <h2>شغل تسويق <span class="gold-text">عملي</span></h2>
+              <p>اسمعني في دي يا بطل: <b>مفيش هنا رد تلقائي، ومفيش دخول على حسابك في فيسبوك، ومحدش هيطلب منك باسورد.</b> الأدوات اللي تحت بتجهّز لك الرد ورابط البحث وخطة اليوم، و<b>إنت اللي بتنسخ وتلصق وتفتح بنفسك</b>. كده شغلك يمشي بسرعة وحسابك يفضل في أمان، لأن برامج الرد التلقائي والسبام هي اللي بتقفّل الحسابات.</p>
+            </div>
+
+            <div class="work-jumps">
+              <button class="work-jump" type="button" data-work-jump="workReplies">
+                <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg></span>
+                ردود التعليقات
+              </button>
+              <button class="work-jump" type="button" data-work-jump="workGroups">
+                <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
+                بحث الجروبات
+              </button>
+              <button class="work-jump" type="button" data-work-jump="workPlan">
+                <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+                خطة اليوم
+              </button>
+            </div>
+
+            <h3 class="sec-title" id="workReplies">ردود سريعة على التعليقات</h3>
+            <p class="note" style="margin:0 0 14px">اختار نوع التعليق، ودوس <b>«انسخ الرد»</b>، والصقه بنفسك تحت التعليق. لو كتبت منتجك وسعرك هنا، الردود هتتظبط بيهم على طول.</p>
+            <div class="field">
+              <label for="wrProduct">المنتج أو الخدمة (اختياري)</label>
+              <input id="wrProduct" type="text" placeholder="مثال: شنطة جلد طبيعي" autocomplete="off">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="wrPrice">السعر (اختياري)</label>
+                <input id="wrPrice" type="text" placeholder="مثال: 450 جنيه" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="wrShip">الشحن أو مدة التوصيل (اختياري)</label>
+                <input id="wrShip" type="text" placeholder="مثال: توصيل 2-3 أيام" autocomplete="off">
+              </div>
+            </div>
+            <div class="chips" id="wrChips"></div>
+            <div id="wrList"></div>
+
+            <hr class="divider">
+
+            <h3 class="sec-title" id="workGroups" style="margin-top:0">بحث جروبات فيسبوك</h3>
+            <p class="note" style="margin:0 0 14px">اكتب اللي بتدور عليه، وهنعمل لك <b>روابط بحث جروبات جاهزة</b> تفتحها بنفسك في فيسبوك وانت مسجل دخولك هناك. البرنامج مش بيدخل حسابك ولا بينضم لجروبات مكانك.</p>
+            <div class="field">
+              <label for="wgKw">كلمات مفتاحية</label>
+              <input id="wgKw" type="text" placeholder="مثال: بيع ملابس حريمي" autocomplete="off">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="wgField">المجال</label>
+                <input id="wgField" type="text" placeholder="مثال: ملابس" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="wgCity">المدينة أو المحافظة</label>
+                <input id="wgCity" type="text" placeholder="مثال: القاهرة" autocomplete="off">
+              </div>
+            </div>
+            <div class="sheet-actions" style="margin-bottom:14px">
+              <button class="btn-ghost" type="button" id="wgExample">مثال جاهز</button>
+              <button class="btn-gold" type="button" id="wgGen">ولّد روابط البحث</button>
+            </div>
+            <div id="wgList"></div>
+            <p class="note">نصيحة تحمي حسابك: اختار جروبات نشيطة، واقرأ قوانين كل جروب قبل ما تنشر، وغيّر صياغة البوست من جروب للتاني. <b>ما تنشرش نفس البوست في جروبات كتير ورا بعض بسرعة</b> عشان ما يتحسبش سبام ويتقيّد حسابك.</p>
+
+            <hr class="divider">
+
+            <h3 class="sec-title" id="workPlan" style="margin-top:0">خطة نشر وتسويق يومية</h3>
+            <p class="note" style="margin:0 0 14px">قولنا هتبيع إيه وهدفك النهاردة إيه، وهنرتب لك يومك من الصبح لبالليل خطوة خطوة.</p>
+            <div class="field">
+              <label for="wpProduct">المنتج أو الخدمة</label>
+              <input id="wpProduct" type="text" placeholder="مثال: شنطة جلد طبيعي" autocomplete="off">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="wpPlatform">المنصة الأساسية</label>
+                <select id="wpPlatform">
+                  <option>فيسبوك</option>
+                  <option>إنستجرام</option>
+                  <option>واتساب</option>
+                  <option>تيك توك</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wpGoal">هدف النهاردة</label>
+                <select id="wpGoal">
+                  <option>مبيعات</option>
+                  <option>تفاعل وتعليقات</option>
+                  <option>متابعين جدد</option>
+                  <option>عرض خاص</option>
+                </select>
+              </div>
+            </div>
+            <div class="sheet-actions" style="margin-bottom:14px">
+              <button class="btn-ghost" type="button" id="wpExample">مثال جاهز</button>
+              <button class="btn-gold" type="button" id="wpGen">اعمل خطة اليوم</button>
+            </div>
+            <div id="wpList"></div>
+            <div class="card-actions" id="wpActions" style="display:none">
+              <button class="copy-btn reply-copy" type="button" id="wpCopy" style="flex:1">انسخ الخطة كلها</button>
+              <button class="btn-ghost" type="button" id="wpAddPlan" style="flex:1">ضيفها لمخطط المحتوى</button>
+            </div>
+            <p class="note" style="margin-top:12px">لما تضيفها لمخطط المحتوى، هتلاقيها في قسم «القوالب» وهتتنقل معاك للكمبيوتر بكود الربط.</p>
+          </div>
+
+          <div class="screen" id="screen-tools">
+            <div class="search-row" style="padding:0 0 14px">
+              <input id="toolSearch" type="search" placeholder="دوّر على أداة…" aria-label="بحث في الأدوات">
+              <select id="toolPlat" aria-label="اختيار المنصة"></select>
+            </div>
+            <div id="toolsList"></div>
+          </div>
+
+          <div class="screen" id="screen-tpls">
+            <p class="note" style="margin:0 0 14px">ردود جاهزة للنسخ على طول. بدّل اللي بين القوسين [ ] ببياناتك وابعت.</p>
+            <div class="chips" id="tplChips"></div>
+            <div id="tplList"></div>
+
+            <hr class="divider">
+            <h3 class="sec-title" style="margin-top:0">قوالبي المخصصة</h3>
+            <p class="note" style="margin:0 0 14px">دي قوالبك إنت، وهي اللي بتتنقل بين الموبايل وإضافة الكمبيوتر بكود الربط.</p>
+            <div id="myTplList"></div>
+            <div class="field">
+              <label for="ctTitle">عنوان القالب</label>
+              <input id="ctTitle" type="text" placeholder="مثال: رد على سعر الشحن" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="ctCat">التصنيف</label>
+              <select id="ctCat"></select>
+            </div>
+            <div class="field">
+              <label for="ctText">نص الرد</label>
+              <textarea id="ctText" placeholder="اكتب الرد زي ما هتبعته للعميل…"></textarea>
+            </div>
+            <button class="btn-gold" id="addTplBtn" type="button">احفظ القالب</button>
+
+            <hr class="divider">
+            <h3 class="sec-title" style="margin-top:0">مخطط المحتوى</h3>
+            <p class="note" style="margin:0 0 14px">خطط بوستاتك بالأيام، والمخطط بيتنقل مع قوالبك في نفس كود الربط.</p>
+            <div id="myPlanList"></div>
+            <div class="field">
+              <label for="plDate">اليوم</label>
+              <input id="plDate" type="date">
+            </div>
+            <div class="field">
+              <label for="plPlatform">المنصة</label>
+              <select id="plPlatform"></select>
+            </div>
+            <div class="field">
+              <label for="plText">فكرة المحتوى</label>
+              <textarea id="plText" placeholder="مثال: بوست عرض الجمعة + صورة المنتج الجديد"></textarea>
+            </div>
+            <button class="btn-gold" id="addPlanBtn" type="button">ضيف للمخطط</button>
+          </div>
+
+          <div class="screen" id="screen-link">
+            <div class="hero" style="padding:18px">
+              <h2 style="font-size:1.5rem">الكمبيوتر <span class="gold-text">+ الموبايل</span></h2>
+              <p style="margin-bottom:0">عصفورين بحجر: الإضافة على الكمبيوتر وبرنامج الموبايل مربوطين بكود واحد</p>
+            </div>
+
+            <div class="steps">
+              <div class="step"><span class="n">1</span><p>اعمل قوالبك المخصصة ومخطط المحتوى <span>من قسم «القوالب»</span></p></div>
+              <div class="step"><span class="n">2</span><p>دوس «ولّد كود الربط» وانسخ الكود</p></div>
+              <div class="step"><span class="n">3</span><p>الصقه في الإضافة على الكمبيوتر <span>— قوالبك ومخططك هيوصلوا هناك بمجرد اللصق، ونفس الكود بيشتغل في الاتجاهين</span></p></div>
+            </div>
+
+            <div class="sync-counts">
+              <div class="stat"><b id="syncTplCount">0</b><span>قالب مخصص هيتنقل</span></div>
+              <div class="stat"><b id="syncPlanCount">0</b><span>عنصر في المخطط</span></div>
+            </div>
+
+            <button class="btn-gold" id="genCodeBtn" type="button" style="margin-bottom:14px">ولّد كود الربط</button>
+            <div id="codeArea" style="display:none">
+              <div class="code-box" id="codeBox"></div>
+              <div class="qr-wrap"><div id="qrBox"></div></div>
+              <button class="copy-btn" id="copyCodeBtn" type="button" style="width:100%;justify-content:center;padding:13px;font-size:1rem">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                انسخ الكود
+              </button>
+              <p class="note" id="codeMeta" style="text-align:center;margin-top:10px"></p>
+            </div>
+
+            <hr class="divider">
+
+            <h3 class="sec-title" style="margin-top:0">جاي من الكمبيوتر؟</h3>
+            <div class="field">
+              <label for="importCode">الصق كود الربط اللي ولّدته من الإضافة</label>
+              <textarea id="importCode" placeholder="MALIK2:…" dir="ltr" style="text-align:left"></textarea>
+            </div>
+            <button class="btn-ghost" id="importBtn" type="button" style="width:100%">استورد واربط</button>
+            <p class="import-msg" id="importMsg" role="status"></p>
+            <p class="note" style="margin-top:14px">الربط دلوقتي بالكود، من غير حساب ولا باسورد. <b>المزامنة التلقائية</b> بين الأجهزة هتيجي مع مرحلة الحساب بعدين.</p>
+
+            <div class="pc-preview">
+              <hr class="divider">
+              <h3 class="sec-title" style="margin-top:0">شكل الإضافة على الكمبيوتر</h3>
+              <div class="link-card" style="align-items:flex-start">
+                <div class="ic">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                </div>
+                <div>
+                  <h3>لوحة جانبية جنب شغلك</h3>
+                  <p>الإضافة بتفتح لوحة على جنب المتصفح فيها نفس الأدوات والمفضلة دي، وانت واقف على فيسبوك أو أي منصة. افتح الصفحة دي من الكمبيوتر وهتشوفها بنفسك جنب الموبايل.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen" id="screen-favs">
+            <div id="favsList"></div>
+          </div>
+        </div>
+
+        <div class="sheet" id="phoneSheet" aria-label="تشغيل أداة"></div>
+
+        <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+          <button class="nav-btn on" type="button" data-screen="home">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+            الرئيسية
+          </button>
+          <button class="nav-btn" type="button" data-screen="work">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 14-5v12L3 13v-2z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.5"/></svg>
+            شغل تسويق
+          </button>
+          <button class="nav-btn" type="button" data-screen="tools">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+            الأدوات
+          </button>
+          <button class="nav-btn" type="button" data-screen="tpls">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg>
+            القوالب
+          </button>
+          <button class="nav-btn" type="button" data-screen="link">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>
+            الربط
+          </button>
+          <button class="nav-btn" type="button" data-screen="favs">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8L12 3z"/></svg>
+            المفضلة
+            <span class="nav-badge" id="favBadge" style="display:none">0</span>
+          </button>
+        </nav>
+      </section>
+    </div>
+    <p class="caption">الإضافة على الكمبيوتر <b>+</b> برنامج الموبايل مربوطين ببعض — جرّب تفضّل أداة بالنجمة من الموبايل وشوفها بتظهر في مفضلة الكمبيوتر على طول</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+/* ============ helpers ============ */
+function $(s, r){ return (r||document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function fill(tpl, v){
+  return tpl.replace(/\{(\w+)\}/g, function(m,k){ return (v[k]!=null && String(v[k]).trim()!=="") ? String(v[k]).trim() : m; });
+}
+function variants(tpls, v, n){
+  var picked = shuffle(tpls).slice(0, n||3);
+  return picked.map(function(t){ return fill(t, v); }).join("\n\n—— ✦ ——\n\n");
+}
+function num(x){ var n = parseFloat(String(x).replace(/,/g,".")); return isNaN(n) ? 0 : n; }
+function fmt(n, d){
+  if(!isFinite(n)) return "—";
+  var r = Math.round(n * Math.pow(10, d==null?2:d)) / Math.pow(10, d==null?2:d);
+  return r.toLocaleString("en-US", {maximumFractionDigits: d==null?2:d});
+}
+function hashtags(kw, extra, count){
+  var words = String(kw||"").split(/[\s,،]+/).filter(Boolean);
+  var tags = [];
+  if(words.length){
+    tags.push("#" + words.join("_"));
+    words.forEach(function(w){ if(w.length>2) tags.push("#"+w); });
+    if(words.length>1) tags.push("#" + words[0] + "_" + words[words.length-1]);
+  }
+  (extra||[]).forEach(function(t){ tags.push(t); });
+  var seen={}, out=[];
+  tags.forEach(function(t){ if(!seen[t]){ seen[t]=1; out.push(t); } });
+  return shuffle(out).slice(0, count||15).join(" ");
+}
+function T(key,label,ph,ex){ return {key:key,label:label,type:"text",ph:ph,ex:ex}; }
+function N(key,label,ph,ex){ return {key:key,label:label,type:"number",ph:ph,ex:ex}; }
+function TA(key,label,ph,ex){ return {key:key,label:label,type:"textarea",ph:ph,ex:ex}; }
+function S(key,label,opts){ return {key:key,label:label,type:"select",opts:opts}; }
+
+/* ============ شغل تسويق: ردود تعليقات + بحث جروبات + خطة يومية ============
+   مفيش رد تلقائي ولا دخول على حساب فيسبوك: الأدوات بتجهّز النص والرابط
+   والخطة، والمستخدم ينسخ ويلصق ويفتح بنفسه. */
+var WORK_REPLIES = [
+{ cat:"سعر", items:[
+  { t:"الرد على «بكام؟»", x:"أهلًا بيك 🌹 سعر {product} {price}، والدفع عند الاستلام متاح. تحب أبعت لك الصور والتفاصيل في رسالة؟" },
+  { t:"سعر + دعوة للطلب", x:"سعر {product} {price} يا فندم ✅ و{ship}. لو حابب تحجز، ابعت لنا اسمك ورقمك في رسالة وهنجهز طلبك." },
+  { t:"«السعر غالي»", x:"أفهمك يا فندم 🌹 بس {product} جودتها تعيش معاك، والسعر {price} مقابل خامة وضمان استبدال. ولو تحب عندنا بديل أرخص، أبعت لك تفاصيله؟" },
+  { t:"سؤال عن خصم", x:"حاليًا سعر {product} {price}، وده أفضل سعر نقدر نقدمه بالجودة دي 🌹 تابعنا، أي عرض جديد هنعلنه هنا أول بأول." }
+]},
+{ cat:"شحن", items:[
+  { t:"الشحن بكام وبيوصل امتى؟", x:"أهلًا بيك 📦 {ship}، والدفع عند الاستلام. ابعت لنا محافظتك في رسالة وهنأكد لك التكلفة والموعد بالظبط." },
+  { t:"بتوصلوا لمحافظتي؟", x:"أيوه يا فندم، بنوصل لجميع المحافظات إن شاء الله 🚚 {ship}. ابعت عنوانك في رسالة وهنحسب لك الشحن." },
+  { t:"الطلب اتأخر", x:"حقك علينا وبنعتذر عن التأخير 🙏 ابعت لنا رقم الطلب في رسالة وهنراجع مع شركة الشحن ونرد عليك بالموعد الجديد على طول." },
+  { t:"تأكيد قبل الشحن", x:"تمام يا فندم ✅ هنأكد طلبك تليفونيًا قبل الشحن، و{ship}. خلي موبايلك جنبك عشان المندوب يكلمك قبل ما يوصل." }
+]},
+{ cat:"استفسار", items:[
+  { t:"عايز تفاصيل أكتر", x:"أهلًا بيك 🌹 {product} متوفر دلوقتي بسعر {price}. ابعت لنا رسالة وهنبعت لك كل الصور والمقاسات والتفاصيل." },
+  { t:"متوفر ولا خلص؟", x:"متوفر يا فندم الحمد لله ✅ بس الكمية بتتحرك بسرعة. لو حابب تحجز {product} ابعت لنا في رسالة قبل ما تخلص." },
+  { t:"في ألوان أو مقاسات تانية؟", x:"أيوه يا فندم، في اختيارات تانية من {product} 🎨 ابعت لنا رسالة وهنبعت لك كل المتاح بالصور عشان تختار براحتك." },
+  { t:"إزاي أطلب؟", x:"الطلب سهل يا فندم 😊 ابعت لنا في رسالة: الاسم + رقم الموبايل + العنوان، وهنأكد معاك الطلب و{ship}، والدفع عند الاستلام." }
+]},
+{ cat:"زعلان", items:[
+  { t:"عميل زعلان من الخدمة", x:"حقك علينا وبنعتذر جدًا 🙏 رضاك أهم حاجة عندنا. ابعت لنا تفاصيل اللي حصل في رسالة وهنحلها لك بما يرضيك إن شاء الله." },
+  { t:"تعليق سلبي قدام الناس", x:"شكرًا إنك قلت لنا، وبنعتذر عن أي تقصير 🌹 كلامك بيهمنا وهنراجع الموضوع. ابعت لنا رقم الطلب خاص وهنصلّح الغلط فورًا." },
+  { t:"المنتج وصل فيه مشكلة", x:"بنعتذر جدًا يا فندم، ده مش المستوى اللي نرضاه ليك 🙏 ابعت لنا صورة المشكلة في رسالة وهنبدّل أو نرجّع حسب ما يريحك." },
+  { t:"بيهدد يكتب ريفيو وحش", x:"من حقك تقول رأيك يا فندم، وإحنا آسفين إن تجربتك ما كانتش كويسة 🙏 ادينا فرصة نصلّحها: ابعت لنا خاص وهنعوّضك بما يرضيك." }
+]},
+{ cat:"شكر", items:[
+  { t:"شكر على تعليق حلو", x:"تسلم يا فندم، كلامك أسعدنا 🌹 شكرًا لثقتك فينا، وإن شاء الله دايمًا عند حسن ظنك." },
+  { t:"عميل اشترى ومدح", x:"مبروك عليك {product} 🎉 سعداء إنه عجبك. لو احتجت أي حاجة إحنا موجودين، وتقييمك بيفرق معانا جدًا." },
+  { t:"طلب تقييم بأدب", x:"شكرًا لتعاملك معانا يا فندم 🌟 لو {product} عجبك، رأيك في تعليق هيساعد غيرك وبيفرق معانا. ولو في أي ملاحظة قولنا ونصلّحها." },
+  { t:"شكر + عرض لعميل قديم", x:"وحشتنا يا فندم 🌹 عشان إنت من عملائنا المميزين، تابعنا الفترة الجاية في عروض حلوة على {product} هتعجبك إن شاء الله." }
+]}
+];
+function workReplyValues(v){
+  v = v || {};
+  return {
+    product: String(v.product || "").trim() || "[المنتج]",
+    price: String(v.price || "").trim() || "[السعر]",
+    ship: String(v.ship || "").trim() || "التوصيل خلال أيام عمل قليلة"
+  };
+}
+function quickRepliesFor(cat, v){
+  var vals = workReplyValues(v);
+  var out = [];
+  WORK_REPLIES.forEach(function(g){
+    if(cat && cat !== "الكل" && g.cat !== cat) return;
+    g.items.forEach(function(item){
+      out.push({ cat:g.cat, t:item.t, x:fill(item.x, vals) });
+    });
+  });
+  return out;
+}
+function cleanQueryPart(s){ return String(s || "").trim().replace(/\s+/g, " "); }
+function buildGroupQueries(kw, field, city){
+  kw = cleanQueryPart(kw); field = cleanQueryPart(field); city = cleanQueryPart(city);
+  var combos = [];
+  function add(parts){
+    var q = parts.filter(Boolean).join(" ").trim();
+    if(q && combos.indexOf(q) === -1) combos.push(q);
+  }
+  if(kw){ add([kw]); add([kw, city]); add([kw, "مصر"]); }
+  if(field){
+    add([field, city]);
+    add(["بيع وشراء", field, city]);
+    add(["جروبات", field, city]);
+    add(["تسويق", field, city]);
+    add([field, "مصر"]);
+  }
+  if(kw && field) add([kw, field]);
+  if(!kw && !field && city){ add(["بيع وشراء", city]); add(["جروبات", city]); }
+  return combos;
+}
+function groupSearchUrl(q){
+  return "https://www.facebook.com/search/groups/?q=" + encodeURIComponent(q);
+}
+function buildDailyPlan(product, platform, goal){
+  product = cleanQueryPart(product) || "منتجك";
+  platform = cleanQueryPart(platform) || "فيسبوك";
+  goal = cleanQueryPart(goal) || "مبيعات";
+  var platformTask = {
+    "فيسبوك": "انشر البوست على صفحتك، وبعدها نسخة بصياغة مختلفة في جروب واحد أو اتنين مناسبين من بحث الجروبات — واقرأ قوانين كل جروب الأول.",
+    "إنستجرام": "انشر ريل قصير عن " + product + " وحط السعر وطريقة الطلب في الكابشن، وثبّت تعليق فيه التفاصيل.",
+    "واتساب": "حط حالة واتساب بصورة " + product + " والسعر، وابعت رسالة قصيرة لعملائك القدام بس — من غير سبام لأرقام ما تعرفكش.",
+    "تيك توك": "صوّر فيديو قصير وانت بتوري " + product + " على الطبيعة، وابدأ بجملة تشد في أول 3 ثواني، وثبّت تعليق بالسعر وطريقة الطلب."
+  }[platform] || "انشر المحتوى على " + platform + " وحط السعر وطريقة الطلب بوضوح.";
+  var goalTask = {
+    "مبيعات": "ركّز على السعر والعرض وطريقة الطلب في كل بوست، وخلي الدعوة واضحة: «ابعت رسالة واحجز».",
+    "تفاعل وتعليقات": "اسأل سؤال سهل في آخر البوست (زي: تختار أنهي لون؟) ورد على كل تعليق بسؤال يكمل الكلام.",
+    "متابعين جدد": "اعمل محتوى يفيد ناس ما تعرفكش: نصيحة أو مقارنة أو غلطة شائعة في مجالك، وادعوهم يتابعوك للي جاي.",
+    "عرض خاص": "اعلن العرض بموعد انتهاء واضح، وكرر التذكير بيه في ستوري أو حالة قبل ما يخلص بساعات."
+  }[goal] || "خلي هدفك واضح في كل بوست النهاردة: " + goal + ".";
+  return [
+    { when:"الصبح", task:"جهّز صورة واضحة لـ" + product + " في نور كويس، واكتب بوست قصير: المشكلة، الحل، السعر، وطريقة الطلب.", hint:"الصورة الواضحة أهم من الكلام الكتير." },
+    { when:"الضهر", task:platformTask, hint:"ده وقت نشاط ناس كتير على الموبايل." },
+    { when:"بعد الضهر", task:goalTask, hint:"هدف النهاردة: " + goal + "." },
+    { when:"العصر", task:"رد على كل تعليق ورسالة بسرعة من «ردود سريعة على التعليقات» هنا — انسخ الرد المناسب والصقه بنفسك، وعدّل كلمة أو اتنين عشان ما يبانش مكرر.", hint:"الرد السريع بيحوّل السائل لعميل." },
+    { when:"المغرب", task:"انشر ستوري أو حالة تانية عن " + product + ": صورة من زاوية مختلفة أو رأي عميل، مع سؤال صغير يشجع الرد.", hint:"المغرب وبالليل أعلى أوقات تصفح." },
+    { when:"بالليل", task:"تابع اللي سألوا النهاردة وما طلبوش برسالة مهذبة واحدة بس، وسجّل طلبات اليوم وأسئلة الناس المتكررة.", hint:"من غير إلحاح — رسالة واحدة تكفي." },
+    { when:"قبل النوم", task:"راجع أرقام اليوم: أنهي بوست جاب تعليقات وطلبات أكتر؟ اكتب ملاحظة واحدة وبكرة كرر اللي نجح بصياغة جديدة.", hint:"كده كل يوم هتتعلم من اللي قبله." }
+  ];
+}
+function dailyPlanText(product, platform, goal){
+  var items = buildDailyPlan(product, platform, goal);
+  var head = "خطة نشر اليوم — " + (cleanQueryPart(product) || "منتجك") +
+    " على " + (cleanQueryPart(platform) || "فيسبوك") +
+    " (الهدف: " + (cleanQueryPart(goal) || "مبيعات") + ")";
+  return head + "\n\n" + items.map(function(it, i){
+    return (i + 1) + ") " + it.when + ": " + it.task;
+  }).join("\n\n");
+}
+
+/* ============ platforms + tools ============ */
+var PLATFORMS = [
+{ id:"fb", name:"فيسبوك", letter:"f", color:"#1877f2", tools:[
+  { id:"fb-quick-replies", name:"ردود سريعة على التعليقات", desc:"ردود جاهزة تنسخها وتلصقها بنفسك — مش رد تلقائي",
+    fields:[S("cat","نوع التعليق",["سعر","شحن","استفسار","زعلان","شكر"]), T("product","المنتج أو الخدمة","مثال: شنطة جلد طبيعي","شنطة جلد طبيعي"), T("price","السعر","مثال: 450 جنيه","450 جنيه"), T("ship","الشحن أو مدة التوصيل","مثال: توصيل 2-3 أيام","توصيل 2-3 أيام لجميع المحافظات")],
+    gen:function(v){
+      var list = quickRepliesFor(v.cat || "سعر", v);
+      return "انسخ الرد اللي يعجبك والصقه بنفسك تحت التعليق (مفيش رد تلقائي، عشان حسابك ما يتقفلش):\n\n" +
+        list.map(function(r){ return "— " + r.t + ":\n" + r.x; }).join("\n\n");
+    } },
+  { id:"fb-groups", name:"بحث جروبات فيسبوك", desc:"روابط بحث جروبات جاهزة تفتحها بنفسك",
+    fields:[T("kw","كلمات مفتاحية","مثال: بيع ملابس حريمي","بيع ملابس حريمي"), T("field","المجال","مثال: ملابس","ملابس"), T("city","المدينة أو المحافظة","مثال: القاهرة","القاهرة")],
+    gen:function(v){
+      var queries = buildGroupQueries(v.kw, v.field, v.city);
+      if(!queries.length) return "اكتب كلمة مفتاحية أو مجال أو مدينة على الأقل، وهنعمل لك روابط بحث الجروبات.";
+      return "افتح الرابط بنفسك في فيسبوك واختار الجروبات النشيطة (البرنامج مش بيدخل حسابك):\n\n" +
+        queries.map(function(q){ return "🔍 " + q + "\n" + groupSearchUrl(q); }).join("\n\n") +
+        "\n\nاقرأ قوانين كل جروب قبل النشر، وما تنشرش نفس البوست في جروبات كتير ورا بعض عشان ما يتحسبش سبام.";
+    } },
+  { id:"fb-daily-plan", name:"خطة نشر وتسويق يومية", desc:"يومك مترتب من الصبح لبالليل خطوة خطوة",
+    fields:[T("product","المنتج أو الخدمة","مثال: شنطة جلد طبيعي","شنطة جلد طبيعي"), S("platform","المنصة الأساسية",["فيسبوك","إنستجرام","واتساب","تيك توك"]), S("goal","هدف النهاردة",["مبيعات","تفاعل وتعليقات","متابعين جدد","عرض خاص"])],
+    gen:function(v){ return dailyPlanText(v.product, v.platform, v.goal); } },
+  { id:"fb-post", name:"مولّد بوستات فيسبوك", desc:"بوستات جاهزة للنشر عن منتجك أو خدمتك",
+    fields:[T("product","المنتج أو الخدمة","مثال: شنطة جلد طبيعي","شنطة جلد طبيعي"), T("benefit","أهم ميزة","مثال: بتقعد سنين من غير ما تبوظ","جلد طبيعي 100% وبتقعد سنين"), S("tone","الأسلوب",["حماسي","ودود","عرض خاص"])],
+    gen:function(v){ v.product=v.product||"منتجنا"; v.benefit=v.benefit||"جودة تستاهلها";
+      return variants([
+        "لو بتدور على {product} بجد، وقّف سكرول ✋\n{benefit}، وسعرها هيعجبك.\nابعت لنا رسالة دلوقتي وهنرد عليك على طول 📩",
+        "جديد عندنا 🔥\n{product} — {benefit}.\nالكمية محدودة، واللي يلحق الأول هو الكسبان.\nللطلب: ابعت رسالة للصفحة.",
+        "سؤال سريع: إيه أكتر حاجة بتضايقك وانت بتشتري {product}؟\nإحنا حليناها: {benefit}.\nجرّب بنفسك وقولنا رأيك في التعليقات 👇",
+        "{product} وصلت أخيرًا 🎉\n{benefit}، وشحن لجميع المحافظات.\nاكتب «عايز» في تعليق وهنبعت لك التفاصيل."
+      ], v, 3); } },
+  { id:"fb-hash", name:"هاشتاجات فيسبوك", desc:"هاشتاجات مناسبة لموضوع البوست",
+    fields:[T("kw","موضوع البوست","مثال: عروض ملابس شتوي","عروض ملابس شتوي")],
+    gen:function(v){ return hashtags(v.kw||"تسويق", ["#مصر","#عروض","#تسوق_اونلاين","#خصومات","#جديد","#اونلاين","#توصيل","#القاهرة"], 12); } },
+  { id:"fb-ad", name:"نص إعلان ممول", desc:"إعلان قصير يشد ويبيع",
+    fields:[T("product","المنتج","مثال: كورس إنجليزي للأطفال","كورس إنجليزي للأطفال"), T("offer","العرض","مثال: خصم 40% لحد آخر الأسبوع","خصم 40% لحد آخر الأسبوع"), T("cta","الدعوة للإجراء","مثال: احجز مكانك دلوقتي","احجز مكانك دلوقتي")],
+    gen:function(v){ v.product=v.product||"منتجنا"; v.offer=v.offer||"عرض لفترة محدودة"; v.cta=v.cta||"اطلب دلوقتي";
+      return variants([
+        "🔥 {offer}\n{product} بالجودة اللي تستاهلها.\n{cta} قبل ما العرض يخلص!",
+        "بتدور على {product}؟ وصلت للمكان الصح ✅\n{offer} — {cta}.",
+        "أخيرًا… {product} بسعر مش هيتكرر.\n{offer}.\n{cta} 👇"
+      ], v, 3); } },
+  { id:"fb-neg", name:"رد على تعليق سلبي", desc:"ردود هادية تحوّل الزعلان لعميل",
+    fields:[T("name","اسم العميل (اختياري)","مثال: أستاذ أحمد","أستاذ أحمد"), T("issue","المشكلة","مثال: تأخير الشحن","تأخير الشحن")],
+    gen:function(v){ v.name=v.name||"حضرتك"; v.issue=v.issue||"اللي حصل";
+      return variants([
+        "{name}، حقك علينا وبنعتذر جدًا عن {issue} 🙏\nابعت لنا رقم الطلب في رسالة وهنحلها لك في أسرع وقت، رضاك أهم حاجة عندنا.",
+        "شكرًا إنك قلت لنا يا {name}، بنعتذر عن {issue}.\nفريقنا هيتواصل معاك دلوقتي عشان نصلّح الموضوع، وده وعد مننا.",
+        "{name} إحنا آسفين فعلًا عن {issue}، ده مش مستوانا.\nكلمنا خاص وهنعوّضك بما يرضيك إن شاء الله."
+      ], v, 3); } },
+  { id:"fb-cpc", name:"حاسبة تكلفة الإعلان", desc:"احسب CPC وCPM وCTR من أرقام حملتك",
+    fields:[N("spend","المبلغ المصروف (جنيه)","مثال: 500","500"), N("impr","مرات الظهور","مثال: 20000","20000"), N("clicks","عدد النقرات","مثال: 400","400")],
+    gen:function(v){ var s=num(v.spend), i=num(v.impr), c=num(v.clicks);
+      if(!s||!i) return "اكتب المبلغ المصروف ومرات الظهور على الأقل عشان أحسب لك.";
+      var out = "تكلفة الألف ظهور CPM = " + fmt(s/i*1000) + " جنيه";
+      if(c){ out += "\nتكلفة النقرة CPC = " + fmt(s/c) + " جنيه";
+             out += "\nنسبة النقر CTR = " + fmt(c/i*100) + "%";
+             out += "\n\n" + (c/i*100 >= 1 ? "CTR كويس (فوق 1%)، الإعلان بيشد الناس ✅" : "CTR أقل من 1%، جرّب تغيّر الصورة أو أول سطر في الإعلان."); }
+      return out; } }
+]},
+{ id:"ig", name:"إنستجرام", letter:"◎", color:"#e1306c", tools:[
+  { id:"ig-caption", name:"مولّد كابشن إنستجرام", desc:"كابشنات جاهزة لصورك وريلزك",
+    fields:[T("topic","موضوع الصورة أو الريل","مثال: قهوة الصبح في الكافيه","قهوة الصبح"), S("mood","المزاج",["خفيف ومرح","ملهم","بيعي"])],
+    gen:function(v){ v.topic=v.topic||"اللحظة دي";
+      var bank = {
+        "خفيف ومرح":["{topic}… وده كل اللي محتاجه النهاردة ☕✨\nمين معايا؟","لو {topic} مش جزء من يومك، فايتك كتير 😄","مزاج النهاردة برعاية {topic} 🎶"],
+        "ملهم":["كل يوم بداية جديدة، و{topic} أول خطوة 🌅","ما تستناش اللحظة المثالية… اصنعها، زي {topic} بالظبط.","النجاح بيبدأ من عادات صغيرة، و{topic} واحدة منها 💪"],
+        "بيعي":["{topic} متوفر دلوقتي 🔥\nاطلب من اللينك في البايو قبل ما يخلص.","شفت {topic}؟ ده اللي الكل بيتكلم عنه 👀\nالتفاصيل في البايو.","عرض خاص على {topic} لفترة محدودة ⏰\nابعت DM للحجز."]
+      };
+      return variants(bank[v.mood]||bank["خفيف ومرح"], v, 3); } },
+  { id:"ig-hash", name:"هاشتاجات إنستجرام", desc:"30 هاشتاج جاهزين للنسخ",
+    fields:[T("kw","الكلمة الأساسية","مثال: اكل مصري","اكل مصري")],
+    gen:function(v){ return hashtags(v.kw||"مصر", ["#مصر","#القاهرة","#انستجرام","#اكسبلور","#ترند","#يوميات","#تصويري","#حب","#سعادة","#صباح_الخير","#egypt","#cairo","#explore","#viral","#instagood","#photooftheday","#love","#happy","#follow","#like"], 30); } },
+  { id:"ig-bio", name:"مولّد بايو إنستجرام", desc:"بايو قصير يعرّف بيك صح",
+    fields:[T("name","اسمك أو البراند","مثال: سارة | مصممة","سارة"), T("field","مجالك","مثال: تصميم سوشيال ميديا","تصميم سوشيال ميديا"), T("cta","الدعوة","مثال: للحجز ابعت DM","للحجز ابعت DM")],
+    gen:function(v){ v.name=v.name||"اسمك"; v.field=v.field||"مجالك"; v.cta=v.cta||"تواصل معايا";
+      return variants([
+        "{name} ✨\n{field}\n📩 {cta}",
+        "أهلًا بيك عند {name} 👋\nبشتغل في {field}\n{cta} ⬇️",
+        "{field} | {name}\nبنعمل شغل يتشاف ويتباع 🔥\n{cta}"
+      ], v, 3); } },
+  { id:"ig-reels", name:"أفكار ريلز", desc:"أفكار فيديوهات قصيرة لمجالك",
+    fields:[T("field","مجالك","مثال: حلويات شرقية","حلويات شرقية")],
+    gen:function(v){ v.field=v.field||"مجالك";
+      return variants([
+        "1) «3 أخطاء بتخرب {field}» — عدّهم بسرعة على الكاميرا\n2) قبل/بعد في 5 ثواني\n3) رد على أكتر سؤال بيجيلك في التعليقات",
+        "1) يوم في حياة صاحب شغل {field}\n2) «لو كنت مكانك» — نصيحة واحدة قوية\n3) كواليس الشغل من ورا الكاميرا",
+        "1) تحدّي 60 ثانية في {field}\n2) أرخص مقابل أغلى — قارن بينهم\n3) اسأل متابعينك سؤال وخليهم يجاوبوا في التعليقات"
+      ], v, 3); } },
+  { id:"ig-eng", name:"حاسبة معدل التفاعل", desc:"اعرف قوة حسابك بالنسبة لمتابعينك",
+    fields:[N("followers","عدد المتابعين","مثال: 10000","10000"), N("likes","متوسط اللايكات","مثال: 450","450"), N("comments","متوسط التعليقات","مثال: 30","30")],
+    gen:function(v){ var f=num(v.followers), l=num(v.likes), c=num(v.comments);
+      if(!f) return "اكتب عدد المتابعين عشان أحسب لك المعدل.";
+      var rate=(l+c)/f*100;
+      var verdict = rate>=6 ? "ممتاز 🔥 حسابك حيّ والناس متفاعلة." : rate>=3 ? "كويس جدًا ✅ فوق المتوسط." : rate>=1 ? "مقبول، بس محتاج محتوى يشد أكتر." : "ضعيف، ركّز على الريلز والأسئلة في الكابشن.";
+      return "معدل التفاعل = " + fmt(rate) + "%\n" + verdict + "\n\nالمتوسط العام لحسابات إنستجرام حوالين 1% – 3%."; } }
+]},
+{ id:"tt", name:"تيك توك", letter:"♪", color:"#111111", tools:[
+  { id:"tt-hook", name:"هوكات تيك توك", desc:"أول 3 ثواني تخلي الناس تكمل",
+    fields:[T("topic","موضوع الفيديو","مثال: تخسيس من غير حرمان","تخسيس من غير حرمان")],
+    gen:function(v){ v.topic=v.topic||"الموضوع ده";
+      return variants([
+        "«وقف! لو مهتم بـ{topic} الفيديو ده ليك»",
+        "«محدش هيقولك كده عن {topic}… بس أنا هقولك»",
+        "«جربت {topic} لمدة 30 يوم، والنتيجة صدمتني»",
+        "«3 حاجات غلط بتعملها في {topic} وانت مش واخد بالك»",
+        "«لو عرفت المعلومة دي بدري عن {topic} كان زماني وفّرت كتير»"
+      ], v, 4); } },
+  { id:"tt-cap", name:"كابشن + هاشتاج تيك توك", desc:"وصف فيديو جاهز بهاشتاجاته",
+    fields:[T("topic","موضوع الفيديو","مثال: وصفة مكرونة سريعة","وصفة مكرونة سريعة")],
+    gen:function(v){ v.topic=v.topic||"الفيديو";
+      var cap = fill(shuffle(["{topic} في أقل من دقيقة 🔥 جرّب وقولي رأيك","السر كله في آخر الفيديو 👀 {topic}","مين جرب {topic} قبل كده؟ اكتب في التعليقات 👇"])[0], v);
+      return cap + "\n\n" + hashtags(v.topic, ["#fyp","#foryou","#viral","#مصر","#اكسبلور","#ترند","#تيك_توك"], 10); } },
+  { id:"tt-ideas", name:"أفكار محتوى تيك توك", desc:"أفكار فيديوهات لمجالك",
+    fields:[T("field","مجالك","مثال: صيانة موبايلات","صيانة موبايلات")],
+    gen:function(v){ v.field=v.field||"مجالك";
+      return variants([
+        "• «إزاي تعرف إنك بتتضحك عليك في {field}»\n• أغرب طلب جالك من عميل (احكيه)\n• أداة رخيصة بتوفر عليك كتير في {field}",
+        "• قبل/بعد لشغلانة حقيقية\n• «لو معاك 100 جنيه بس» — تبدأ إزاي في {field}\n• رد على تعليق سلبي بفيديو",
+        "• سلسلة «معلومة في 30 ثانية» عن {field}\n• قارن بين طريقتين وسيب الناس تختار\n• كواليس يومك في الشغل"
+      ], v, 3); } },
+  { id:"tt-script", name:"سكربت فيديو قصير", desc:"هيكل فيديو 30-45 ثانية",
+    fields:[T("topic","الموضوع","مثال: إزاي تختار لابتوب للشغل","إزاي تختار لابتوب للشغل"), T("point","أهم نقطة","مثال: الرام أهم من المعالج","الرام أهم من المعالج")],
+    gen:function(v){ v.topic=v.topic||"الموضوع"; v.point=v.point||"النقطة الأساسية";
+      return fill("🎬 سكربت جاهز:\n\n" +
+        "0-3 ثواني (الهوك): «لو بتفكر في {topic}، اسمع دي الأول»\n" +
+        "3-15 ثانية (المشكلة): احكي الغلطة اللي أغلب الناس بتقع فيها\n" +
+        "15-35 ثانية (الحل): «الحل ببساطة: {point}» + مثال سريع\n" +
+        "35-45 ثانية (النهاية): «تابعني عشان الجزء التاني، واكتب سؤالك في التعليقات»", v); } },
+  { id:"tt-trend", name:"عناوين فيديو ترند", desc:"عناوين بصيغ منتشرة",
+    fields:[T("topic","الموضوع","مثال: تعلم الإنجليزي","تعلم الإنجليزي")],
+    gen:function(v){ v.topic=v.topic||"الموضوع";
+      return variants([
+        "POV: أول مرة تجرب {topic} 😂",
+        "أنا بعد ما فهمت {topic} أخيرًا 🔥",
+        "{topic}… بس على الطريقة المصرية 🇪🇬",
+        "ليه محدش بيتكلم عن {topic}؟ 👀",
+        "يوم 1 من تحدّي {topic} 💪"
+      ], v, 4); } }
+]},
+{ id:"yt", name:"يوتيوب", letter:"▶", color:"#ff0000", tools:[
+  { id:"yt-title", name:"عناوين فيديو يوتيوب", desc:"عناوين تجيب نقرات",
+    fields:[T("topic","موضوع الفيديو","مثال: شرح التسويق بالعمولة","التسويق بالعمولة")],
+    gen:function(v){ v.topic=v.topic||"الموضوع";
+      return variants([
+        "{topic} من الصفر | شرح كامل للمبتدئين 2026",
+        "إزاي تبدأ {topic} وانت معكش فلوس؟ (خطوة بخطوة)",
+        "أخطاء قاتلة في {topic} ابعد عنها فورًا",
+        "{topic} في 10 دقايق بس — الدليل المختصر",
+        "جربت {topic} لمدة شهر… دي الحقيقة كاملة"
+      ], v, 4); } },
+  { id:"yt-desc", name:"وصف فيديو يوتيوب", desc:"وصف جاهز بروابط وأقسام",
+    fields:[T("topic","موضوع الفيديو","مثال: شرح التسويق بالعمولة","شرح التسويق بالعمولة"), T("channel","اسم القناة","مثال: ملك التسويق","ملك التسويق")],
+    gen:function(v){ v.topic=v.topic||"الفيديو"; v.channel=v.channel||"قناتنا";
+      return fill("في الفيديو ده هنتكلم عن {topic} بالتفصيل وبأسلوب بسيط يناسب المبتدئين.\n\n⏱️ أقسام الفيديو:\n00:00 المقدمة\n01:30 الأساسيات\n05:00 التطبيق العملي\n09:00 الخلاصة والنصايح\n\n🔔 اشترك في {channel} وفعّل الجرس عشان يوصلك كل جديد.\n💬 اكتب سؤالك في التعليقات وهنرد عليك.\n\n#تسويق #شرح #مبتدئين", v); } },
+  { id:"yt-tags", name:"تاجات يوتيوب", desc:"كلمات مفتاحية للفيديو",
+    fields:[T("topic","موضوع الفيديو","مثال: التسويق بالعمولة","التسويق بالعمولة")],
+    gen:function(v){ var t=(v.topic||"تسويق").trim();
+      var tags=[t, t+" للمبتدئين", "شرح "+t, t+" 2026", "ازاي "+t, t+" من الصفر", t+" بالعربي", "تعلم "+t, t+" خطوة بخطوة", "افضل طريقة "+t];
+      return tags.join(", "); } },
+  { id:"yt-intro", name:"سكربت بداية فيديو", desc:"أول 30 ثانية تمسك المشاهد",
+    fields:[T("topic","الموضوع","مثال: التسويق بالعمولة","التسويق بالعمولة"), T("promise","الوعد للمشاهد","مثال: هتعرف تبدأ من غير رأس مال","هتعرف تبدأ من غير رأس مال")],
+    gen:function(v){ v.topic=v.topic||"الموضوع"; v.promise=v.promise||"هتطلع فاهم كل حاجة";
+      return variants([
+        "«لو سمعت عن {topic} وحاسس إنه معقد، الفيديو ده معمول عشانك. في آخر الفيديو {promise}. يلا بينا»",
+        "«أغلب الناس بتغلط في {topic} من أول خطوة. النهاردة هوريك الطريقة الصح، و{promise}»",
+        "«استنى قبل ما تقفل! اللي هقوله عن {topic} هيفرق معاك، و{promise}»"
+      ], v, 3); } },
+  { id:"yt-ideas", name:"أفكار فيديوهات يوتيوب", desc:"أفكار قناة لمجالك",
+    fields:[T("field","مجال القناة","مثال: شغل أونلاين","شغل أونلاين")],
+    gen:function(v){ v.field=v.field||"مجالك";
+      return variants([
+        "1) دليل المبتدئين الكامل في {field}\n2) مقارنة بين أشهر طريقتين في {field}\n3) «يوم في حياتي» وانت شغال في {field}",
+        "1) أسئلة المتابعين عن {field} — فيديو إجابات\n2) تجربة 30 يوم في {field} والنتائج\n3) أدوات مجانية لازم تعرفها في {field}",
+        "1) أخطاء شفتها بنفسي في {field}\n2) دراسة حالة: نجاح حقيقي في {field}\n3) خطة أول 90 يوم في {field}"
+      ], v, 3); } }
+]},
+{ id:"wa", name:"واتساب", letter:"✆", color:"#25d366", tools:[
+  { id:"wa-welcome", name:"رسالة ترحيب واتساب", desc:"أول رسالة للعميل الجديد",
+    fields:[T("biz","اسم النشاط","مثال: متجر النور","متجر النور")],
+    gen:function(v){ v.biz=v.biz||"نشاطنا";
+      return variants([
+        "أهلًا وسهلًا بيك في {biz} 👋\nسعداء بتواصلك معانا. اكتب طلبك أو سؤالك وهنرد عليك في أسرع وقت إن شاء الله.",
+        "نورت {biz} 🌟\nإحنا موجودين من 10 صباحًا لـ10 مساءً. قولنا محتاج إيه وهنساعدك على طول.",
+        "أهلًا بيك 🌹 شكرًا لتواصلك مع {biz}.\nللعروض اكتب «عروض»، وللطلب اكتب اسم المنتج."
+      ], v, 3); } },
+  { id:"wa-offer", name:"رسالة عرض واتساب", desc:"عرض يتبعت لقائمة العملاء",
+    fields:[T("product","المنتج","مثال: عطر العود الملكي","عطر العود الملكي"), T("price","السعر بعد الخصم","مثال: 299 بدل 450 جنيه","299 بدل 450 جنيه")],
+    gen:function(v){ v.product=v.product||"منتجنا"; v.price=v.price||"سعر خاص";
+      return variants([
+        "🔥 عرض النهاردة بس!\n{product} بـ{price}.\nالكمية محدودة، رد بـ«عايز» وهنحجز لك واحد.",
+        "عميلنا العزيز 🌟\n{product} نزل عليه عرض: {price}.\nللطلب رد على الرسالة دي وهنجهز طلبك فورًا.",
+        "فرصة ما تتفوتش ⏰\n{product} — {price} + شحن سريع.\nالعرض ساري لحد نفاد الكمية."
+      ], v, 3); } },
+  { id:"wa-price", name:"رد سريع على الأسعار", desc:"رد مهذب على «بكام؟»",
+    fields:[T("product","المنتج","مثال: الشنطة الجلد","الشنطة الجلد"), T("price","السعر","مثال: 650 جنيه","650 جنيه")],
+    gen:function(v){ v.product=v.product||"المنتج"; v.price=v.price||"السعر في الرسالة";
+      return variants([
+        "أهلًا بيك 🌹\nسعر {product} هو {price}، ومتاح شحن لجميع المحافظات.\nتحب أبعت لك الصور والتفاصيل؟",
+        "نورتنا 👋 {product} بـ{price}.\nلو حابب تطلب، ابعت اسمك وعنوانك وهنأكد الطلب على طول.",
+        "سعر {product}: {price} ✅\nالدفع عند الاستلام متاح. أي استفسار تاني أنا معاك."
+      ], v, 3); } },
+  { id:"wa-follow", name:"رسالة متابعة عميل", desc:"متابعة من غير إزعاج",
+    fields:[T("name","اسم العميل","مثال: أستاذة منى","أستاذة منى"), T("product","المنتج اللي سأل عنه","مثال: الكورس","الكورس")],
+    gen:function(v){ v.name=v.name||"حضرتك"; v.product=v.product||"المنتج";
+      return variants([
+        "أهلًا {name} 🌹\nحبيت أطمن عليك بخصوص {product}، لسه مهتم ولا أبعت لك تفاصيل أكتر؟",
+        "{name}، معاك فريق المبيعات 👋\n{product} لسه متاح، ولو عندك أي سؤال أنا موجود.",
+        "مساء الخير {name} ✨\nفاكر {product} اللي سألت عنه؟ عملنا عليه عرض حلو، تحب تعرف التفاصيل؟"
+      ], v, 3); } },
+  { id:"wa-link", name:"مولّد رابط واتساب", desc:"رابط محادثة مباشر برقمك",
+    fields:[T("phone","رقم الموبايل بكود الدولة","مثال: 201012345678","201012345678"), T("msg","رسالة جاهزة (اختياري)","مثال: عايز أستفسر عن المنتج","عايز أستفسر عن المنتج")],
+    gen:function(v){ var p=String(v.phone||"").replace(/\D/g,"");
+      if(p.length<10) return "اكتب الرقم بكود الدولة من غير + أو مسافات، مثال: 201012345678";
+      var link="https://wa.me/"+p;
+      if(v.msg && v.msg.trim()) link+="?text="+encodeURIComponent(v.msg.trim());
+      return "رابطك جاهز:\n"+link+"\n\nحطه في البايو أو البوست، وأي حد يدوس عليه هيكلمك واتساب على طول."; } }
+]},
+{ id:"tg", name:"تليجرام", letter:"✈", color:"#229ed9", tools:[
+  { id:"tg-post", name:"بوست قناة تليجرام", desc:"منشور جاهز لقناتك",
+    fields:[T("topic","موضوع البوست","مثال: خصم على الكورسات","خصم على الكورسات"), T("link","رابط (اختياري)","مثال: t.me/channel","")],
+    gen:function(v){ v.topic=v.topic||"جديدنا";
+      var base=variants([
+        "📢 {topic}\n\nالتفاصيل كاملة في أول تعليق 👇\nشارك البوست مع اللي يهمه الأمر.",
+        "🔥 جديد: {topic}\n\nما تفوتش الفرصة، واكتب رأيك في التعليقات.",
+        "✨ {topic}\n\nتابع القناة عشان يوصلك كل جديد أول بأول."
+      ], v, 3);
+      if(v.link && v.link.trim()) base += "\n\n🔗 " + v.link.trim();
+      return base; } },
+  { id:"tg-pin", name:"رسالة تثبيت قناة", desc:"رسالة مثبتة تعرّف بالقناة",
+    fields:[T("channel","اسم القناة","مثال: ملك التسويق","ملك التسويق"), T("about","القناة بتقدم إيه","مثال: أدوات تسويق مجانية كل يوم","أدوات تسويق مجانية كل يوم")],
+    gen:function(v){ v.channel=v.channel||"قناتنا"; v.about=v.about||"محتوى مفيد كل يوم";
+      return fill("📌 أهلًا بيك في {channel}\n\nهنا هتلاقي {about}.\n\n🔔 فعّل الإشعارات عشان ما يفوتكش حاجة\n📩 للتواصل والإعلانات: راسل الأدمن\n🤝 شارك القناة مع أصحابك وخلينا نكبر سوا", v); } },
+  { id:"tg-ad", name:"إعلان منتج تليجرام", desc:"إعلان قصير للقنوات والجروبات",
+    fields:[T("product","المنتج","مثال: قالب سيرة ذاتية احترافي","قالب سيرة ذاتية احترافي"), T("price","السعر","مثال: 99 جنيه","99 جنيه")],
+    gen:function(v){ v.product=v.product||"منتجنا"; v.price=v.price||"سعر خاص";
+      return variants([
+        "🛒 {product}\n💰 السعر: {price}\n📩 للطلب راسلنا خاص\n⚡ تسليم فوري",
+        "🔥 متوفر دلوقتي: {product}\nبـ{price} بس، لفترة محدودة.\nاكتب «طلب» في التعليقات وهنكلمك.",
+        "✨ {product} — {price}\nجودة مضمونة ودعم بعد الشراء.\nللطلب: رسالة خاصة."
+      ], v, 3); } },
+  { id:"tg-welcome", name:"ترحيب أعضاء جدد", desc:"رسالة ترحيب للجروب",
+    fields:[T("group","اسم الجروب","مثال: مسوقين مصر","مسوقين مصر")],
+    gen:function(v){ v.group=v.group||"الجروب";
+      return variants([
+        "أهلًا بالأعضاء الجدد في {group} 👋🎉\nعرّف بنفسك في رسالة، واقرأ القوانين المثبتة. نورتونا!",
+        "نورت {group} 🌟\nهنا بنساعد بعض وبنشارك خبراتنا. اسأل براحتك، مفيش سؤال صغير.",
+        "مرحبًا بيك في {group} 🤝\nابدأ بتعريف سريع: اسمك ومجالك وهدفك من الانضمام."
+      ], v, 3); } },
+  { id:"tg-ideas", name:"أفكار محتوى قناة", desc:"خطة محتوى أسبوعية سريعة",
+    fields:[T("field","مجال القناة","مثال: تسويق إلكتروني","تسويق إلكتروني")],
+    gen:function(v){ v.field=v.field||"مجالك";
+      return "خطة أسبوع لقناة " + v.field + ":\n\n" +
+        "السبت: معلومة سريعة في سطرين\n" +
+        "الأحد: أداة مجانية مفيدة + رابطها\n" +
+        "الاتنين: سؤال للنقاش مع الأعضاء\n" +
+        "التلات: خطأ شائع في " + v.field + " وتصحيحه\n" +
+        "الأربع: دراسة حالة أو قصة نجاح\n" +
+        "الخميس: ملخص أهم بوستات الأسبوع\n" +
+        "الجمعة: مسابقة خفيفة أو هدية للمتفاعلين"; } }
+]},
+{ id:"x", name:"إكس (تويتر)", letter:"𝕏", color:"#000000", tools:[
+  { id:"x-tweet", name:"مولّد تغريدات", desc:"تغريدات قصيرة تجيب تفاعل",
+    fields:[T("topic","الموضوع","مثال: الشغل الحر","الشغل الحر")],
+    gen:function(v){ v.topic=v.topic||"الموضوع ده";
+      return variants([
+        "أكبر كذبة عن {topic}: إنك محتاج تبدأ كبير.\nابدأ صغير، بس ابدأ النهاردة.",
+        "لو رجع بيا الزمن لأول يوم في {topic}، كنت هعمل حاجة واحدة بس: أبدأ بدري.",
+        "{topic} مش صعب… الصعب إنك تستمر وانت مش شايف نتيجة في الأول.",
+        "سؤال للنقاش: إيه أصعب حاجة واجهتك في {topic}؟ 👇"
+      ], v, 3); } },
+  { id:"x-thread", name:"مولّد ثريد", desc:"هيكل سلسلة تغريدات",
+    fields:[T("topic","موضوع الثريد","مثال: إزاي تسعّر خدمتك","إزاي تسعّر خدمتك")],
+    gen:function(v){ v.topic=v.topic||"الموضوع";
+      return "🧵 ثريد: " + v.topic + "\n\n" +
+        "1/ أغلب الناس بتغلط في " + v.topic + " من أول خطوة. في الثريد ده هقولك الطريقة الصح 👇\n\n" +
+        "2/ أول حاجة لازم تفهمها: الأساس قبل الأدوات.\n\n" +
+        "3/ تاني حاجة: طبّق على صغير وقيّم النتيجة.\n\n" +
+        "4/ تالت حاجة: كرّر اللي نجح وسيب اللي ما نجحش.\n\n" +
+        "5/ الخلاصة في تغريدة واحدة + دعوة للمتابعة والمشاركة 🔁"; } },
+  { id:"x-bio", name:"بايو إكس", desc:"بايو في 160 حرف",
+    fields:[T("role","شغلتك","مثال: مسوّق إلكتروني","مسوّق إلكتروني"), T("value","بتساعد مين بإيه","مثال: بساعد المتاجر تبيع أكتر","بساعد المتاجر تبيع أكتر")],
+    gen:function(v){ v.role=v.role||"صانع محتوى"; v.value=v.value||"بشارك خبرتي كل يوم";
+      return variants([
+        "{role} | {value} 🚀\nبشارك دروس عملية كل يوم",
+        "{value}\n{role} — تغريدات عن الشغل والنمو 📈",
+        "{role} 🇪🇬\n{value} | للتواصل: DM مفتوح"
+      ], v, 3); } },
+  { id:"x-hash", name:"هاشتاجات إكس", desc:"هاشتاجات مركزة من غير زحمة",
+    fields:[T("kw","الموضوع","مثال: شغل اونلاين","شغل اونلاين")],
+    gen:function(v){ return hashtags(v.kw||"تسويق", ["#مصر","#تسويق","#شغل_اونلاين","#ريادة_أعمال"], 5) + "\n\nنصيحة: على إكس 2-3 هاشتاجات كفاية، أكتر من كده بيقلل التفاعل."; } },
+  { id:"x-hook", name:"هوكات تغريدات", desc:"بدايات تشد القارئ",
+    fields:[T("topic","الموضوع","مثال: بناء جمهور","بناء جمهور")],
+    gen:function(v){ v.topic=v.topic||"الموضوع";
+      return variants([
+        "درست {topic} لمدة سنة. دي الخلاصة في تغريدة واحدة:",
+        "محدش هيقولك الحقيقة دي عن {topic}:",
+        "لو بدأت {topic} من الصفر النهاردة، هعمل الآتي:",
+        "7 دروس اتعلمتها بالطريقة الصعبة في {topic}:"
+      ], v, 4); } }
+]},
+{ id:"li", name:"لينكدإن", letter:"in", color:"#0a66c2", tools:[
+  { id:"li-post", name:"بوست لينكدإن احترافي", desc:"بوستات تبني صورتك المهنية",
+    fields:[T("topic","الموضوع أو الدرس","مثال: أهمية خدمة العملاء","أهمية خدمة العملاء"), T("field","مجالك","مثال: التسويق الإلكتروني","التسويق الإلكتروني")],
+    gen:function(v){ v.topic=v.topic||"الدرس ده"; v.field=v.field||"مجالي";
+      return variants([
+        "بعد سنين في {field}، اكتشفت إن {topic} مش رفاهية… دي أساس النجاح.\n\nاللي بيفرق بين المحترف وغيره مش الأدوات، لكن طريقة التفكير.\n\nإيه رأيكم؟ شاركوني تجربتكم في التعليقات.",
+        "درس اتعلمته بالطريقة الصعبة في {field}:\n\n{topic} أهم مما كنت متخيل.\n\nلو لسه في أول الطريق، ركّز عليها من دلوقتي وهتشكر نفسك بعدين.",
+        "سؤال لزملائي في {field}:\n\nإزاي بتتعاملوا مع {topic} في شغلكم اليومي؟\n\nمهتم أسمع تجارب حقيقية من الميدان."
+      ], v, 3); } },
+  { id:"li-headline", name:"العنوان الوظيفي Headline", desc:"سطر التعريف تحت اسمك",
+    fields:[T("role","وظيفتك","مثال: أخصائي تسويق إلكتروني","أخصائي تسويق إلكتروني"), T("skill","أقوى مهارة","مثال: إعلانات فيسبوك وجوجل","إعلانات فيسبوك وجوجل")],
+    gen:function(v){ v.role=v.role||"محترف"; v.skill=v.skill||"مهارات متعددة";
+      return variants([
+        "{role} | متخصص في {skill} | بساعد البراندات تنمو",
+        "{role} — {skill} | نتائج قابلة للقياس",
+        "أساعد الشركات تحقق نمو حقيقي | {role} | {skill}"
+      ], v, 3); } },
+  { id:"li-connect", name:"رسالة تواصل لينكدإن", desc:"رسالة اتصال مهذبة",
+    fields:[T("name","اسم الشخص","مثال: أستاذ محمد","أستاذ محمد"), T("reason","سبب التواصل","مثال: مهتم بمجال التسويق وبحب أتعلم من خبرتك","مهتم بمجال التسويق وبحب أتعلم من خبرتك")],
+    gen:function(v){ v.name=v.name||"حضرتك"; v.reason=v.reason||"حبيت أتواصل مع حضرتك";
+      return variants([
+        "أهلًا {name}،\nأنا {reason}. يسعدني أكون ضمن شبكة معارفك وأتابع محتواك القيّم.\nتحياتي.",
+        "مساء الخير {name}،\nتابعت منشوراتك واستفدت منها كتير، و{reason}. أتشرف بالتواصل معك.",
+        "{name}، أهلًا بيك.\n{reason}، وحبيت أبعت طلب اتصال. شكرًا لوقتك."
+      ], v, 3); } },
+  { id:"li-about", name:"ملخص البروفايل About", desc:"نبذة احترافية عنك",
+    fields:[T("role","وظيفتك","مثال: مسوّق إلكتروني","مسوّق إلكتروني"), T("years","سنين الخبرة","مثال: 5","5"), T("value","بتقدم إيه","مثال: إدارة حملات إعلانية تحقق مبيعات","إدارة حملات إعلانية تحقق مبيعات")],
+    gen:function(v){ v.role=v.role||"محترف"; v.years=v.years||"عدة"; v.value=v.value||"حلول عملية";
+      return fill("أنا {role} بخبرة {years} سنين في المجال.\n\nبشتغل على {value}، وبركّز دايمًا على النتائج الحقيقية مش الأرقام الشكلية.\n\nلو بتدور على حد يطوّر شغلك بجدية والتزام، يسعدني نتواصل.\n\n📩 الرسائل مفتوحة للفرص والتعاون.", v); } },
+  { id:"li-ideas", name:"أفكار بوستات لينكدإن", desc:"أفكار محتوى مهني",
+    fields:[T("field","مجالك","مثال: المبيعات","المبيعات")],
+    gen:function(v){ v.field=v.field||"مجالك";
+      return variants([
+        "• قصة فشل اتعلمت منها في {field}\n• أداة غيّرت طريقة شغلك\n• نصيحة كنت تتمنى تعرفها في أول شغلك",
+        "• تحليل لترند جديد في {field}\n• مقارنة بين مدرستين في الشغل\n• سؤال مفتوح لزملائك في المجال",
+        "• إنجاز صغير واحتفل بيه بتواضع\n• كتاب أو كورس أثّر فيك\n• «يوم في حياتي» كمحترف {field}"
+      ], v, 3); } }
+]},
+{ id:"sc", name:"سناب شات", letter:"👻", color:"#c9a800", tools:[
+  { id:"sc-caption", name:"كابشن ستوري سناب", desc:"نصوص قصيرة للستوري",
+    fields:[T("topic","موضوع الستوري","مثال: عرض النهاردة","عرض النهاردة")],
+    gen:function(v){ v.topic=v.topic||"النهاردة";
+      return variants([
+        "{topic} 🔥 اسحب لفوق",
+        "مين جاهز لـ{topic}؟ 👀",
+        "{topic}… والتفاصيل في الستوري الجاية ⏩",
+        "آخر فرصة: {topic} ⏰"
+      ], v, 4); } },
+  { id:"sc-ideas", name:"أفكار ستوري سناب", desc:"أفكار يومية لمتابعينك",
+    fields:[T("field","مجالك","مثال: كافيه","كافيه")],
+    gen:function(v){ v.field=v.field||"شغلك";
+      return variants([
+        "• صوّر أول طلب في اليوم في {field}\n• تصويت: ده ولا ده؟\n• سؤال وجواب مع المتابعين",
+        "• كواليس التحضير في {field}\n• عرض خاص لمتابعين سناب بس\n• «خمن السعر» — لعبة سريعة",
+        "• رأي عميل حقيقي (بإذنه)\n• عد تنازلي لمنتج جديد\n• يومك في 5 ستوريهات"
+      ], v, 3); } },
+  { id:"sc-ad", name:"نص إعلان سناب", desc:"إعلان قصير يشد في ثواني",
+    fields:[T("product","المنتج","مثال: تطبيق توصيل","تطبيق توصيل"), T("offer","العرض","مثال: أول طلب مجانًا","أول طلب مجانًا")],
+    gen:function(v){ v.product=v.product||"منتجنا"; v.offer=v.offer||"عرض خاص";
+      return variants([
+        "{product} وصل 🔥\n{offer} — اسحب لفوق وجرّب",
+        "لسه ما جربتش {product}؟\n{offer} لفترة محدودة ⏰",
+        "{offer} على {product} 🎉\nاسحب لفوق دلوقتي"
+      ], v, 3); } },
+  { id:"sc-follow", name:"دعوة متابعة سناب", desc:"نص تنشره في منصات تانية",
+    fields:[T("user","يوزر سناب","مثال: malik.store","malik.store"), T("value","بينزل إيه هناك","مثال: عروض يومية وكواليس","عروض يومية وكواليس")],
+    gen:function(v){ v.user=v.user||"username"; v.value=v.value||"محتوى يومي";
+      return variants([
+        "تابعنا على سناب شات 👻\n@{user}\nهناك بينزل {value} قبل أي مكان تاني.",
+        "العروض الحقيقية على سناب بس 🔥\nضيفنا: @{user} — {value}.",
+        "لو عايز {value}، مكانك عندنا على سناب 👻 @{user}"
+      ], v, 3); } },
+  { id:"sc-flash", name:"عرض فلاش سناب", desc:"عرض سريع لمدة قصيرة",
+    fields:[T("product","المنتج","مثال: أي مشروب","أي مشروب"), T("discount","الخصم","مثال: 50%","50%"), T("hours","المدة بالساعات","مثال: 3","3")],
+    gen:function(v){ v.product=v.product||"المنتج"; v.discount=v.discount||"خصم كبير"; v.hours=v.hours||"كام";
+      return variants([
+        "⚡ فلاش سيل ⚡\nخصم {discount} على {product} لمدة {hours} ساعات بس!\nصوّر الستوري دي ووريها للكاشير 📸",
+        "⏰ {hours} ساعات وينتهي كل حاجة\n{discount} خصم على {product} لمتابعين سناب بس 👻"
+      ], v, 2); } }
+]}
+];
+
+PLATFORMS.push(
+{ id:"kh", name:"خمسات", letter:"5", color:"#1dbf73", tools:[
+  { id:"kh-title", name:"عنوان خدمة خمسات", desc:"عنوان يظهر في البحث ويبيع",
+    fields:[T("service","خدمتك","مثال: تصميم بوستات سوشيال ميديا","تصميم بوستات سوشيال ميديا")],
+    gen:function(v){ v.service=v.service||"خدمتك";
+      return variants([
+        "سأقوم بـ{service} باحترافية وتسليم سريع",
+        "{service} بجودة عالية وأسعار منافسة",
+        "سأقدم لك {service} يليق ببراندك ويجذب عملاءك"
+      ], v, 3); } },
+  { id:"kh-desc", name:"وصف خدمة خمسات", desc:"وصف كامل جاهز للنشر",
+    fields:[T("service","الخدمة","مثال: إدارة صفحات فيسبوك","إدارة صفحات فيسبوك"), T("deliver","هتسلم إيه","مثال: 12 بوست + تصميمات + تقرير شهري","12 بوست + تصميمات + تقرير شهري")],
+    gen:function(v){ v.service=v.service||"الخدمة"; v.deliver=v.deliver||"شغل متكامل";
+      return fill("أهلًا بيك 🌟\n\nأقدم خدمة {service} بخبرة والتزام كامل بالمواعيد.\n\n✅ ماذا ستحصل عليه؟\n{deliver}\n\n✅ لماذا أنا؟\n- تواصل سريع ورد خلال ساعات\n- تعديلات حتى رضاك الكامل\n- جودة ثابتة في كل مرة\n\n📩 راسلني قبل الطلب لو عندك أي استفسار، ويسعدني أخدمك.", v); } },
+  { id:"kh-reply", name:"رد على عميل خمسات", desc:"ردود احترافية على الرسائل",
+    fields:[T("service","الخدمة المطلوبة","مثال: تصميم لوجو","تصميم لوجو")],
+    gen:function(v){ v.service=v.service||"طلبك";
+      return variants([
+        "أهلًا بيك 🌹 شكرًا لتواصلك.\nأقدر أنفذ {service} بالجودة اللي تستاهلها. ابعت لي التفاصيل اللي في بالك وهنبدأ على طول إن شاء الله.",
+        "نورتنا 👋 بخصوص {service}: الموضوع في ملعبي.\nلو تبعت لي أمثلة عجباك، هطلع لك نتيجة قريبة منها وبلمستي الخاصة.",
+        "أهلًا وسهلًا ✨\n{service} من الخدمات اللي بحب أشتغلها. جاهز أبدأ فور تأكيد الطلب، والتسليم في الموعد المتفق عليه."
+      ], v, 3); } },
+  { id:"kh-quote", name:"عرض سعر خمسات", desc:"تقديم سعر مقنع للعميل",
+    fields:[T("service","الخدمة","مثال: كتابة 10 مقالات","كتابة 10 مقالات"), T("price","السعر بالدولار","مثال: 25","25"), T("days","مدة التسليم بالأيام","مثال: 4","4")],
+    gen:function(v){ v.service=v.service||"الخدمة"; v.price=v.price||"5"; v.days=v.days||"3";
+      return fill("أهلًا بيك 🌟\n\nبخصوص {service}، أقدر أنفذها لك بـ{price} دولار والتسليم خلال {days} أيام.\n\nالسعر شامل:\n✅ تنفيذ احترافي كامل\n✅ تعديلات حتى الرضا\n✅ تسليم في الموعد\n\nلو مناسب ليك، أكد الطلب وهنبدأ فورًا إن شاء الله.", v); } },
+  { id:"kh-faq", name:"أسئلة شائعة للخدمة", desc:"FAQ يقلل أسئلة العملاء",
+    fields:[T("service","الخدمة","مثال: تصميم بوستات","تصميم بوستات")],
+    gen:function(v){ v.service=v.service||"الخدمة";
+      return "❓ هل يمكنني طلب تعديلات؟\nنعم، التعديلات متاحة حتى تصل للنتيجة اللي ترضيك.\n\n" +
+        "❓ كم تستغرق مدة التنفيذ؟\nحسب حجم الطلب، وغالبًا من يومين لأربعة أيام.\n\n" +
+        "❓ ماذا أحتاج أن أرسل لك للبدء؟\nتفاصيل " + v.service + " وأي أمثلة تعجبك.\n\n" +
+        "❓ هل تقدم خصم للطلبات الكبيرة؟\nنعم، راسلني وسنرتب سعرًا خاصًا لك."; } }
+]},
+{ id:"ms", name:"مستقل", letter:"م", color:"#2f7de1", tools:[
+  { id:"ms-bid", name:"عرض مشروع مستقل", desc:"عرض يخلي صاحب المشروع يختارك",
+    fields:[T("project","المشروع","مثال: تطوير متجر إلكتروني","تطوير متجر إلكتروني"), T("skill","خبرتك","مثال: 4 سنين خبرة في المتاجر","4 سنين خبرة في المتاجر")],
+    gen:function(v){ v.project=v.project||"مشروعك"; v.skill=v.skill||"خبرة عملية في المجال";
+      return variants([
+        "أهلًا بيك 🌟\nقرأت تفاصيل مشروع {project} بعناية، وهو بالضبط نوع الشغل اللي ببرع فيه.\nعندي {skill}، وهنفذ المطلوب بجودة عالية والتزام كامل بالموعد.\nيسعدني نتناقش في التفاصيل قبل البدء.",
+        "مساء الخير 👋\nبخصوص {project}: أقدر أنفذه لك من الألف للياء.\n{skill}، وملفي فيه نماذج قريبة من طلبك.\nجاهز أبدأ فورًا إن شاء الله.",
+        "أهلًا وسهلًا ✨\n{project} فكرة ممتازة، وأقدر أحولها لواقع.\nمع {skill} هتاخد نتيجة ترضيك وتعديلات حتى الرضا الكامل."
+      ], v, 3); } },
+  { id:"ms-intro", name:"رسالة تقديم نفسك", desc:"تعريف مختصر بملفك",
+    fields:[T("role","تخصصك","مثال: مصمم جرافيك","مصمم جرافيك"), T("years","سنين الخبرة","مثال: 6","6")],
+    gen:function(v){ v.role=v.role||"مستقل"; v.years=v.years||"عدة";
+      return fill("أنا {role} بخبرة {years} سنين في الشغل الحر.\nبشتغل بجدية والتزام، وهدفي دايمًا إن العميل يرجع لي تاني.\nتواصل واضح، تسليم في الموعد، وجودة ثابتة — دي قواعدي في كل مشروع.", v); } },
+  { id:"ms-price", name:"حاسبة تسعير مشروع", desc:"سعّر مشروعك من وقتك وساعة شغلك",
+    fields:[N("hours","ساعات الشغل المتوقعة","مثال: 20","20"), N("rate","سعر ساعتك (دولار)","مثال: 15","15"), N("extra","مصاريف إضافية (دولار)","مثال: 30","30")],
+    gen:function(v){ var h=num(v.hours), r=num(v.rate), e=num(v.extra);
+      if(!h||!r) return "اكتب ساعات الشغل وسعر ساعتك عشان أحسب لك.";
+      var base=h*r, total=base+e;
+      return "تكلفة وقتك: " + fmt(base) + " دولار\n" +
+        "مصاريف إضافية: " + fmt(e) + " دولار\n" +
+        "الإجمالي قبل عمولة المنصة: " + fmt(total) + " دولار\n" +
+        "لو عايز الصافي ده بعد عمولة 15% تقريبًا، اعرض بسعر: " + fmt(total/0.85) + " دولار\n\n" +
+        "نصيحة: زوّد 20% احتياطي للتعديلات غير المتوقعة: " + fmt(total*1.2/0.85) + " دولار."; } },
+  { id:"ms-reply", name:"رد على عميل مستقل", desc:"ردود مهنية على الرسائل",
+    fields:[T("topic","موضوع الرسالة","مثال: تعديل على التصميم","تعديل على التصميم")],
+    gen:function(v){ v.topic=v.topic||"طلبك";
+      return variants([
+        "أهلًا بيك 🌹 وصلتني رسالتك بخصوص {topic}.\nتمام، هشتغل عليه وأبعت لك التحديث في أقرب وقت إن شاء الله.",
+        "شكرًا لتواصلك 👋 بخصوص {topic}: الموضوع واضح، وهنفذه زي ما طلبت بالضبط.\nلو في أي إضافة، ابعتها لي هنا.",
+        "نورتنا ✨ {topic} تحت التنفيذ دلوقتي.\nهشاركك النتيجة أول ما تخلص، وأي ملاحظة منك مرحب بيها."
+      ], v, 3); } },
+  { id:"ms-portfolio", name:"نص ملف الأعمال", desc:"وصف أعمالك في البروفايل",
+    fields:[T("field","مجالك","مثال: كتابة محتوى تسويقي","كتابة محتوى تسويقي"), T("clients","أنواع عملائك","مثال: متاجر إلكترونية وشركات ناشئة","متاجر إلكترونية وشركات ناشئة")],
+    gen:function(v){ v.field=v.field||"مجالي"; v.clients=v.clients||"عملاء من قطاعات مختلفة";
+      return fill("أعمالي في {field} تشمل مشاريع لصالح {clients}.\nكل مشروع هنا اتنفذ بعناية واتسلم في موعده، ورضا العميل كان دايمًا الأولوية.\nتصفح النماذج، ولو عجبك الأسلوب يسعدني نشتغل سوا على مشروعك الجاي.", v); } }
+]},
+{ id:"fv", name:"فايفر وأب ورك", letter:"F", color:"#1dbf73", tools:[
+  { id:"fv-title", name:"عنوان جيج فايفر", desc:"عنوان I will يجيب نقرات",
+    fields:[T("service","خدمتك بالإنجليزي","مثال: design social media posts","design social media posts")],
+    gen:function(v){ v.service=v.service||"do your task professionally";
+      return variants([
+        "I will {service} professionally and fast",
+        "I will {service} with premium quality",
+        "I will {service} that grows your business"
+      ], v, 3); } },
+  { id:"fv-desc", name:"وصف جيج فايفر", desc:"وصف إنجليزي جاهز للجيج",
+    fields:[T("service","الخدمة بالإنجليزي","مثال: social media design","social media design")],
+    gen:function(v){ v.service=v.service||"my service";
+      return fill("Welcome to my gig! 🌟\n\nI provide professional {service} with fast delivery and unlimited revisions until you are fully satisfied.\n\n✅ What you get:\n- High-quality, original work\n- Fast and friendly communication\n- On-time delivery, every time\n\n📩 Message me before ordering if you have any questions. Let's build something great together!", v); } },
+  { id:"fv-packages", name:"باقات تسعير الجيج", desc:"3 باقات: أساسية وقياسية ومميزة",
+    fields:[T("service","الخدمة","مثال: تصميم بوستات","تصميم بوستات"), N("base","سعر الباقة الأساسية ($)","مثال: 10","10")],
+    gen:function(v){ var b=num(v.base)||10; v.service=v.service||"الخدمة";
+      return "🥉 الأساسية — " + fmt(b,0) + "$\n" + v.service + " (نسخة واحدة) + تسليم خلال 3 أيام\n\n" +
+        "🥈 القياسية — " + fmt(b*2.5,0) + "$ ⭐ الأكثر طلبًا\n" + v.service + " (3 نسخ) + تعديلات + تسليم خلال يومين\n\n" +
+        "🥇 المميزة — " + fmt(b*5,0) + "$\n" + v.service + " (نسخ غير محدودة عمليًا) + أولوية تنفيذ + تسليم خلال 24 ساعة + دعم بعد التسليم"; } },
+  { id:"fv-reply", name:"رد على مشتري فايفر", desc:"ردود إنجليزية مهذبة وسريعة",
+    fields:[T("topic","الموضوع بالإنجليزي","مثال: logo design","logo design")],
+    gen:function(v){ v.topic=v.topic||"your project";
+      return variants([
+        "Hi there! 👋 Thanks for reaching out about {topic}. I can definitely help — could you share a few more details so I can give you an exact quote?",
+        "Hello and welcome! 🌟 {topic} is one of my specialties. I'm ready to start as soon as you place the order.",
+        "Thanks for your message! Regarding {topic}: yes, I can do it with top quality and fast delivery. Let me know your requirements."
+      ], v, 3); } },
+  { id:"fv-faq", name:"أسئلة شائعة للجيج", desc:"FAQ إنجليزي جاهز",
+    fields:[T("service","الخدمة بالإنجليزي","مثال: video editing","video editing")],
+    gen:function(v){ v.service=v.service||"this service";
+      return "Q: What do you need from me to start?\nA: Just the details of your " + v.service + " request and any examples you like.\n\n" +
+        "Q: Do you offer revisions?\nA: Yes, revisions are included until you are fully satisfied.\n\n" +
+        "Q: How fast is delivery?\nA: Standard delivery is 2-3 days, with express options available.\n\n" +
+        "Q: Can you handle bulk orders?\nA: Absolutely — message me for a custom discount."; } }
+]},
+{ id:"shop", name:"المتاجر", letter:"🛒", color:"#7c3aed", tools:[
+  { id:"shop-desc", name:"وصف منتج للمتجر", desc:"وصف يبيع في سلة وزد وغيرهم",
+    fields:[T("product","اسم المنتج","مثال: حذاء رياضي خفيف","حذاء رياضي خفيف"), T("benefit","أهم ميزة","مثال: نعل مريح للمشي الطويل","نعل مريح للمشي الطويل"), T("specs","المواصفات","مثال: مقاسات 40-45، ألوان: أسود وأبيض","مقاسات 40-45، ألوان: أسود وأبيض")],
+    gen:function(v){ v.product=v.product||"المنتج"; v.benefit=v.benefit||"جودة عالية"; v.specs=v.specs||"تفاصيل كاملة عند الطلب";
+      return fill("{product} — الاختيار اللي هيريحك من أول مرة ✅\n\n{benefit}، وخامات مختارة بعناية عشان تعيش معاك.\n\n📋 المواصفات:\n{specs}\n\n🚚 شحن سريع لجميع المحافظات\n💵 الدفع عند الاستلام متاح\n🔄 استبدال خلال 14 يوم\n\nاطلب دلوقتي قبل نفاد الكمية!", v); } },
+  { id:"shop-seo", name:"عنوان منتج SEO", desc:"عنوان يظهر في جوجل",
+    fields:[T("product","المنتج","مثال: شنطة ظهر للابتوب","شنطة ظهر للابتوب"), T("kw","كلمة مفتاحية","مثال: ضد المياه","ضد المياه")],
+    gen:function(v){ v.product=v.product||"منتج"; v.kw=v.kw||"جودة عالية";
+      return variants([
+        "{product} {kw} | أفضل سعر في مصر + شحن سريع",
+        "اشتري {product} {kw} أونلاين — توصيل لباب البيت",
+        "{product} {kw} بجودة مضمونة ودفع عند الاستلام"
+      ], v, 3); } },
+  { id:"shop-cart", name:"رسالة سلة متروكة", desc:"ارجع بالعميل اللي ساب السلة",
+    fields:[T("name","اسم العميل","مثال: أستاذ كريم","أستاذ كريم"), T("product","المنتج في السلة","مثال: الساعة الذكية","الساعة الذكية"), T("discount","خصم تشجيعي","مثال: 10% بكود BACK10","10% بكود BACK10")],
+    gen:function(v){ v.name=v.name||"عميلنا العزيز"; v.product=v.product||"منتجك"; v.discount=v.discount||"عرض خاص";
+      return variants([
+        "أهلًا {name} 👋\nلاحظنا إن {product} لسه في سلتك. كمّل طلبك دلوقتي وخد خصم {discount} 🎁",
+        "{name}، {product} مستنيك في السلة 🛒\nالكمية بتقل، وخصم {discount} ساري لفترة قصيرة.",
+        "نسيت حاجة؟ 😊 {product} في سلتك يا {name}.\nارجع كمّل الطلب واستفيد بـ{discount}."
+      ], v, 3); } },
+  { id:"shop-coupon", name:"نص إعلان كوبون خصم", desc:"إعلان كود الخصم لعملائك",
+    fields:[T("code","كود الخصم","مثال: NOVA10","NOVA10"), T("value","قيمة الخصم","مثال: 10%","10%"), T("store","اسم المتجر","مثال: متجر النور","متجر النور")],
+    gen:function(v){ v.code=v.code||"SALE"; v.value=v.value||"خصم خاص"; v.store=v.store||"متجرنا";
+      return variants([
+        "🎁 هدية من {store}!\nاستخدم كود {code} وخد خصم {value} على طلبك.\nالعرض لفترة محدودة، ما تفوتوش!",
+        "خصم {value} مستنيك في {store} 🔥\nالكود: {code}\nاطلب دلوقتي ووفّر.",
+        "عميلنا العزيز 🌟\nكود {code} = خصم {value} في {store}.\nشاركه مع أصحابك وخلي الكل يستفيد."
+      ], v, 3); } },
+  { id:"shop-thanks", name:"صفحة شكر بعد الشراء", desc:"رسالة تأكيد وشكر للعميل",
+    fields:[T("store","اسم المتجر","مثال: متجر النور","متجر النور")],
+    gen:function(v){ v.store=v.store||"متجرنا";
+      return fill("🎉 شكرًا لطلبك من {store}!\n\nتم استلام طلبك بنجاح، وهنأكده معاك برسالة أو مكالمة قريبًا.\n\n📦 الشحن خلال 2-4 أيام عمل\n📩 لو عندك أي استفسار، راسلنا في أي وقت\n\nسعداء بخدمتك، ونتمنى نشوفك تاني قريب 🌹", v); } }
+]},
+{ id:"sms", name:"رسايل SMS", letter:"✉", color:"#f59e0b", tools:[
+  { id:"sms-count", name:"حاسبة حروف ورسايل SMS", desc:"اعرف رسالتك كام رسالة هتتحسب",
+    fields:[TA("msg","نص الرسالة","اكتب رسالتك هنا…","عرض خاص: خصم 30% على كل المنتجات لحد آخر الأسبوع. اطلب دلوقتي!")],
+    gen:function(v){ var m=String(v.msg||"");
+      if(!m.trim()) return "اكتب نص الرسالة عشان أحسب لك الحروف وعدد الرسايل.";
+      var arabic=/[\u0600-\u06FF]/.test(m);
+      var single=arabic?70:160, multi=arabic?67:153;
+      var len=m.length;
+      var parts=len<=single?1:Math.ceil(len/multi);
+      return "عدد الحروف: " + len + "\n" +
+        "نوع الرسالة: " + (arabic?"عربي (70 حرف للرسالة الواحدة)":"إنجليزي (160 حرف للرسالة الواحدة)") + "\n" +
+        "هتتحسب: " + parts + (parts===1?" رسالة واحدة ✅":" رسايل") + "\n\n" +
+        (parts>1 ? "نصيحة: اختصر الرسالة لـ" + single + " حرف عشان تتحسب رسالة واحدة وتوفّر." : "ممتاز، رسالتك في حدود رسالة واحدة."); } },
+  { id:"sms-otp", name:"قالب رسالة OTP", desc:"رسالة كود تحقق جاهزة",
+    fields:[T("biz","اسم النشاط","مثال: متجر النور","متجر النور"), T("code","الكود (مثال)","مثال: 483920","483920")],
+    gen:function(v){ v.biz=v.biz||"نشاطنا"; v.code=v.code||"123456";
+      return variants([
+        "{biz}: كود التحقق الخاص بك هو {code}. لا تشاركه مع أي شخص.",
+        "كود تأكيد {biz}: {code} — صالح لمدة 10 دقائق. لا تشارك الكود مع أحد.",
+        "{code} هو رمز التحقق لحسابك في {biz}."
+      ], v, 3); } },
+  { id:"sms-promo", name:"رسالة SMS تسويقية", desc:"رسالة قصيرة في حدود 70 حرف",
+    fields:[T("biz","اسم النشاط","مثال: متجر النور","متجر النور"), T("offer","العرض","مثال: خصم 30% النهاردة بس","خصم 30% النهاردة بس")],
+    gen:function(v){ v.biz=v.biz||"متجرنا"; v.offer=v.offer||"عرض خاص";
+      var msgs=variants([
+        "{biz}: {offer}. اطلب دلوقتي قبل نفاد الكمية!",
+        "عرض {biz}: {offer}. للطلب رد على الرسالة.",
+        "{biz} يهديك {offer}. زورنا أو اطلب أونلاين."
+      ], v, 3).split("\n\n—— ✦ ——\n\n");
+      return msgs.map(function(m){ return m + "\n(" + m.length + " حرف)"; }).join("\n\n—— ✦ ——\n\n"); } },
+  { id:"sms-cost", name:"حاسبة تكلفة إرسال SMS", desc:"احسب تكلفة حملتك قبل ما تبعت",
+    fields:[N("count","عدد الأرقام","مثال: 5000","5000"), N("parts","رسايل لكل رقم","مثال: 1","1"), N("price","سعر الرسالة (جنيه)","مثال: 0.35","0.35")],
+    gen:function(v){ var c=num(v.count), p=num(v.parts)||1, pr=num(v.price);
+      if(!c||!pr) return "اكتب عدد الأرقام وسعر الرسالة عشان أحسب لك التكلفة.";
+      var total=c*p*pr;
+      return "إجمالي الرسايل: " + fmt(c*p,0) + " رسالة\n" +
+        "التكلفة الإجمالية: " + fmt(total) + " جنيه\n" +
+        "تكلفة الوصول للعميل الواحد: " + fmt(p*pr) + " جنيه\n\n" +
+        "ملحوظة: الإرسال التجاري في مصر لازم يكون باسم مرسل معتمد ومسجل عند شركة الإرسال."; } },
+  { id:"sms-remind", name:"رسالة تذكير SMS", desc:"تذكير بموعد أو طلب",
+    fields:[T("biz","اسم النشاط","مثال: عيادة الشفا","عيادة الشفا"), T("what","التذكير بإيه","مثال: موعدك بكرة الساعة 5","موعدك بكرة الساعة 5")],
+    gen:function(v){ v.biz=v.biz||"نشاطنا"; v.what=v.what||"موعدك القادم";
+      return variants([
+        "{biz} يذكّرك: {what}. للإلغاء أو التأجيل رد على الرسالة.",
+        "تذكير من {biz}: {what}. في انتظارك 🌹",
+        "{biz}: لا تنسى، {what}. شكرًا لثقتك بنا."
+      ], v, 3); } }
+]},
+{ id:"calc", name:"حاسبات", letter:"٪", color:"#06b6d4", tools:[
+  { id:"calc-roas", name:"حاسبة ROAS والعائد", desc:"إعلانك بيكسب ولا بيخسر؟",
+    fields:[N("spend","مصروف الإعلان (جنيه)","مثال: 1000","1000"), N("revenue","المبيعات من الإعلان (جنيه)","مثال: 4500","4500")],
+    gen:function(v){ var s=num(v.spend), r=num(v.revenue);
+      if(!s) return "اكتب مصروف الإعلان والمبيعات عشان أحسب لك العائد.";
+      var roas=r/s, profit=r-s;
+      return "ROAS = " + fmt(roas) + " (كل جنيه إعلان رجع " + fmt(roas) + " جنيه مبيعات)\n" +
+        "الربح قبل تكلفة المنتج: " + fmt(profit,0) + " جنيه\n" +
+        "العائد على الاستثمار ROI = " + fmt(profit/s*100) + "%\n\n" +
+        (roas>=3 ? "أداء ممتاز 🔥 فكّر تزود الميزانية بالتدريج." : roas>=1.5 ? "أداء مقبول، جرّب تحسّن الاستهداف أو العرض." : "الأداء ضعيف، راجع المنتج والسعر وصفحة الهبوط قبل ما تزود صرف."); } },
+  { id:"calc-margin", name:"حاسبة هامش الربح", desc:"ربحك الحقيقي من كل عملية بيع",
+    fields:[N("cost","التكلفة الكاملة (جنيه)","مثال: 200","200"), N("price","سعر البيع (جنيه)","مثال: 350","350")],
+    gen:function(v){ var c=num(v.cost), p=num(v.price);
+      if(!p) return "اكتب التكلفة وسعر البيع عشان أحسب لك الهامش.";
+      var profit=p-c;
+      return "الربح في القطعة: " + fmt(profit,0) + " جنيه\n" +
+        "هامش الربح من سعر البيع: " + fmt(profit/p*100) + "%\n" +
+        "نسبة الزيادة على التكلفة: " + (c?fmt(profit/c*100):"—") + "%\n\n" +
+        (profit/p*100>=40 ? "هامش صحي جدًا ✅" : profit/p*100>=20 ? "هامش مقبول، راقب مصاريف الشحن والإعلان." : "هامش ضعيف، فكّر ترفع السعر أو تقلل التكلفة."); } },
+  { id:"calc-discount", name:"حاسبة الخصم", desc:"السعر بعد الخصم وقيمة التوفير",
+    fields:[N("price","السعر قبل الخصم (جنيه)","مثال: 800","800"), N("pct","نسبة الخصم %","مثال: 25","25")],
+    gen:function(v){ var p=num(v.price), d=num(v.pct);
+      if(!p) return "اكتب السعر ونسبة الخصم عشان أحسب لك.";
+      var save=p*d/100;
+      return "قيمة الخصم: " + fmt(save) + " جنيه\n" +
+        "السعر بعد الخصم: " + fmt(p-save) + " جنيه\n\n" +
+        "صياغة للإعلان: «كان " + fmt(p,0) + " وبقى " + fmt(p-save,0) + " جنيه — وفّر " + fmt(save,0) + " جنيه!»"; } },
+  { id:"calc-breakeven", name:"حاسبة نقطة التعادل", desc:"كام قطعة تبيع عشان تغطي تكاليفك",
+    fields:[N("fixed","التكاليف الثابتة شهريًا (جنيه)","مثال: 15000","15000"), N("price","سعر بيع القطعة (جنيه)","مثال: 300","300"), N("varcost","تكلفة القطعة المتغيرة (جنيه)","مثال: 180","180")],
+    gen:function(v){ var f=num(v.fixed), p=num(v.price), vc=num(v.varcost);
+      if(!f||!p||p<=vc) return "اكتب التكاليف الثابتة وسعر البيع وتكلفة القطعة (لازم السعر أكبر من التكلفة).";
+      var units=Math.ceil(f/(p-vc));
+      return "ربح القطعة قبل الثابت: " + fmt(p-vc,0) + " جنيه\n" +
+        "نقطة التعادل: " + fmt(units,0) + " قطعة في الشهر\n" +
+        "يعني حوالي " + fmt(Math.ceil(units/30),0) + " قطعة في اليوم عشان تغطي تكاليفك، وأي بيع بعد كده ربح صافي."; } },
+  { id:"calc-price", name:"حاسبة سعر البيع", desc:"سعّر منتجك من التكلفة والهامش",
+    fields:[N("cost","تكلفة المنتج (جنيه)","مثال: 150","150"), N("ship","شحن وتغليف (جنيه)","مثال: 40","40"), N("margin","هامش الربح المطلوب %","مثال: 40","40")],
+    gen:function(v){ var c=num(v.cost), s=num(v.ship), m=num(v.margin);
+      if(!c) return "اكتب تكلفة المنتج عشان أحسب لك سعر البيع.";
+      var total=c+s, price=m>=100?total*2:total/(1-m/100);
+      return "التكلفة الكاملة: " + fmt(total,0) + " جنيه\n" +
+        "سعر البيع المقترح بهامش " + fmt(m,0) + "%: " + fmt(price,0) + " جنيه\n" +
+        "ربحك في القطعة: " + fmt(price-total,0) + " جنيه\n\n" +
+        "نصيحة: قرّب السعر لرقم نفسي زي " + fmt(Math.ceil(price/10)*10-1,0) + " جنيه."; } }
+]},
+{ id:"txt", name:"أدوات نصوص", letter:"أ", color:"#94a3b8", tools:[
+  { id:"txt-count", name:"عدّاد كلمات وحروف", desc:"إحصائيات سريعة لأي نص",
+    fields:[TA("text","النص","الصق النص هنا…","التسويق الناجح يبدأ من فهم العميل قبل بيع المنتج.")],
+    gen:function(v){ var t=String(v.text||"");
+      if(!t.trim()) return "الصق أي نص عشان أعدّ لك كلماته وحروفه.";
+      var words=t.trim().split(/\s+/).length;
+      var sentences=(t.match(/[.!؟?。]+/g)||[]).length;
+      return "الكلمات: " + words + "\n" +
+        "الحروف (بال مسافات): " + t.length + "\n" +
+        "الحروف (من غير مسافات): " + t.replace(/\s/g,"").length + "\n" +
+        "الجمل تقريبًا: " + sentences + "\n" +
+        "وقت القراءة: حوالي " + Math.max(1, Math.round(words/180*60)) + " ثانية"; } },
+  { id:"txt-dedupe", name:"إزالة تكرار الأسطر", desc:"نضّف قوائم الأسماء والأرقام",
+    fields:[TA("text","القائمة (كل سطر عنصر)","الصق القائمة هنا…","أحمد\nمنى\nأحمد\nكريم\nمنى")],
+    gen:function(v){ var t=String(v.text||"");
+      if(!t.trim()) return "الصق القائمة، كل عنصر في سطر، وأنا أشيل المكرر.";
+      var lines=t.split(/\n/).map(function(s){return s.trim();}).filter(Boolean);
+      var seen={}, out=[];
+      lines.forEach(function(l){ if(!seen[l]){ seen[l]=1; out.push(l); } });
+      return "قبل: " + lines.length + " سطر — بعد التنضيف: " + out.length + " سطر (شلت " + (lines.length-out.length) + " مكرر)\n\n" + out.join("\n"); } },
+  { id:"txt-utm", name:"مولّد روابط UTM", desc:"تتبّع مصدر زيارات حملاتك",
+    fields:[T("url","رابط الصفحة","مثال: https://store.com/product","https://store.com/product"), T("source","المصدر","مثال: facebook","facebook"), T("medium","الوسيط","مثال: cpc","cpc"), T("campaign","اسم الحملة","مثال: ramadan_sale","ramadan_sale")],
+    gen:function(v){ var u=String(v.url||"").trim();
+      if(!u) return "اكتب رابط الصفحة عشان أبني لك رابط التتبع.";
+      if(!/^https?:\/\//i.test(u)) u="https://"+u;
+      var sep=u.indexOf("?")>-1?"&":"?";
+      var link=u+sep+"utm_source="+encodeURIComponent((v.source||"facebook").trim())+
+        "&utm_medium="+encodeURIComponent((v.medium||"cpc").trim())+
+        "&utm_campaign="+encodeURIComponent((v.campaign||"campaign").trim());
+      return "رابط التتبع جاهز:\n"+link+"\n\nاستخدمه في إعلانك، وهتعرف في التحليلات المبيعات جت من أي حملة بالضبط."; } },
+  { id:"txt-slug", name:"تحويل عنوان لرابط Slug", desc:"رابط نظيف لمقالك أو منتجك",
+    fields:[T("title","العنوان","مثال: أفضل عروض التسويق 2026!","أفضل عروض التسويق 2026!")],
+    gen:function(v){ var t=String(v.title||"").trim();
+      if(!t) return "اكتب العنوان عشان أحوّله لرابط نظيف.";
+      var slug=t.toLowerCase().replace(/[^\u0600-\u06FFa-z0-9\s-]/g,"").trim().replace(/[\s_]+/g,"-").replace(/-+/g,"-");
+      return "الرابط النظيف:\n"+slug+"\n\nمثال كامل: yourstore.com/"+slug; } },
+  { id:"txt-clean", name:"تنظيف النص", desc:"شيل المسافات والأسطر الزيادة",
+    fields:[TA("text","النص","الصق النص هنا…","أهلًا   بيك    في  متجرنا\n\n\nعروض   جديدة   كل يوم")],
+    gen:function(v){ var t=String(v.text||"");
+      if(!t.trim()) return "الصق النص وأنا أنضفه من المسافات والأسطر الزيادة.";
+      var clean=t.replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n").split("\n").map(function(s){return s.trim();}).join("\n").trim();
+      return clean; } }
+]}
+);
+
+/* ============ ready templates ============ */
+var TEMPLATES = [
+{ cat:"ترحيب", items:[
+  { t:"ترحيب بعميل جديد", x:"أهلًا وسهلًا بيك في [اسم النشاط] 🌹\nسعداء بتواصلك معانا، اكتب طلبك وهنرد عليك في أسرع وقت إن شاء الله." },
+  { t:"ترحيب بعد أول طلب", x:"شكرًا لثقتك في [اسم النشاط] 🎉\nطلبك اتسجل بنجاح، وهنأكده معاك قريبًا. أي استفسار إحنا موجودين." },
+  { t:"خارج أوقات العمل", x:"أهلًا بيك 🌙 وصلتنا رسالتك.\nإحنا حاليًا خارج أوقات العمل (10 صباحًا – 10 مساءً)، وهنرد عليك أول ما نرجع إن شاء الله." }
+]},
+{ cat:"أسعار وطلبات", items:[
+  { t:"الرد على «بكام؟»", x:"أهلًا بيك 🌹\nسعر [المنتج] هو [السعر] جنيه، والدفع عند الاستلام متاح.\nتحب أبعت لك الصور والتفاصيل؟" },
+  { t:"تأكيد طلب", x:"تم تأكيد طلبك يا [الاسم] ✅\nالمنتج: [المنتج]\nالإجمالي شامل الشحن: [الإجمالي] جنيه\nالتوصيل خلال [عدد] أيام عمل إن شاء الله." },
+  { t:"طلب بيانات الشحن", x:"عشان نجهز طلبك، ابعت لنا:\n1) الاسم بالكامل\n2) رقم موبايل تاني للاحتياط\n3) العنوان بالتفصيل (المحافظة – المنطقة – الشارع – علامة مميزة)" }
+]},
+{ cat:"شحن وتوصيل", items:[
+  { t:"الطلب اتشحن", x:"أخبار حلوة يا [الاسم] 📦\nطلبك اتشحن وهيوصلك خلال [عدد] أيام.\nالمندوب هيكلمك قبل ما يوصل، خلي موبايلك جنبك." },
+  { t:"تأخير شحن", x:"بنعتذر يا [الاسم] عن تأخير الشحن 🙏\nالطلب في الطريق وهيوصلك [الموعد الجديد] بإذن الله، وهنعوضك عن التأخير." },
+  { t:"العميل مش بيرد", x:"أهلًا [الاسم]، حاولنا نوصلك بخصوص طلبك من [اسم النشاط] 📞\nكلمنا في الوقت المناسب ليك عشان نرتب التوصيل." }
+]},
+{ cat:"اعتراضات", items:[
+  { t:"«السعر غالي»", x:"أفهمك يا [الاسم] 🌹\nالسعر مقابل جودة تعيش معاك وضمان استبدال، وده بيفرق على المدى الطويل.\nولو تحب، عندنا بديل أرخص: [البديل]." },
+  { t:"«هفكر وأرد عليك»", x:"خد وقتك براحتك يا [الاسم] 😊\nبس حبيت أنبهك إن العرض الحالي ساري لحد [الموعد]، وأنا موجود لأي سؤال." },
+  { t:"عميل زعلان", x:"حقك علينا يا [الاسم] وبنعتذر جدًا 🙏\nرضاك أهم حاجة عندنا. ابعت لنا تفاصيل المشكلة وهنحلها لك فورًا بما يرضيك." }
+]},
+{ cat:"متابعة وشكر", items:[
+  { t:"متابعة بعد الشراء", x:"أهلًا [الاسم] 🌟\nوصلتك [المنتج]؟ يهمنا نعرف رأيك، ولو في أي ملاحظة إحنا موجودين." },
+  { t:"طلب تقييم", x:"سعداء إنك اشتريت من [اسم النشاط] يا [الاسم] 🎉\nتقييمك بيفرق معانا جدًا وبيساعد غيرك. ممكن تسيب لنا رأيك في تعليق؟" },
+  { t:"عرض لعميل قديم", x:"وحشتنا يا [الاسم] 🌹\nعشان إنت من عملائنا المميزين، ليك خصم [النسبة] بكود [الكود] على طلبك الجاي." }
+]}
+];
+
+/* ============ state ============ */
+var ALL_TOOLS = [];
+PLATFORMS.forEach(function(p){ p.tools.forEach(function(t){ t.plat = p; ALL_TOOLS.push(t); }); });
+function toolById(id){ for(var i=0;i<ALL_TOOLS.length;i++) if(ALL_TOOLS[i].id===id) return ALL_TOOLS[i]; return null; }
+
+var state = { favs:{}, linked:false, lastCode:"", customTemplates:[], planner:[] };
+function favIds(){ return Object.keys(state.favs).filter(function(id){ return state.favs[id] && toolById(id); }); }
+function newId(prefix){
+  return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+
+/* ============ toast + copy ============ */
+var toastTimer = null;
+function toast(msg){
+  var el = $("#toast"); el.textContent = msg; el.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("on"); }, 2600);
+}
+function copyText(text, okMsg){
+  function done(){ toast(okMsg || "اتنسخ! الصقه في أي مكان 📋"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ toast("انسخ يدويًا: حدد النص وانسخه"); }
+    document.body.removeChild(ta);
+  }
+}
+
+/* ============ tool cards ============ */
+var STAR_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8L12 3z"/></svg>';
+function toolCardHTML(t, where){
+  var on = state.favs[t.id] ? " on" : "";
+  return '<div class="tool-card" role="button" tabindex="0" data-open-tool="'+t.id+'" data-where="'+where+'" aria-label="افتح أداة '+esc(t.name)+'">' +
+    '<div class="plat-badge" style="background:'+t.plat.color+'">'+esc(t.plat.letter)+'</div>' +
+    '<div class="tool-meta"><span class="plat-tag" style="color:'+t.plat.color+';border-color:'+t.plat.color+'">'+esc(t.plat.name)+'</span>' +
+    '<h3>'+esc(t.name)+'</h3><p>'+esc(t.desc)+'</p></div>' +
+    '<button class="star-btn'+on+'" type="button" data-fav="'+t.id+'" aria-label="فضّل أداة '+esc(t.name)+'">'+STAR_SVG+'</button>' +
+    '<span class="chev" aria-hidden="true">‹</span></div>';
+}
+function renderList(el, tools, where, emptyHTML){
+  if(!tools.length){ el.innerHTML = emptyHTML; return; }
+  el.innerHTML = tools.map(function(t){ return toolCardHTML(t, where); }).join("");
+}
+var EMPTY_SEARCH = '<div class="empty"><span class="big">🔍</span><h3>مفيش نتيجة</h3><p>جرّب كلمة تانية أو غيّر المنصة.</p></div>';
+var EMPTY_FAVS_PHONE = '<div class="empty"><span class="big">⭐</span><h3>لسه ما فضّلتش أدوات</h3><p>دوس النجمة على أي أداة بتحبها، وهتلاقيها متجمعة هنا على طول.</p><button class="btn-gold" type="button" data-goto="tools" style="max-width:260px;margin:0 auto">تصفح الأدوات</button></div>';
+var EMPTY_FAVS_PC = '<div class="empty"><span class="big">⭐</span><h3>المفضلة فاضية</h3><p>فضّل أدوات بالنجمة من هنا أو من الموبايل، وهتظهر في الاتنين.</p></div>';
+
+function filteredTools(q, platId){
+  q = (q||"").trim();
+  return ALL_TOOLS.filter(function(t){
+    if(platId && platId!=="all" && t.plat.id!==platId) return false;
+    if(q && (t.name+" "+t.desc+" "+t.plat.name).indexOf(q)===-1) return false;
+    return true;
+  });
+}
+
+/* ============ render everything (live sync demo) ============ */
+var pcTab = "tools";
+function renderAll(){
+  var favs = favIds().map(toolById);
+  /* phone */
+  renderList($("#toolsList"), filteredTools($("#toolSearch").value, $("#toolPlat").value), "phone", EMPTY_SEARCH);
+  renderList($("#favsList"), favs, "phone", EMPTY_FAVS_PHONE);
+  var quick = ["fb-quick-replies","fb-groups","fb-daily-plan","fb-post","wa-offer","calc-roas"].map(toolById);
+  renderList($("#quickTools"), quick, "phone", "");
+  $("#homeFavsWrap").style.display = favs.length ? "block" : "none";
+  renderList($("#homeFavs"), favs.slice(0,3), "phone", "");
+  var badge = $("#favBadge");
+  badge.style.display = favs.length ? "grid" : "none";
+  badge.textContent = favs.length;
+  /* pc */
+  $("#pcFavCount").textContent = favs.length ? "("+favs.length+")" : "";
+  $("#pcSearchRow").style.display = pcTab==="tools" ? "flex" : "none";
+  if(pcTab==="tools"){
+    renderList($("#pcScroll"), filteredTools($("#pcSearch").value, $("#pcPlat").value), "pc", EMPTY_SEARCH);
+  } else if(pcTab==="favs"){
+    renderList($("#pcScroll"), favs, "pc", EMPTY_FAVS_PC);
+  } else {
+    renderPcLink();
+  }
+  /* my templates + planner (what the link code carries) */
+  renderMine();
+  $("#syncTplCount").textContent = state.customTemplates.length;
+  $("#syncPlanCount").textContent = state.planner.length;
+  /* sync pill */
+  var pill = $("#syncPill");
+  pill.classList.toggle("ok", state.linked);
+  $("#syncPillText").textContent = state.linked ? "مربوط بالإَضافة ✓" : "لسه ما اتربطش";
+  if(state.linked){
+    $("#homeLinkTitle").textContent = "الموبايل مربوط بالإَضافة ✓";
+    $("#homeLinkText").textContent = "عندك " + state.customTemplates.length + " قالب مخصص و" + state.planner.length + " عنصر في المخطط، جاهزين يوصلوا للكمبيوتر بكود الربط في أي وقت.";
+  }
+}
+
+var COPY_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+function renderMine(){
+  var tplEl = $("#myTplList");
+  if(!state.customTemplates.length){
+    tplEl.innerHTML = '<div class="empty" style="padding:20px 14px"><h3>لسه ما عملتش قوالب</h3><p>اكتب أول قالب تحت، أو استورده من الإضافة بكود الربط.</p></div>';
+  } else {
+    tplEl.innerHTML = state.customTemplates.map(function(t){
+      return '<div class="tpl-card"><span class="cat-tag">' + esc(t.cat || "عام") + '</span>' +
+        '<h3>' + esc(t.title) + '</h3><p>' + esc(t.text) + '</p>' +
+        '<div class="card-actions">' +
+        '<button class="copy-btn" type="button" data-copy-mine="' + esc(t.id) + '">' + COPY_SVG + 'انسخ الرد</button>' +
+        '<button class="del-btn" type="button" data-del-tpl="' + esc(t.id) + '">احذف</button>' +
+        '</div></div>';
+    }).join("");
+  }
+  var planEl = $("#myPlanList");
+  if(!state.planner.length){
+    planEl.innerHTML = '<div class="empty" style="padding:20px 14px"><h3>المخطط فاضي</h3><p>ضيف أول فكرة محتوى تحت، أو استورد مخططك من الإضافة.</p></div>';
+  } else {
+    var sorted = state.planner.slice().sort(function(a, b){ return String(a.date).localeCompare(String(b.date)); });
+    planEl.innerHTML = sorted.map(function(p){
+      return '<div class="tpl-card"><div class="plan-row">' +
+        '<div class="plan-date">' + esc(p.date || "—") + '<span>' + esc(p.platform || "عام") + '</span></div>' +
+        '<div style="flex:1;min-width:0"><p style="margin-bottom:10px">' + esc(p.text) + '</p>' +
+        '<button class="del-btn" type="button" data-del-plan="' + esc(p.id) + '">احذف</button></div>' +
+        '</div></div>';
+    }).join("");
+  }
+}
+function renderPcLink(){
+  var mini = "";
+  if(state.customTemplates.length || state.planner.length){
+    mini = '<ul class="mini-list">' +
+      state.customTemplates.map(function(t){
+        return '<li>📩 ' + esc(t.title) + ' <span>(' + esc(t.cat || "عام") + ')</span></li>';
+      }).join("") +
+      state.planner.slice().sort(function(a, b){ return String(a.date).localeCompare(String(b.date)); }).map(function(p){
+        return '<li>🗓️ ' + esc(p.date || "—") + ' — ' + esc(p.text) + ' <span>(' + esc(p.platform || "عام") + ')</span></li>';
+      }).join("") + '</ul>';
+  }
+  $("#pcScroll").innerHTML =
+    '<div class="link-card" style="align-items:flex-start;margin-bottom:14px"><div class="ic">' +
+    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></div>' +
+    '<div><h3>اربط موبايلك بالإَضافة</h3><p>ولّد كود الربط من برنامج الموبايل (قسم الربط) والصقه هنا، قوالبك المخصصة ومخطط المحتوى هيوصلوا للإضافة فورًا. نفس صيغة الكود في الاتجاهين.</p></div></div>' +
+    '<div class="tpl-card"><h3>اللي موجود دلوقتي</h3>' +
+    '<p style="margin-bottom:0">' + state.customTemplates.length + ' قالب مخصص · ' + state.planner.length + ' عنصر في مخطط المحتوى</p>' + mini + '</div>' +
+    '<div class="field"><label for="pcImportCode">كود الربط من الموبايل</label>' +
+    '<textarea id="pcImportCode" placeholder="MALIK2:…" dir="ltr" style="text-align:left"></textarea></div>' +
+    '<button class="btn-gold" type="button" id="pcImportBtn">استورد واربط</button>' +
+    '<p class="import-msg" id="pcImportMsg" role="status"></p>' +
+    '<hr class="divider">' +
+    '<h3 class="sec-title" style="margin-top:0">أو ولّد كود من هنا للموبايل</h3>' +
+    '<button class="btn-ghost" type="button" id="pcGenBtn" style="width:100%">ولّد كود ربط للكمبيوتر</button>' +
+    '<div id="pcCodeArea" style="display:' + (state.lastCode ? "block" : "none") + ';margin-top:14px"><div class="code-box" id="pcCodeBox">' + esc(state.lastCode) + '</div>' +
+    '<button class="copy-btn" type="button" id="pcCopyBtn" style="width:100%;justify-content:center;padding:12px">انسخ الكود</button></div>';
+  $("#pcImportBtn").addEventListener("click", function(){
+    var res = importCode($("#pcImportCode").value);
+    showImportMsg($("#pcImportMsg"), res);
+  });
+  $("#pcGenBtn").addEventListener("click", function(){
+    var code = makeCode();
+    $("#pcCodeArea").style.display = "block";
+    $("#pcCodeBox").textContent = code;
+    markLinked();
+    toast("الكود جاهز، الصقه في برنامج الموبايل 📱");
+  });
+  var copyBtn = $("#pcCopyBtn");
+  if(copyBtn) copyBtn.addEventListener("click", function(){ copyText($("#pcCodeBox").textContent, "اتنسخ كود الربط 📋"); });
+}
+function showImportMsg(el, res){
+  if(!el) return;
+  el.textContent = res.msg;
+  el.className = "import-msg on " + (res.ok ? "ok" : "err");
+}
+
+/* ============ favorites ============ */
+function toggleFav(id){
+  state.favs[id] = !state.favs[id];
+  var t = toolById(id);
+  toast(state.favs[id] ? ("اتضافت «"+t.name+"» للمفضلة ⭐") : ("اتشالت «"+t.name+"» من المفضلة"));
+  renderAll();
+  refreshSheetStar(id);
+}
+function refreshSheetStar(id){
+  $$("[data-sheet-fav='"+id+"']").forEach(function(b){
+    b.classList.toggle("on", !!state.favs[id]);
+  });
+}
+
+/* ============ tool runner sheet ============ */
+function fieldHTML(f){
+  var id = "f-" + f.key;
+  if(f.type==="select"){
+    return '<div class="field"><label for="'+id+'">'+esc(f.label)+'</label><select id="'+id+'" data-key="'+f.key+'">' +
+      f.opts.map(function(o){ return '<option>'+esc(o)+'</option>'; }).join("") + '</select></div>';
+  }
+  if(f.type==="textarea"){
+    return '<div class="field"><label for="'+id+'">'+esc(f.label)+'</label><textarea id="'+id+'" data-key="'+f.key+'" placeholder="'+esc(f.ph||"")+'"></textarea></div>';
+  }
+  var inputmode = f.type==="number" ? ' inputmode="decimal"' : '';
+  return '<div class="field"><label for="'+id+'">'+esc(f.label)+'</label><input id="'+id+'" data-key="'+f.key+'" type="text"'+inputmode+' placeholder="'+esc(f.ph||"")+'" autocomplete="off"></div>';
+}
+function openTool(id, where){
+  var t = toolById(id); if(!t) return;
+  var sheet = where==="pc" ? $("#pcSheet") : $("#phoneSheet");
+  sheet.innerHTML =
+    '<div class="sheet-head">' +
+      '<button class="back-btn" type="button" data-close-sheet aria-label="رجوع">' +
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>' +
+      '<div class="plat-badge" style="background:'+t.plat.color+'">'+esc(t.plat.letter)+'</div>' +
+      '<div style="flex:1;min-width:0"><h3>'+esc(t.name)+'</h3><p>'+esc(t.plat.name)+' — '+esc(t.desc)+'</p></div>' +
+      '<button class="star-btn'+(state.favs[t.id]?" on":"")+'" type="button" data-sheet-fav="'+t.id+'" aria-label="فضّل الأداة">'+STAR_SVG+'</button>' +
+    '</div>' +
+    '<div class="sheet-body">' +
+      t.fields.map(fieldHTML).join("") +
+      '<div class="sheet-actions">' +
+        '<button class="btn-ghost" type="button" data-example>مثال جاهز</button>' +
+        '<button class="btn-gold" type="button" data-run>ولّد النتيجة</button>' +
+      '</div>' +
+      '<div class="result-box" data-result></div>' +
+      '<div class="result-actions" data-result-actions>' +
+        '<button class="copy-btn" type="button" data-copy-result>' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>' +
+        'انسخ النتيجة</button>' +
+        '<button class="btn-ghost" type="button" data-run-again>نسخة تانية</button>' +
+      '</div>' +
+    '</div>';
+  sheet.classList.add("on");
+  var body = $(".sheet-body", sheet);
+  function collect(){
+    var v = {};
+    $$("[data-key]", sheet).forEach(function(inp){ v[inp.getAttribute("data-key")] = inp.value; });
+    return v;
+  }
+  function run(){
+    var out;
+    try{ out = t.gen(collect()); }
+    catch(e){ out = "حصلت مشكلة صغيرة، جرّب تاني أو املا الخانات بالمثال الجاهز."; }
+    var box = $("[data-result]", sheet);
+    box.textContent = out;
+    box.classList.add("on");
+    $("[data-result-actions]", sheet).classList.add("on");
+    box.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+  $("[data-close-sheet]", sheet).addEventListener("click", function(){ sheet.classList.remove("on"); });
+  $("[data-sheet-fav]", sheet).addEventListener("click", function(){ toggleFav(t.id); });
+  $("[data-example]", sheet).addEventListener("click", function(){
+    t.fields.forEach(function(f){
+      if(f.ex==null) return;
+      var inp = $("[data-key='"+f.key+"']", sheet);
+      if(inp) inp.value = f.ex;
+    });
+    run();
+  });
+  $("[data-run]", sheet).addEventListener("click", run);
+  $("[data-run-again]", sheet).addEventListener("click", run);
+  $("[data-copy-result]", sheet).addEventListener("click", function(){
+    copyText($("[data-result]", sheet).textContent);
+  });
+  body.scrollTop = 0;
+}
+
+/* ============ link code — unified with the PC extension ============
+   Format: "MALIK2:" + Base64(JSON)
+   JSON: { app:"malik-al-tasweeq", version:2, exportedAt,
+           customTemplates:[{id,title,cat,text}],
+           planner:[{id,date,platform,text}] }
+   Import also accepts the raw JSON. Merge is by id, no duplicates. */
+function makeCode(){
+  var payload = {
+    app: "malik-al-tasweeq",
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    customTemplates: state.customTemplates.map(function(t){
+      return { id:t.id, title:t.title, cat:t.cat, text:t.text };
+    }),
+    planner: state.planner.map(function(p){
+      return { id:p.id, date:p.date, platform:p.platform, text:p.text };
+    })
+  };
+  state.lastCode = "MALIK2:" + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  return state.lastCode;
+}
+function cleanTpl(item){
+  if(!item || typeof item !== "object") return null;
+  var text = typeof item.text === "string" ? item.text.trim() : "";
+  if(!text) return null;
+  return {
+    id: (item.id != null && String(item.id) !== "") ? item.id : newId("t"),
+    title: (typeof item.title === "string" && item.title.trim()) ? item.title.trim() : "قالب من غير عنوان",
+    cat: (typeof item.cat === "string" && item.cat.trim()) ? item.cat.trim() : "عام",
+    text: text
+  };
+}
+function cleanPlan(item){
+  if(!item || typeof item !== "object") return null;
+  var text = typeof item.text === "string" ? item.text.trim() : "";
+  if(!text) return null;
+  return {
+    id: (item.id != null && String(item.id) !== "") ? item.id : newId("p"),
+    date: typeof item.date === "string" ? item.date.trim() : "",
+    platform: (typeof item.platform === "string" && item.platform.trim()) ? item.platform.trim() : "عام",
+    text: text
+  };
+}
+function validatePayload(data){
+  if(!data || typeof data !== "object" || Array.isArray(data)){
+    return { ok:false, error:"الكود فاسد: البيانات اللي جواه مش مفهومة. انسخ الكود كامل من الإضافة وحاول تاني." };
+  }
+  if(data.app !== "malik-al-tasweeq"){
+    return { ok:false, error:"الكود ده مش بتاع ملك التسويق، اتأكد إنك نسخته من إضافة ملك التسويق على الكمبيوتر." };
+  }
+  if(data.version != null && Number(data.version) > 2){
+    return { ok:false, error:"الكود ده من نسخة أحدث من الإضافة. حدّث البرنامج الأول وبعدين استورد." };
+  }
+  if((data.customTemplates != null && !Array.isArray(data.customTemplates)) ||
+     (data.planner != null && !Array.isArray(data.planner))){
+    return { ok:false, error:"الكود فاسد: القوالب أو المخطط اللي جواه مش بصيغة صح. ولّد كود جديد من الإضافة." };
+  }
+  return { ok:true, data:{
+    customTemplates: (data.customTemplates || []).map(cleanTpl).filter(Boolean),
+    planner: (data.planner || []).map(cleanPlan).filter(Boolean)
+  } };
+}
+function parseCode(raw){
+  var s = String(raw == null ? "" : raw).trim();
+  if(!s) return { ok:false, error:"الصق كود الربط الأول، وبعدين دوس «استورد واربط»." };
+  if(/^MLK1-/i.test(s)){
+    return { ok:false, error:"ده كود قديم بصيغة MLK1 ومبقاش شغال. ولّد كود جديد بيبدأ بـ MALIK2: من الإضافة والصقه هنا." };
+  }
+  if(s.charAt(0) === "{"){
+    try{ return validatePayload(JSON.parse(s)); }
+    catch(e){ return { ok:false, error:"النص اللي لصقته مش JSON سليم. الصق كود الربط اللي بيبدأ بـ MALIK2: زي ما هو من غير تعديل." }; }
+  }
+  var b64 = s.replace(/^MALIK2:/i, "").replace(/\s+/g, "");
+  if(!b64 || !/^[A-Za-z0-9+/=_-]+$/.test(b64)){
+    return { ok:false, error:"الكود فاسد: فيه حروف مش من الكود. انسخه كامل زي ما هو، من أول MALIK2: لآخر حرف." };
+  }
+  b64 = b64.replace(/-/g, "+").replace(/_/g, "/");
+  var pad = b64.length % 4;
+  if(pad === 1){
+    return { ok:false, error:"الكود ناقص أو مقصوص. انسخه كامل من الإضافة وحاول تاني." };
+  }
+  if(pad) b64 += "====".slice(pad);
+  var json;
+  try{ json = decodeURIComponent(escape(atob(b64))); }
+  catch(e){
+    return { ok:false, error:"الكود فاسد ومش بيتحل. غالبًا ناقص حروف من آخره — انسخه كامل وحاول تاني." };
+  }
+  try{ return validatePayload(JSON.parse(json)); }
+  catch(e){
+    return { ok:false, error:"الكود فاسد: اللي جواه مش بيانات ملك التسويق. ولّد كود جديد من الإضافة." };
+  }
+}
+function mergeImported(data){
+  var tplIds = {}, planIds = {};
+  state.customTemplates.forEach(function(t){ tplIds[String(t.id)] = true; });
+  state.planner.forEach(function(p){ planIds[String(p.id)] = true; });
+  var addedTpl = 0, addedPlan = 0, skipped = 0;
+  data.customTemplates.forEach(function(t){
+    if(tplIds[String(t.id)]){ skipped++; return; }
+    tplIds[String(t.id)] = true;
+    state.customTemplates.push(t);
+    addedTpl++;
+  });
+  data.planner.forEach(function(p){
+    if(planIds[String(p.id)]){ skipped++; return; }
+    planIds[String(p.id)] = true;
+    state.planner.push(p);
+    addedPlan++;
+  });
+  return { addedTpl:addedTpl, addedPlan:addedPlan, skipped:skipped };
+}
+function markLinked(){ state.linked = true; renderAll(); }
+function importCode(raw){
+  var parsed = parseCode(raw);
+  if(!parsed.ok){
+    toast("⚠️ " + parsed.error);
+    return { ok:false, msg:parsed.error };
+  }
+  var r = mergeImported(parsed.data);
+  state.linked = true;
+  renderAll();
+  var msg;
+  if(!r.addedTpl && !r.addedPlan && !r.skipped){
+    msg = "الكود سليم واتربط، بس مفيهوش قوالب ولا عناصر مخطط. اعمل قوالب في الإضافة وولّد كود جديد.";
+  } else if(!r.addedTpl && !r.addedPlan){
+    msg = "اتربط ✓ كل اللي في الكود (" + r.skipped + ") موجود عندك أصلًا، فمفيش حاجة اتكررت.";
+  } else {
+    msg = "اتربط بنجاح 🎉 وصل " + r.addedTpl + " قالب مخصص و" + r.addedPlan + " عنصر مخطط" +
+      (r.skipped ? "، و" + r.skipped + " كانوا موجودين قبل كده فمتكرروش." : ".");
+    confettiBurst();
+  }
+  toast(msg);
+  return { ok:true, msg:msg };
+}
+
+/* ============ confetti ============ */
+function confettiBurst(){
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var canvas = $("#confetti"), ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  var colors = ["#f5c518","#ffdf6b","#ffffff","#37d67a","#e1306c","#229ed9"];
+  var parts = [];
+  for(var i=0;i<140;i++){
+    parts.push({
+      x: canvas.width/2 + (Math.random()-0.5)*220,
+      y: canvas.height*0.35,
+      vx: (Math.random()-0.5)*13,
+      vy: -(Math.random()*11+5),
+      s: Math.random()*9+5,
+      r: Math.random()*Math.PI,
+      vr: (Math.random()-0.5)*0.3,
+      c: colors[i % colors.length]
+    });
+  }
+  var start = Date.now();
+  (function frame(){
+    var elapsed = Date.now() - start;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    parts.forEach(function(p){
+      p.x += p.vx; p.y += p.vy; p.vy += 0.32; p.vx *= 0.99; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r);
+      ctx.globalAlpha = Math.max(0, 1 - elapsed/2200);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.62);
+      ctx.restore();
+    });
+    if(elapsed < 2300) requestAnimationFrame(frame);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  })();
+}
+
+/* ============ navigation ============ */
+function gotoScreen(name){
+  $$(".screen").forEach(function(s){ s.classList.toggle("on", s.id === "screen-"+name); });
+  $$(".nav-btn").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-screen")===name); });
+  $("#phoneSheet").classList.remove("on");
+}
+
+/* ============ init ============ */
+function platOptions(sel){
+  sel.innerHTML = '<option value="all">كل المنصات</option>' +
+    PLATFORMS.map(function(p){ return '<option value="'+p.id+'">'+esc(p.name)+'</option>'; }).join("");
+}
+platOptions($("#toolPlat"));
+platOptions($("#pcPlat"));
+$("#ctCat").innerHTML = TEMPLATES.map(function(g){
+  return '<option>' + esc(g.cat) + '</option>';
+}).join("") + '<option>عام</option>';
+$("#plPlatform").innerHTML = PLATFORMS.map(function(p){
+  return '<option>' + esc(p.name) + '</option>';
+}).join("") + '<option>عام</option>';
+(function(){
+  var d = new Date();
+  var iso = d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2);
+  $("#plDate").value = iso;
+})();
+$("#statTools").textContent = ALL_TOOLS.length;
+$("#statPlats").textContent = PLATFORMS.length;
+
+$("#platGrid").innerHTML = PLATFORMS.map(function(p){
+  return '<button class="plat-cell" type="button" data-plat="'+p.id+'">' +
+    '<span class="plat-badge" style="background:'+p.color+'">'+esc(p.letter)+'</span>' + esc(p.name) + '</button>';
+}).join("");
+
+/* templates */
+var tplCat = TEMPLATES[0].cat;
+function renderTpls(){
+  $("#tplChips").innerHTML = TEMPLATES.map(function(g){
+    return '<button class="chip'+(g.cat===tplCat?" on":"")+'" type="button" data-tplcat="'+esc(g.cat)+'">'+esc(g.cat)+'</button>';
+  }).join("");
+  var group = TEMPLATES.filter(function(g){ return g.cat===tplCat; })[0];
+  $("#tplList").innerHTML = group.items.map(function(item, i){
+    return '<div class="tpl-card"><h3>'+esc(item.t)+'</h3><p>'+esc(item.x)+'</p>' +
+      '<button class="copy-btn" type="button" data-copy-tpl="'+i+'">' +
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>' +
+      'انسخ الرد</button></div>';
+  }).join("");
+  $$("[data-copy-tpl]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      copyText(group.items[parseInt(btn.getAttribute("data-copy-tpl"),10)].x);
+    });
+  });
+  $$("[data-tplcat]").forEach(function(btn){
+    btn.addEventListener("click", function(){ tplCat = btn.getAttribute("data-tplcat"); renderTpls(); });
+  });
+}
+renderTpls();
+renderAll();
+
+/* ============ شغل تسويق screen ============ */
+var wrCat = "سعر";
+var currentReplies = [];
+var currentGroupLinks = [];
+var currentPlanText = "";
+var currentPlanMeta = { product:"", platform:"فيسبوك", goal:"مبيعات" };
+var planAddedToPlanner = false;
+
+function renderWorkReplies(){
+  $("#wrChips").innerHTML = WORK_REPLIES.map(function(g){
+    return '<button class="chip'+(g.cat===wrCat?" on":"")+'" type="button" data-wrcat="'+esc(g.cat)+'">'+esc(g.cat)+'</button>';
+  }).join("");
+  currentReplies = quickRepliesFor(wrCat, {
+    product: $("#wrProduct").value, price: $("#wrPrice").value, ship: $("#wrShip").value
+  });
+  $("#wrList").innerHTML = currentReplies.map(function(r, i){
+    return '<div class="tpl-card"><span class="cat-tag">' + esc(r.cat) + '</span>' +
+      '<h3>' + esc(r.t) + '</h3><p>' + esc(r.x) + '</p>' +
+      '<button class="copy-btn reply-copy" type="button" data-copy-work-reply="' + i + '">' + COPY_SVG + 'انسخ الرد</button></div>';
+  }).join("");
+  $$("[data-wrcat]").forEach(function(btn){
+    btn.addEventListener("click", function(){ wrCat = btn.getAttribute("data-wrcat"); renderWorkReplies(); });
+  });
+}
+["wrProduct","wrPrice","wrShip"].forEach(function(id){
+  $("#"+id).addEventListener("input", renderWorkReplies);
+});
+renderWorkReplies();
+
+function renderGroupLinks(){
+  if(!currentGroupLinks.length){
+    $("#wgList").innerHTML = '<div class="empty" style="padding:22px 14px"><span class="big">🔍</span>' +
+      '<h3>لسه ما عملناش روابط</h3><p>اكتب كلماتك فوق ودوس «ولّد روابط البحث»، أو دوس «مثال جاهز» وشوف الشكل.</p></div>';
+    return;
+  }
+  $("#wgList").innerHTML = currentGroupLinks.map(function(g, i){
+    return '<div class="group-card"><h3>🔍 ' + esc(g.q) + '</h3>' +
+      '<p class="gurl">' + esc(g.url) + '</p>' +
+      '<div class="card-actions">' +
+      '<a class="open-btn" href="' + esc(g.url) + '" target="_blank" rel="noopener noreferrer">افتح بحث الجروبات</a>' +
+      '<button class="copy-btn" type="button" data-copy-group-link="' + i + '">' + COPY_SVG + 'انسخ الرابط</button>' +
+      '</div></div>';
+  }).join("");
+}
+function generateGroupLinks(){
+  var queries = buildGroupQueries($("#wgKw").value, $("#wgField").value, $("#wgCity").value);
+  if(!queries.length){
+    toast("اكتب كلمة مفتاحية أو مجال أو مدينة الأول ⚠️");
+    $("#wgKw").focus();
+    return;
+  }
+  currentGroupLinks = queries.map(function(q){ return { q:q, url:groupSearchUrl(q) }; });
+  renderGroupLinks();
+  toast("جاهز " + currentGroupLinks.length + " رابط بحث جروبات، افتح اللي يعجبك بنفسك 🔍");
+}
+$("#wgGen").addEventListener("click", generateGroupLinks);
+$("#wgExample").addEventListener("click", function(){
+  $("#wgKw").value = "بيع ملابس حريمي";
+  $("#wgField").value = "ملابس";
+  $("#wgCity").value = "القاهرة";
+  generateGroupLinks();
+});
+renderGroupLinks();
+
+function renderDailyPlan(){
+  currentPlanMeta = {
+    product: $("#wpProduct").value.trim(),
+    platform: $("#wpPlatform").value,
+    goal: $("#wpGoal").value
+  };
+  var items = buildDailyPlan(currentPlanMeta.product, currentPlanMeta.platform, currentPlanMeta.goal);
+  currentPlanText = dailyPlanText(currentPlanMeta.product, currentPlanMeta.platform, currentPlanMeta.goal);
+  planAddedToPlanner = false;
+  var addBtn = $("#wpAddPlan");
+  addBtn.disabled = false;
+  addBtn.textContent = "ضيفها لمخطط المحتوى";
+  $("#wpList").innerHTML = '<ol class="plan-list">' + items.map(function(it){
+    return '<li class="plan-item"><span class="plan-when">' + esc(it.when) + '</span>' +
+      '<p>' + esc(it.task) + '<br><span>' + esc(it.hint) + '</span></p></li>';
+  }).join("") + '</ol>';
+  $("#wpActions").style.display = "flex";
+}
+$("#wpGen").addEventListener("click", function(){
+  renderDailyPlan();
+  toast("خطة النهاردة جاهزة، امشِ عليها خطوة خطوة 🗓️");
+});
+$("#wpExample").addEventListener("click", function(){
+  $("#wpProduct").value = "شنطة جلد طبيعي";
+  $("#wpPlatform").value = "فيسبوك";
+  $("#wpGoal").value = "مبيعات";
+  renderDailyPlan();
+});
+$("#wpCopy").addEventListener("click", function(){
+  if(currentPlanText) copyText(currentPlanText, "اتنسخت خطة اليوم كلها 📋");
+});
+$("#wpAddPlan").addEventListener("click", function(){
+  if(planAddedToPlanner) return;
+  var d = new Date();
+  var iso = d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2);
+  state.planner.push({
+    id: newId("p"), date: iso, platform: currentPlanMeta.platform,
+    text: "خطة نشر اليوم لـ" + (currentPlanMeta.product || "منتجك") + " — الهدف: " + currentPlanMeta.goal
+  });
+  planAddedToPlanner = true;
+  this.disabled = true;
+  this.textContent = "اتضافت للمخطط ✓";
+  renderAll();
+  toast("اتضافت خطة اليوم لمخطط المحتوى ✓");
+});
+renderDailyPlan();
+
+function gotoWork(part){
+  gotoScreen("work");
+  var ids = { replies:"workReplies", groups:"workGroups", plan:"workPlan" };
+  var el = document.getElementById(ids[part] || "workReplies");
+  if(el) setTimeout(function(){ el.scrollIntoView({ behavior:"smooth", block:"start" }); }, 60);
+}
+
+/* events: delegation for dynamic cards */
+document.addEventListener("click", function(e){
+  var gotoWorkBtn = e.target.closest("[data-goto-work]");
+  if(gotoWorkBtn){ gotoWork(gotoWorkBtn.getAttribute("data-goto-work")); return; }
+  var workJump = e.target.closest("[data-work-jump]");
+  if(workJump){
+    var jumpEl = document.getElementById(workJump.getAttribute("data-work-jump"));
+    if(jumpEl) jumpEl.scrollIntoView({ behavior:"smooth", block:"start" });
+    return;
+  }
+  var copyReply = e.target.closest("[data-copy-work-reply]");
+  if(copyReply){
+    var reply = currentReplies[parseInt(copyReply.getAttribute("data-copy-work-reply"), 10)];
+    if(reply) copyText(reply.x, "اتنسخ الرد! الصقه بنفسك تحت التعليق 📋");
+    return;
+  }
+  var copyGroup = e.target.closest("[data-copy-group-link]");
+  if(copyGroup){
+    var gl = currentGroupLinks[parseInt(copyGroup.getAttribute("data-copy-group-link"), 10)];
+    if(gl) copyText(gl.url, "اتنسخ رابط بحث الجروبات 📋");
+    return;
+  }
+  var copyMine = e.target.closest("[data-copy-mine]");
+  if(copyMine){
+    var mine = state.customTemplates.filter(function(t){ return String(t.id) === copyMine.getAttribute("data-copy-mine"); })[0];
+    if(mine) copyText(mine.text);
+    return;
+  }
+  var delTpl = e.target.closest("[data-del-tpl]");
+  if(delTpl){
+    state.customTemplates = state.customTemplates.filter(function(t){ return String(t.id) !== delTpl.getAttribute("data-del-tpl"); });
+    renderAll();
+    toast("اتحذف القالب");
+    return;
+  }
+  var delPlan = e.target.closest("[data-del-plan]");
+  if(delPlan){
+    state.planner = state.planner.filter(function(p){ return String(p.id) !== delPlan.getAttribute("data-del-plan"); });
+    renderAll();
+    toast("اتحذف من المخطط");
+    return;
+  }
+  var favBtn = e.target.closest("[data-fav]");
+  if(favBtn){ e.stopPropagation(); toggleFav(favBtn.getAttribute("data-fav")); return; }
+  var card = e.target.closest("[data-open-tool]");
+  if(card){ openTool(card.getAttribute("data-open-tool"), card.getAttribute("data-where")); return; }
+  var gotoBtn = e.target.closest("[data-goto]");
+  if(gotoBtn){ gotoScreen(gotoBtn.getAttribute("data-goto")); return; }
+  var platCell = e.target.closest("[data-plat]");
+  if(platCell){
+    $("#toolPlat").value = platCell.getAttribute("data-plat");
+    $("#toolSearch").value = "";
+    renderAll();
+    gotoScreen("tools");
+    return;
+  }
+});
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Enter" && e.key !== " ") return;
+  var card = e.target.closest ? e.target.closest("[data-open-tool]") : null;
+  if(card && e.target === card){
+    e.preventDefault();
+    openTool(card.getAttribute("data-open-tool"), card.getAttribute("data-where"));
+  }
+});
+$$(".nav-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){ gotoScreen(btn.getAttribute("data-screen")); });
+});
+$$("[data-pctab]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    pcTab = btn.getAttribute("data-pctab");
+    $$("[data-pctab]").forEach(function(b){ b.classList.toggle("on", b===btn); });
+    $("#pcSheet").classList.remove("on");
+    renderAll();
+  });
+});
+$("#pcExtBtn").addEventListener("click", function(){
+  toast("دي الإضافة مفتوحة جنب صفحتك على الكمبيوتر 👑");
+});
+["toolSearch","pcSearch"].forEach(function(id){
+  $("#"+id).addEventListener("input", renderAll);
+});
+["toolPlat","pcPlat"].forEach(function(id){
+  $("#"+id).addEventListener("change", renderAll);
+});
+$("#boomBtn").addEventListener("click", function(){
+  confettiBurst();
+  toast("فجّرناها! " + ALL_TOOLS.length + " أداة على " + PLATFORMS.length + " منصة في جيبك 🔥");
+});
+$("#addTplBtn").addEventListener("click", function(){
+  var title = $("#ctTitle").value.trim();
+  var text = $("#ctText").value.trim();
+  if(!title){ toast("اكتب عنوان القالب الأول ⚠️"); $("#ctTitle").focus(); return; }
+  if(!text){ toast("اكتب نص الرد الأول ⚠️"); $("#ctText").focus(); return; }
+  state.customTemplates.push({ id:newId("t"), title:title, cat:$("#ctCat").value, text:text });
+  $("#ctTitle").value = "";
+  $("#ctText").value = "";
+  renderAll();
+  toast("اتحفظ قالب «" + title + "» ✓ هيتنقل مع كود الربط");
+});
+$("#addPlanBtn").addEventListener("click", function(){
+  var text = $("#plText").value.trim();
+  if(!text){ toast("اكتب فكرة المحتوى الأول ⚠️"); $("#plText").focus(); return; }
+  state.planner.push({ id:newId("p"), date:$("#plDate").value, platform:$("#plPlatform").value, text:text });
+  $("#plText").value = "";
+  renderAll();
+  toast("اتضافت للمخطط ✓ هتتنقل مع كود الربط");
+});
+$("#genCodeBtn").addEventListener("click", function(){
+  var code = makeCode();
+  $("#codeArea").style.display = "block";
+  $("#codeBox").textContent = code;
+  $("#codeMeta").textContent = "الكود فيه " + state.customTemplates.length + " قالب مخصص و" +
+    state.planner.length + " عنصر مخطط — الصقه في الإضافة على الكمبيوتر.";
+  var qrBox = $("#qrBox");
+  qrBox.innerHTML = "";
+  qrBox.parentNode.style.display = "flex";
+  if(window.QRCode){
+    try{ new QRCode(qrBox, { text: code, width: 168, height: 168, correctLevel: QRCode.CorrectLevel.M }); }
+    catch(e){ qrBox.parentNode.style.display = "none"; }
+  } else {
+    qrBox.parentNode.style.display = "none";
+  }
+  markLinked();
+  confettiBurst();
+  toast("كود الربط جاهز! انسخه وحطه في الإضافة 🔗");
+});
+$("#copyCodeBtn").addEventListener("click", function(){
+  if(state.lastCode) copyText(state.lastCode, "اتنسخ كود الربط 📋");
+});
+$("#importBtn").addEventListener("click", function(){
+  var res = importCode($("#importCode").value);
+  showImportMsg($("#importMsg"), res);
+  if(res.ok) $("#importCode").value = "";
+});
+</script>
+</body>
+</html>

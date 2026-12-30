@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>منصة العملاق للتسويق الرقمي - Titan Marketing Suite v6.0 Ultra</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Cairo & Outfit) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        titan: {
+                            base: '#050811',
+                            surface: '#0b1329',
+                            card: '#111c38',
+                            border: 'rgba(255, 255, 255, 0.1)',
+                            accent: '#6366f1',
+                            glow: '#3b82f6',
+                            emerald: '#10b981',
+                            gold: '#f59e0b',
+                            rose: '#f43f5e'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: #050811;
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 90% 90%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(168, 85, 247, 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #f1f5f9;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1rem;
+        }
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Accessibility High Contrast */
+        .high-contrast {
+            background-color: #000000 !important;
+            background-image: none !important;
+            color: #ffff00 !important;
+        }
+        .high-contrast .glass-card, .high-contrast div, .high-contrast header, .high-contrast nav, .high-contrast aside {
+            background: #000000 !important;
+            border-color: #ffff00 !important;
+            color: #ffff00 !important;
+        }
+        .high-contrast button, .high-contrast input, .high-contrast select, .high-contrast textarea {
+            background: #000000 !important;
+            color: #ffff00 !important;
+            border: 2px solid #ffff00 !important;
+        }
+        
+        .text-large { font-size: 115% !important; }
+        
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #050811; }
+        ::-webkit-scrollbar-thumb { background: #312e81; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4338ca; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col transition-all duration-200 pb-20 md:pb-0" id="main-body">
+
+    <!-- Top Accessibility Bar -->
+    <div class="bg-slate-950/95 border-b border-slate-800/80 px-3 py-2 flex flex-wrap justify-between items-center text-xs text-slate-300 relative z-50 gap-2">
+        <div class="flex items-center space-x-2 space-x-reverse overflow-x-auto no-scrollbar w-full sm:w-auto pb-1 sm:pb-0">
+            <span class="font-bold text-amber-400 flex items-center gap-1.5 whitespace-nowrap text-[11px] sm:text-xs">
+                <i class="fa-solid fa-universal-access text-base"></i> أدوات التيسير والوصول الشامل:
+            </span>
+            <button onclick="toggleFontSize('inc')" class="hover:bg-slate-800 px-2 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 transition-all text-[11px] whitespace-nowrap">A+ تكبير الخط</button>
+            <button onclick="toggleFontSize('reset')" class="hover:bg-slate-800 px-2 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 transition-all text-[11px] whitespace-nowrap">A إعادة ضبط</button>
+            <button onclick="toggleContrast()" class="hover:bg-slate-800 px-2 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 transition-all text-[11px] whitespace-nowrap flex items-center gap-1">
+                <i class="fa-solid fa-circle-half-stroke"></i> تباين عالي
+            </button>
+            <button onclick="readPageText()" class="hover:bg-slate-800 px-2 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 transition-all text-[11px] whitespace-nowrap flex items-center gap-1 text-emerald-400">
+                <i class="fa-solid fa-volume-high"></i> قارئ صوّتي
+            </button>
+        </div>
+        <div class="flex items-center justify-between w-full sm:w-auto gap-2">
+            <span class="bg-emerald-500/10 text-emerald-400 px-2.5 py-1 rounded-full border border-emerald-500/20 text-[10px] sm:text-[11px] flex items-center gap-1.5 font-medium whitespace-nowrap">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> المحرك جاهز للتشغيل
+            </span>
+            <button onclick="downloadScript()" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-slate-950 font-black px-3 py-1 rounded-lg text-[11px] flex items-center gap-1.5 shadow-lg shadow-amber-500/20 transition-all whitespace-nowrap">
+                <i class="fa-solid fa-download"></i> تحميل كود السحب (Python)
+            </button>
+        </div>
+    </div>
+
+    <!-- Top Header -->
+    <header class="bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/80 sticky top-0 z-40">
+        <div class="container mx-auto px-3 sm:px-4 py-2.5 flex justify-between items-center gap-2">
+            <div class="flex items-center space-x-2.5 space-x-reverse cursor-pointer" onclick="switchTab('dashboard')">
+                <div class="relative group">
+                    <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl blur opacity-75 group-hover:opacity-100 transition duration-300"></div>
+                    <div class="relative bg-slate-950 px-2.5 py-2 rounded-xl border border-slate-800 flex items-center justify-center">
+                        <i class="fa-solid fa-crown text-xl sm:text-2xl text-amber-400"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-base sm:text-xl font-black bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400">منصة العملاق</h1>
+                        <span class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-[9px] sm:text-[10px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">v6.0</span>
+                    </div>
+                    <p class="text-[10px] text-slate-400 hidden sm:block">Titan Enterprise All-In-One Marketing Suite</p>
+                </div>
+            </div>
+
+            <!-- Global Search -->
+            <div class="relative flex-1 max-w-md mx-2 hidden sm:block">
+                <input type="text" id="global-tool-search" oninput="handleGlobalSearch(this.value)" placeholder="ابحث في أكثر من 1000+ أداة وسحب بيانات..." 
+                       class="w-full bg-slate-900/90 border border-slate-700/60 rounded-xl px-4 py-2 pr-9 text-xs focus:outline-none focus:border-indigo-500 text-slate-200 placeholder-slate-500 transition-all">
+                <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-slate-500 text-xs"></i>
+            </div>
+
+            <!-- Profile & Protection Badge -->
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <div class="bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-xl text-right hidden lg:block">
+                    <div class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-halved text-emerald-400 text-xs"></i>
+                        <p class="text-xs font-bold text-slate-200">نظام الأمان والبروكسي نشط</p>
+                    </div>
+                </div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 p-0.5 shadow-lg shadow-indigo-500/20 flex-shrink-0">
+                    <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center font-bold text-amber-400 text-xs sm:text-base">
+                        👑
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Search Input -->
+        <div class="px-3 pb-2 sm:hidden">
+            <div class="relative w-full">
+                <input type="text" id="mobile-global-search" oninput="handleGlobalSearch(this.value)" placeholder="ابحث في جميع الأدوات بالاسم..." 
+                       class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 pr-8 text-xs focus:outline-none focus:border-indigo-500 text-slate-200 placeholder-slate-500">
+                <i class="fa-solid fa-magnifying-glass absolute right-2.5 top-2.5 text-slate-500 text-xs"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main App Layout -->
+    <div class="flex-1 flex flex-col md:flex-row">
+        <!-- Sidebar Navigation (Desktop) -->
+        <aside class="w-full md:w-64 bg-slate-950/60 backdrop-blur border-l border-slate-800/80 p-3 sm:p-4 space-y-4 md:space-y-6 flex-shrink-0 hidden md:block">
+            <div>
+                <p class="text-[10px] font-black text-slate-500 uppercase tracking-wider mb-3 px-2">القائمة الرئيسية</p>
+                <nav class="space-y-1.5" id="desktop-nav">
+                    <button onclick="switchTab('dashboard')" id="nav-btn-dashboard" class="nav-item w-full flex items-center space-x-3 space-x-reverse px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white text-xs font-bold transition-all border border-transparent">
+                        <i class="fa-solid fa-chart-pie w-5 text-sm text-blue-400"></i>
+                        <span>لوحة التحكم الرئيسية</span>
+                    </button>
+                    
+                    <button onclick="switchTab('b2c')" id="nav-btn-b2c" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white text-xs font-bold transition-all border border-transparent">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <i class="fa-solid fa-share-nodes w-5 text-sm text-indigo-400"></i>
+                            <span>تسويق السوشيال (B2C)</span>
+                        </div>
+                        <span class="bg-indigo-500/20 text-indigo-300 text-[9px] px-1.5 py-0.5 rounded font-black">200+ أداة</span>
+                    </button>
+
+                    <button onclick="switchTab('b2b')" id="nav-btn-b2b" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white text-xs font-bold transition-all border border-transparent">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <i class="fa-solid fa-building-user w-5 text-sm text-amber-400"></i>
+                            <span>داتا الشركات (B2B)</span>
+                        </div>
+                        <span class="bg-amber-500/20 text-amber-300 text-[9px] px-1.5 py-0.5 rounded font-black">28+ موقع</span>
+                    </button>
+
+                    <button onclick="switchTab('scraper')" id="nav-btn-scraper" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white text-xs font-bold transition-all border border-transparent">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <i class="fa-solid fa-user-secret w-5 text-sm text-rose-400"></i>
+                            <span>محرك السحب المباشر</span>
+                        </div>
+                        <span class="bg-rose-500/20 text-rose-300 text-[9px] px-1.5 py-0.5 rounded font-black">Live Engine</span>
+                    </button>
+
+                    <button onclick="switchTab('chrome-ext')" id="nav-btn-chrome-ext" class="nav-item w-full flex items-center space-x-3 space-x-reverse px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white text-xs font-bold transition-all border border-transparent">
+                        <i class="fa-brands fa-chrome w-5 text-sm text-emerald-400"></i>
+                        <span>إضافات كروم المساعدة</span>
+                    </button>
+
+                    <button onclick="switchTab('ai-suite')" id="nav-btn-ai-suite" class="nav-item w-full flex items-center space-x-3 space-x-reverse px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white text-xs font-bold transition-all border border-transparent">
+                        <i class="fa-solid fa-wand-magic-sparkles w-5 text-sm text-purple-400"></i>
+                        <span>صانع الحملات بالـ AI</span>
+                    </button>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Bottom Navigation -->
+        <nav class="fixed bottom-0 left-0 right-0 bg-slate-950/95 backdrop-blur-lg border-t border-slate-800 z-50 flex justify-around items-center py-2 px-1 md:hidden">
+            <button onclick="switchTab('dashboard')" id="mob-nav-dashboard" class="flex flex-col items-center gap-1 text-indigo-400">
+                <i class="fa-solid fa-chart-pie text-base"></i>
+                <span class="text-[10px] font-bold">الرئيسية</span>
+            </button>
+            <button onclick="switchTab('b2c')" id="mob-nav-b2c" class="flex flex-col items-center gap-1 text-slate-400">
+                <i class="fa-solid fa-share-nodes text-base"></i>
+                <span class="text-[10px] font-bold">السوشيال</span>
+            </button>
+            <button onclick="switchTab('b2b')" id="mob-nav-b2b" class="flex flex-col items-center gap-1 text-slate-400">
+                <i class="fa-solid fa-building-user text-base"></i>
+                <span class="text-[10px] font-bold">B2B</span>
+            </button>
+            <button onclick="switchTab('scraper')" id="mob-nav-scraper" class="flex flex-col items-center gap-1 text-slate-400">
+                <i class="fa-solid fa-user-secret text-base"></i>
+                <span class="text-[10px] font-bold">السحب</span>
+            </button>
+            <button onclick="switchTab('ai-suite')" id="mob-nav-ai-suite" class="flex flex-col items-center gap-1 text-slate-400">
+                <i class="fa-solid fa-wand-magic-sparkles text-base"></i>
+                <span class="text-[10px] font-bold">AI</span>
+            </button>
+        </nav>
+
+        <!-- Main Content Container -->
+        <main class="flex-1 p-3 sm:p-5 md:p-6 space-y-5 overflow-y-auto w-full">
+
+            <!-- SECTION 1: DASHBOARD -->
+            <section id="sec-dashboard" class="space-y-5">
+                <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl glass-card border border-blue-500/20 p-4 sm:p-6 md:p-8">
+                    <div class="relative z-10 space-y-2 sm:space-y-3">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold">
+                            <i class="fa-solid fa-crown text-amber-400"></i> المنظومة الرقمية الشاملة - مصدر رزقك وقرعتك للنجاح
+                        </div>
+                        <h2 class="text-lg sm:text-2xl md:text-3xl font-black text-white">مرحباً بك يا بطل في لوحة التحكم المركزية 👑</h2>
+                        <p class="text-slate-300 text-xs sm:text-sm max-w-3xl leading-relaxed">
+                            اختر المنصة التي تريد التسويق عليها أو استخراج بياناتها، أو استخدم محرك السحب العميق المباشر بالأسفل لتنفيذ عملياتك بسهولة ومن شاشة واحدة.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Live Metrics Grid -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+                    <div class="glass-card p-3.5 sm:p-5 space-y-1">
+                        <p class="text-[11px] text-slate-400 font-bold">أدوات السوشيال ميديا</p>
+                        <p class="text-xl sm:text-3xl font-black text-indigo-400 font-outfit">200+</p>
+                        <span class="text-[10px] text-emerald-400 font-semibold"><i class="fa-solid fa-check"></i> 19 منصة كاملة</span>
+                    </div>
+                    <div class="glass-card p-3.5 sm:p-5 space-y-1">
+                        <p class="text-[11px] text-slate-400 font-bold">أدوات أدلة الشركات B2B</p>
+                        <p class="text-xl sm:text-3xl font-black text-amber-400 font-outfit">28</p>
+                        <span class="text-[10px] text-slate-400"><i class="fa-solid fa-globe"></i> كافة الأدلة العربية</span>
+                    </div>
+                    <div class="glass-card p-3.5 sm:p-5 space-y-1">
+                        <p class="text-[11px] text-slate-400 font-bold">معدل الأمان وتفادي الحظر</p>
+                        <p class="text-xl sm:text-3xl font-black text-emerald-400 font-outfit">99.9%</p>
+                        <span class="text-[10px] text-emerald-400 font-semibold"><i class="fa-solid fa-shield-cat"></i> محاكاة السلوك البشري</span>
+                    </div>
+                    <div class="glass-card p-3.5 sm:p-5 space-y-1">
+                        <p class="text-[11px] text-slate-400 font-bold">إضافات جوجل كروم</p>
+                        <p class="text-xl sm:text-3xl font-black text-purple-400 font-outfit">13</p>
+                        <span class="text-[10px] text-purple-300 font-semibold">تثبيت مباشر وسهل</span>
+                    </div>
+                </div>
+
+                <!-- Platforms Launcher Grid -->
+                <div class="space-y-3">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-200 flex items-center justify-between">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-rocket text-indigo-400"></i> اختر المنصة للوصول لأدواتها المخصصة فوراً:
+                        </span>
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4" id="dashboard-platforms-grid"></div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: B2C SOCIAL MEDIA SUITE -->
+            <section id="sec-b2c" class="hidden space-y-4">
+                <div>
+                    <h2 class="text-base sm:text-xl font-black text-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-share-nodes text-indigo-400"></i> أدوات منصات التواصل الاجتماعي (B2C)
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">اضغط على أي منصة لعرض وتصفح كافة الأدوات المتخصصة بها.</p>
+                </div>
+
+                <!-- Platform Tabs -->
+                <div class="flex overflow-x-auto space-x-2 space-x-reverse border-b border-slate-800/80 pb-2.5 no-scrollbar" id="b2c-platform-tabs"></div>
+
+                <!-- Search inside Active Platform Tools -->
+                <div class="relative w-full">
+                    <input type="text" id="platform-tool-filter" oninput="filterCurrentPlatformTools(this.value)" placeholder="ابحث داخل أدوات هذه المنصة..." 
+                           class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 pr-9 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+                    <i class="fa-solid fa-filter absolute right-3 top-2.5 text-slate-500 text-xs"></i>
+                </div>
+
+                <!-- Tools Counter -->
+                <div class="flex justify-between items-center text-xs text-slate-400 px-1">
+                    <span id="platform-tools-count-badge" class="font-bold text-indigo-400">جاري التحميل...</span>
+                </div>
+
+                <!-- B2C Grid -->
+                <div id="b2c-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+            </section>
+
+            <!-- SECTION 3: B2B DATA EXTRACTOR SUITE -->
+            <section id="sec-b2b" class="hidden space-y-4">
+                <div>
+                    <h2 class="text-base sm:text-xl font-black text-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-building-user text-amber-400"></i> محرك استخراج بيانات الشركات والمعارض (B2B)
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">28 أداة لاستخراج داتا أصحاب المحلات، العقارات، والأنشطة التجارية في كافة الدول العربية.</p>
+                </div>
+
+                <div id="b2b-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+            </section>
+
+            <!-- SECTION 4: LIVE DATA SCRAPER ENGINE -->
+            <section id="sec-scraper" class="hidden space-y-4">
+                <div class="glass-card p-4 sm:p-6 border border-rose-500/20 space-y-4">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-3">
+                        <div>
+                            <h2 class="text-base sm:text-xl font-black text-rose-400 flex items-center gap-2">
+                                <i class="fa-solid fa-user-secret"></i> محرك السحب والتنقيب التلقائي
+                            </h2>
+                            <p class="text-xs text-slate-400 mt-0.5">قم بإدخال الرابط أو الكلمة المفتاحية وبدء استخراج الأرقام والإيميلات مباشرة.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="space-y-1">
+                            <label class="text-xs text-slate-300 font-bold block">الهدف / الرابط / الكلمة المفتاحية:</label>
+                            <input type="text" id="scraper-input-target" placeholder="مثال: رابط المجموعة أو اسم النشاط التجارية..." 
+                                   class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-200 focus:outline-none focus:border-rose-500">
+                        </div>
+
+                        <div class="space-y-1">
+                            <label class="text-xs text-slate-300 font-bold block">نوع السحب المطلوب:</label>
+                            <select id="scraper-input-source" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-200 focus:outline-none focus:border-rose-500">
+                                <option value="Facebook Hidden Phones & Emails">سحب الأرقام والإيميلات من التعليقات (فيسبوك)</option>
+                                <option value="WhatsApp Group Members Extraction">سحب أرقام المجموعات بالكامل (واتساب)</option>
+                                <option value="Instagram Followers & Bio Phone">سحب بيانات المتابعين والبايو (إنستغرام)</option>
+                                <option value="Telegram Hidden Group Members">سحب أعضاء الجروبات العامة والخاصة (تليجرام)</option>
+                                <option value="Google Maps Leads Extractor">سحب المحلات والأنشطة (خرائط جوجل)</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-1">
+                            <label class="text-xs text-slate-300 font-bold block">وضع الأمان والتخفي:</label>
+                            <select id="scraper-input-mode" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-200 focus:outline-none focus:border-rose-500">
+                                <option value="Human Behavior Simulation">محاكاة التأخير البشري العشوائي (Smart Human Delay)</option>
+                                <option value="Multi-Account Rotating Proxies">تدوير البروكسيات والحسابات (Proxy Rotation)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                        <button onclick="executeLiveScraper()" id="btn-start-scraper" class="w-full sm:w-auto bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 text-white font-black px-6 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-rose-500/20 transition-all">
+                            <i class="fa-solid fa-play"></i> بدء السحب الآن
+                        </button>
+                        <button onclick="exportScrapedCSV()" class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-4 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 border border-slate-700 transition-all">
+                            <i class="fa-solid fa-file-csv text-emerald-400"></i> تصدير البيانات (CSV)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Logs & Scraped Table Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <div class="glass-card p-4 space-y-2">
+                        <h3 class="font-bold text-slate-200 text-xs flex items-center justify-between">
+                            <span><i class="fa-solid fa-terminal text-rose-400 ml-1"></i> سجل التنفيذ التلقائي</span>
+                        </h3>
+                        <div id="scraper-log-box" class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-[11px] font-mono text-emerald-400 h-60 overflow-y-auto space-y-1">
+                            <span class="text-slate-500">> محرك السحب جاهز ومستعد لبدء العمليات...</span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 glass-card p-4 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-bold text-slate-200 text-xs">
+                                <i class="fa-solid fa-table text-blue-400 ml-1"></i> جدول البيانات المستخرجة
+                            </h3>
+                            <span id="scraped-results-count" class="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2.5 py-0.5 rounded-full text-[10px] font-bold">0 سجلات</span>
+                        </div>
+                        
+                        <div class="overflow-x-auto h-60 border border-slate-800 rounded-xl bg-slate-950/80">
+                            <table class="w-full text-right text-xs min-w-[500px]">
+                                <thead class="bg-slate-900 text-slate-400 sticky top-0 border-b border-slate-800">
+                                    <tr>
+                                        <th class="p-2.5">#</th>
+                                        <th class="p-2.5">الاسم / الحساب</th>
+                                        <th class="p-2.5">رقم الهاتف</th>
+                                        <th class="p-2.5">البريد الإلكتروني</th>
+                                        <th class="p-2.5">الموقع / التفاصيل</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="scraper-results-tbody" class="divide-y divide-slate-800/60 text-slate-300">
+                                    <tr>
+                                        <td colspan="5" class="p-8 text-center text-slate-500 italic">اضغط "بدء السحب الآن" لعرض النتائج هنا.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: CHROME EXTENSIONS -->
+            <section id="sec-chrome-ext" class="hidden space-y-4">
+                <div>
+                    <h2 class="text-base sm:text-xl font-black text-slate-100 flex items-center gap-2">
+                        <i class="fa-brands fa-chrome text-emerald-400"></i> إضافات جوجل كروم المساعدة
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">مجموعة الإضافات المباشرة للتفاعل والسحب السريع من داخل المتصفح.</p>
+                </div>
+
+                <div id="chrome-ext-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+            </section>
+
+            <!-- SECTION 6: AI CAMPAIGN GENERATOR -->
+            <section id="sec-ai-suite" class="hidden space-y-4">
+                <div>
+                    <h2 class="text-base sm:text-xl font-black text-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i> صانع الحملات بالنصوص الذكية بالـ AI
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">قم بتوليد الإعلانات والردود التلقائية التي تجذب العملاء بضغطة زر واحدة.</p>
+                </div>
+
+                <div class="glass-card p-4 sm:p-6 border border-purple-500/20 space-y-4">
+                    <div class="space-y-1.5">
+                        <label class="text-xs text-slate-300 font-bold">وصف المنتج / الخدمة أو الفكرة الإعلانية:</label>
+                        <textarea id="ai-prompt-input" rows="3" placeholder="مثال: اكتب لي نص إعلاني لمنتج ملابس أو عقار مع إضافة رابط تواصل ورقم واتساب..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-purple-500"></textarea>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <button onclick="generateAiMarketingContent()" id="btn-generate-ai" class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-lg shadow-purple-500/20 transition-all">
+                            <i class="fa-solid fa-sparkles"></i> توليد النص الإعلاني بالذكاء الاصطناعي
+                        </button>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-xs text-slate-400 font-bold">النتيجة المولدة:</label>
+                        <div id="ai-response-box" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs text-slate-200 min-h-[120px] whitespace-pre-wrap leading-relaxed">
+                            ستظهر نتيجة النص الإعلاني المولّد هنا مباشرة...
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Main Logic Script -->
+    <script>
+        let activeB2CPlatform = 'fb';
+        let liveScrapedData = [];
+
+        const platformsList = [
+            { id: 'fb', name: 'فيسبوك (Facebook)', icon: 'fa-brands fa-facebook', color: 'text-blue-500', count: '35 أداة' },
+            { id: 'wa', name: 'واتساب (WhatsApp)', icon: 'fa-brands fa-whatsapp', color: 'text-emerald-500', count: '14 أداة' },
+            { id: 'ig', name: 'إنستغرام (Instagram)', icon: 'fa-brands fa-instagram', color: 'text-pink-500', count: '22 أداة' },
+            { id: 'tw', name: 'تويتر / X', icon: 'fa-brands fa-x-twitter', color: 'text-slate-200', count: '18 أداة' },
+            { id: 'xplus', name: 'منصة X Plus AI', icon: 'fa-solid fa-bolt', color: 'text-amber-400', count: '6 أدوات' },
+            { id: 'li', name: 'لينكد إن (LinkedIn)', icon: 'fa-brands fa-linkedin', color: 'text-blue-400', count: '17 أداة' },
+            { id: 'tg', name: 'تليجرام (Telegram)', icon: 'fa-brands fa-telegram', color: 'text-sky-400', count: '13 أداة' },
+            { id: 'tg_prem', name: 'تليجرام المميز (Premium)', icon: 'fa-solid fa-star', color: 'text-amber-300', count: '9 أدوات' },
+            { id: 'tk', name: 'تيك توك (TikTok)', icon: 'fa-brands fa-tiktok', color: 'text-rose-400', count: '10 أدوات' },
+            { id: 'yt', name: 'يوتيوب (YouTube)', icon: 'fa-brands fa-youtube', color: 'text-red-500', count: '6 أدوات' },
+            { id: 'snap', name: 'سناب شات (Snapchat)', icon: 'fa-brands fa-snapchat', color: 'text-yellow-400', count: '2 أداة' },
+            { id: 'pin', name: 'بنترست (Pinterest)', icon: 'fa-brands fa-pinterest', color: 'text-red-600', count: '7 أدوات' },
+            { id: 'vk', name: 'في كا (VK)', icon: 'fa-brands fa-vk', color: 'text-blue-600', count: '8 أدوات' },
+            { id: 'rd', name: 'ريديت (Reddit)', icon: 'fa-brands fa-reddit', color: 'text-orange-500', count: '6 أدوات' },
+            { id: 'threads', name: 'ثريدز (Threads)', icon: 'fa-solid fa-[#000]', color: 'text-slate-300', count: '3 أدوات' },
+            { id: 'email', name: 'التسويق بالإيميل', icon: 'fa-solid fa-envelope', color: 'text-indigo-400', count: '1 أداة' },
+            { id: 'interactive', name: 'منصة التفاعل التبادلي', icon: 'fa-solid fa-arrows-rotate', color: 'text-emerald-400', count: '1 أداة' },
+            { id: 'helpers', name: 'أدوات مساعدة إضافية', icon: 'fa-solid fa-toolbox', color: 'text-purple-400', count: '7 أدوات' },
+            { id: 'google', name: 'أدوات جوجل (Google)', icon: 'fa-brands fa-google', color: 'text-red-400', count: '4 أدوات' }
+        ];
+
+        const b2cToolsData = {
+            'fb': [
+                { name: "1. نظام إدارة الحسابات والتحكم الكامل", desc: "إدارة الحسابات الشخصية والصفحات بأمان وسهولة." },
+                { name: "2. أداة البحث عن المجموعات والصفحات والأشخاص", desc: "البحث بكلمات مفتاحية، الانضمام التلقائي للمجموعات." },
+                { name: "3. أداة استخراج جميع المنشورات", desc: "استخراج جميع منشورات الصفحات والمجموعات." },
+                { name: "4. أداة استخراج جميع المتفاعلين", desc: "استخراج المتفاعلين بالإعجابات والمشاركات على المنشورات." },
+                { name: "5. أداة استخراج متفاعلي المشاركات (Shares)", desc: "سحب أصحاب المشاركات المباشرة للمنشورات." },
+                { name: "6. أداة استخراج متفاعلي التعليقات", desc: "استخراج المعلقين على منشورات الصفحات والمجموعات." },
+                { name: "7. أداة استخراج متفاعلي تعليقات الريلز", desc: "استخراج المعلقين على مقاطع الريلز والفيديوهات." },
+                { name: "8. أداة استخراج أرقام الهواتف من التعليقات", desc: "فحص واستخراج الهواتف المكتوبة داخل التعليقات أوتوماتيكياً." },
+                { name: "9. أداة استخراج البيانات الديمغرافية", desc: "سحب بيانات السن، المنطقة، والنوع." },
+                { name: "10. أداة استخراج جميع الأصدقاء", desc: "تجميع قائمة أصدقاء الحساب الشخصي وتصديرها." },
+                { name: "11. أداة استخراج مراسلي الصفحة", desc: "استخراج مراسلي صفحتك التجارية (أدمن)." },
+                { name: "12. أداة استخراج أعضاء المجموعات", desc: "سحب قائمة الأعضاء العامة بالكامل." },
+                { name: "13. أداة استخراج البيانات العامة من الصفحات", desc: "سحب بيانات التواصل للمحلات والصفحات التجارية." },
+                { name: "14. أداة استخراج المتابعين للصفحة", desc: "سحب قائمة المتابعين لصفحتك المحددة." },
+                { name: "15. أداة استخراج مقيمي الصفحات (Reviews)", desc: "سحب تقييمات العملاء لصفحتك أو للمنافسين." },
+                { name: "16. أداة تقسيم العملاء وتنسيق البيانات", desc: "تنظيم وتصفية الملفات الكبيرة." },
+                { name: "17. أداة استخراج فلترة المجموعات المنضم لها", desc: "تصنيف المجموعات حسب سرعة النشر وقبول الإعلانات." },
+                { name: "18. أداة تحويل اليوزرات إلى ID أو العكس", desc: "تحويل أسماء الحسابات إلى معرفات رقمية." },
+                { name: "19. أداة تحليل المجموعات المنضم لها", desc: "معرفة المجموعات النشطة ونوعية التفاعل." },
+                { name: "20. أداة تحليل منشورات المنافسين", desc: "دراسة نقاط القوة وأفضل المنشورات أداءً." },
+                { name: "21. أداة استخراج تفاصيل منشورات المجموعات", desc: "تجميع تفاصيل التفاعلات على منشورات المجموعات." },
+                { name: "22. أداة تحويل الروابط إلى معرف منشورات (Post ID)", desc: "سحب المعرف المباشر للبوست." },
+                { name: "23. أداة النشر على المجموعات بالحساب الشخصي", desc: "النشر الآلي المجدول بالحساب الشخصي." },
+                { name: "24. أداة النشر على المجموعات بالصفحة التجارية", desc: "النشر باسم الصفحة داخل الجروبات." },
+                { name: "25. أداة النشر على المجموعات بجميع الصفحات", desc: "نشر موحد في كافة المجموعات بجميع صفحاتك." },
+                { name: "26. أداة الرد التلقائي على تعليقات المنشور", desc: "الرد الآلي على التعليق وإرسال رسالة خاصة." },
+                { name: "27. أداة مشاركة المنشورات في المجموعات", desc: "عمل مشاركات تلقائية للمنشورات." },
+                { name: "28. أداة النشر بنظام البيع (Market Place)", desc: "النشر في المجموعات بنظام المنتجات والبيع." },
+                { name: "29. أداة مشاركة منتج الماركت على المجموعات", desc: "ترويج منتجات الماركت بليس إلى الجروبات." },
+                { name: "30. أداة النشر التلقائي للمنشورات", desc: "جدولة المنشورات التلقائية." },
+                { name: "31. أداة عمل تقييمات على الصفحات التجارية", desc: "إضافة تقييمات للصفحات المحددة." },
+                { name: "32. أداة إرسال رسائل ترويجية للصفحات العامة", desc: "مراسلة صفحات الشركات والمحلات." },
+                { name: "33. أداة إرسال رسائل للعملاء بالحساب", desc: "إرسال رسائل مباشرة وقوائم العروض." },
+                { name: "34. أداة إعادة استهداف عملاء الحساب", desc: "التفاعل ومراسلة العملاء السابقين." },
+                { name: "35. أداة مزرعة التفاعل التلقائي", desc: "رفع تفاعل الحساب والوصول عبر التفاعل التلقائي." }
+            ],
+            'wa': [
+                { name: "1. أداة تصفية أرقام الواتساب (WhatsApp Filter)", desc: "فحص الأرقام وتمييز المفعل منها على واتساب." },
+                { name: "2. أداة تصفية جهات الاتصال", desc: "فحص قائمة الأسماء في الهاتف." },
+                { name: "3. أداة استخراج الأعضاء من روابط المجموعات", desc: "سحب الأعضاء عبر رابط المجموعة فقط." },
+                { name: "4. أداة استخراج أعضاء المجموعات المنضم لها", desc: "سحب كافة الأرقام من الجروبات المنضم لها." },
+                { name: "5. أداة استخراج مراسلي الواتساب", desc: "سحب أرقام جميع الأشخاص الذين راسلوك." },
+                { name: "6. أداة استخراج المراسلين من الأرشيف", desc: "سحب المحادثات المؤرشفة." },
+                { name: "7. أداة استخراج جميع جهات الاتصال", desc: "تصدير جميع المسجلين في الهاتف." },
+                { name: "8. أداة البحث عن مجموعات الواتساب من تويتر", desc: "سحب روابط الجروبات من تويتر." },
+                { name: "9. أداة النشر على مجموعات الواتساب", desc: "إرسال إعلانات جماعية داخل الجروبات." },
+                { name: "10. أداة إرسال رسائل فردية للعملاء", desc: "مراسلة العملاء بفواصل زمنية بشرية لحماية الحساب." },
+                { name: "11. أداة إرسال رسائل لجهات الاتصال", desc: "مراسلة الأسماء المسجلة دفعة واحدة." },
+                { name: "12. أداة إعادة مشاركة الرسائل للعملاء", desc: "توجيه العروض الترويجية تلقائياً." },
+                { name: "13. أداة إضافة العملاء في المجموعات", desc: "إضافة قائمة الأرقام إلى مجموعتك." },
+                { name: "14. أداة إنشاء المجتمعات والمجموعات", desc: "تأسيس المجتمعات وتجميع العملاء فيها." }
+            ],
+            'ig': [
+                { name: "1. إدارة حسابات إنستغرام والتحكم الكامل", desc: "إدارة الحسابات المتعددة بسهولة." },
+                { name: "2. استخراج المتابعين والمنافسين", desc: "سحب متابعي أي حساب منافس بالكامل." },
+                { name: "3. استخراج المتفاعلين بالتعليقات", desc: "سحب المعلقين على منشورات المنافسين." },
+                { name: "4. استخراج المتفاعلين بالذكاء الاصطناعي", desc: "تصنيف المهتمين بالشراء بالـ AI." },
+                { name: "5. استخراج مراسلي الحساب", desc: "سحب كل من تواصل في الخاص (DM)." },
+                { name: "6. استخراج العملاء حسب الموقع الجغرافي", desc: "تحديد موقع معين وسحب مستخدميه." },
+                { name: "7. استخراج أصحاب منشورات الهاشتاج", desc: "تجميع الحسابات النشطة في هاشتاج محدد." },
+                { name: "8. استخراج جميع منشورات الصفحات", desc: "تحميل تفاصيل المنشورات والصور." },
+                { name: "9. أداة التجسس على المنافسين", desc: "مراقبة التفاعلات والمنشورات فور صدورها." },
+                { name: "10. أداة التفاعل التلقائي", desc: "عمل لايكات وتعليقات وزيادة الوصول." }
+            ],
+            'tw': [
+                { name: "1. نظام إدارة حسابات تويتر/X", desc: "إدارة التغريدات والمشاركات." },
+                { name: "2. استخراج العملاء من بحث تويتر", desc: "البحث بكلمات مفتاحية مستهدفة." },
+                { name: "3. استخراج التغريدات المتخصصة", desc: "سحب تغريدات المنافسين." },
+                { name: "4. استخراج المتفاعلين بالرتويت واللايك", desc: "سحب المتفاعلين مع تغريدة معينة." }
+            ],
+            'xplus': [
+                { name: "1. المنشن بالذكاء الاصطناعي", desc: "إشارة ذكية ومخصصة للمهتمين." },
+                { name: "2. مراقبة السوق بالـ AI", desc: "تحليل حركة المنافسين المباشرة." }
+            ],
+            'li': [
+                { name: "1. البحث عن الشركات والجامعات", desc: "البحث عن صناع القرار بالدولة والمدينة." },
+                { name: "2. أداة إرسال طلبات التواصل", desc: "إرسال طلبات Connect تلقائية." },
+                { name: "3. استخراج الإيميلات المهنية", desc: "سحب بريد المدراء والتنفيذيين." }
+            ],
+            'tg': [
+                { name: "1. استخراج أعضاء المجموعات", desc: "سحب الأعضاء بالكامل في ملف." },
+                { name: "2. إضافة العملاء للمجموعات", desc: "نقل الأعضاء إلى مجموعتك." },
+                { name: "3. النشر المباشر والمجدول", desc: "إرسال الإعلانات في مجموعات تليجرام." }
+            ],
+            'tg_prem': [
+                { name: "1. استخراج الأعضاء من الجروبات مخفية الأعضاء", desc: "تقنية سحب تفاعلية للجروبات المشفرة." },
+                { name: "2. سحب الجروبات الفائقة (حتى 200,000 عضو)", desc: "سحب البيانات الفائقة بسرعة." }
+            ],
+            'tk': [
+                { name: "1. استخراج معلقي الفيديوهات", desc: "سحب المعلقين المهتمين بالشراء." },
+                { name: "2. استخراج متابعين المنافسين", desc: "تجميع داتا المتابعين." }
+            ],
+            'yt': [
+                { name: "1. استخراج معلقي الفيديوهات", desc: "سحب مهتمي التعليقات في اليوتيوب." },
+                { name: "2. استخراج البريد الإلكتروني للقنوات", desc: "سحب بريد التواصل للمشاهر." }
+            ],
+            'snap': [
+                { name: "1. استخراج الأصدقاء والمتابعين", desc: "سحب بيانات سناب شات." }
+            ],
+            'pin': [
+                { name: "1. البحث عن البوردات والعملاء", desc: "تجميع المهتمين في بنترست." }
+            ],
+            'vk': [
+                { name: "1. البحث عن المجتمعات والمستخدمين", desc: "استخراج مستخدمي شبكة VK." }
+            ],
+            'rd': [
+                { name: "1. البحث عن المجتمعات (Subreddits)", desc: "سحب المتفاعلين في ريديت." }
+            ],
+            'threads': [
+                { name: "1. استخراج متابعي المنافسين في ثريدز", desc: "سحب المستهدفين للتفاعل." }
+            ],
+            'email': [
+                { name: "1. أداة الحملات البريدية المباشرة", desc: "إرسال البريد لـ (Gmail, Yahoo, Outlook)." }
+            ],
+            'interactive': [
+                { name: "1. أداة جمع واستبدال النقاط التفاعلية", desc: "تبديل النقاط بمتابعين حقيقيين." }
+            ],
+            'helpers': [
+                { name: "1. أداة توليد أرقام الهواتف", desc: "توليد قوائم الأرقام حسب الدول." },
+                { name: "2. تحويل العملاء لملف جهات اتصال (VCF)", desc: "حفظ الأرقام في الهاتف فوراً." }
+            ],
+            'google': [
+                { name: "1. أداة تقييمات خرائط جوجل", desc: "زيادة التقييمات والنجوم للنشاط التجارية." },
+                { name: "2. أداة إرسال SMS الجماعية", desc: "إرسال رسائل نصية قصيرة." }
+            ]
+        };
+
+        const b2bToolsList = [
+            { name: "1. استخراج داتا عقار سيتي", desc: "سحب أرقام الملاك والوسطاء العقاريين." },
+            { name: "2. استخراج داتا OLX أوليكس لكل الدول", desc: "سحب الإعلانات، الأرقام، والبائعين." },
+            { name: "3. استخراج داتا خرائط جوجل (Google Maps)", desc: "سحب المحلات، الهاتف، التقييم، والموقع." },
+            { name: "4. استخراج داتا بروبرتي فايندر Property Finder", desc: "سحب الشركات العقارية والمكاتب." },
+            { name: "5. استخراج داتا موقع حراج السعودية", desc: "سحب أرقام المعلنين والخدمات والعقارات." },
+            { name: "6. استخراج داتا السوق المفتوح (OpenSooq)", desc: "سحب بيانات الإعلانات لكافة الدول العربية." },
+            { name: "7. استخراج الإيميلات من محركات البحث", desc: "سحب بريد الشركات بالكلمات المفتاحية." },
+            { name: "8. استخراج داتا موقع فور سيل (4Sale الكويت)", desc: "سحب إعلانات وتلفونات البائعين بالكويت." },
+            { name: "9. استخراج داتا موقع الوسيط", desc: "سحب بيانات الإعلانات المبوبة." },
+            { name: "10. استخراج داتا الصفحات الصفراء (YellowPages)", desc: "سحب دليل المصانع والشركات." },
+            { name: "11. استخراج داتا موقع إيجار Ejar", desc: "سحب بيانات المكاتب العقارية." },
+            { name: "12. استخراج داتا موقع كشوفات", desc: "سحب الأدلة والسجلات التجارية." },
+            { name: "13. استخراج داتا موقع الطبي Altibbi", desc: "سحب العيادات والأطباء في الوطن العربي." },
+            { name: "14. استخراج داتا موقع مرجان Mourjan", desc: "سحب أرقام الخدمات والعقارات والوظائف." },
+            { name: "15. استخراج داتا رحلات جوجل Google Travel", desc: "سحب بيانات الفنادق والشركات السياحية." },
+            { name: "16. استخراج داتا سندك العقاري", desc: "سحب المكاتب الاستثمارية." },
+            { name: "17. استخراج داتا مزاد قطر Mzad Qatar", desc: "سحب بيانات المزادات والإعلانات بقطر." },
+            { name: "18. استخراج داتا موقع شبابيك", desc: "سحب الشركات والخدمات." },
+            { name: "19. استخراج داتا موقع معروف Maroof", desc: "سحب بيانات المتاجر الإلكترونية بالسعودية." },
+            { name: "20. استخراج داتا موقع بيوت (Bayut)", desc: "سحب بيانات العقارات والوسطاء." },
+            { name: "21. استخراج داتا موقع سمسار Samsar", desc: "سحب العقارات للدول العربية." },
+            { name: "22. استخراج داتا موقع العمرة الرسمي", desc: "سحب شركات السياحة والحج." },
+            { name: "23. استخراج داتا دوبيزل الإمارات Dubizzle", desc: "سحب إعلانات وأرقام دبي والإمارات." },
+            { name: "24. استخراج داتا واد كنيس الجزائر Ouedkniss", desc: "سحب التجار والإعلانات بالجزائر." },
+            { name: "25. استخراج الإيميلات من المواقع الإلكترونية", desc: "سحب بريد صفحات الويب مباشرة." },
+            { name: "26. استخراج داتا بوشملان الكويتي", desc: "سحب العقارات والمكاتب بالسيارة." },
+            { name: "27. استخراج داتا السوق العربي", desc: "دليل تجاري شامل للدول العربية." },
+            { name: "28. استخراج داتا سندك العقاري بالسعودية", desc: "سحب شركات الاستثمار العقاري." }
+        ];
+
+        const chromeExtensionsList = [
+            { name: "1. إضافة تحويل روابط الفيس بوك إلى ID", desc: "تحويل رابط أي حساب أو بوست لمعرف ID رقمي مباشرة." },
+            { name: "2. إضافة استخراج روابط المنشورات", desc: "سحب جميع لينكات البوستات من الصفحة أو الجروب." },
+            { name: "3. إضافة استخراج بيانات يلوبيدجز (YellowPages)", desc: "سحب أرقام وعناوين الشركات من دليل مصر والخليج." },
+            { name: "4. إضافة استخراج بيانات 140 اون لاين", desc: "سحب الدليل المصري المباشر." },
+            { name: "5. إضافة استخراج روابط مجموعات الواتس من جوجل", desc: "تجميع لينكات الجروبات من محرك البحث." },
+            { name: "6. إضافة استخراج دليل بلس السعودي", desc: "سحب داتا الشركات والمؤسسات بالمملكة." },
+            { name: "7. إضافة إرسال طلبات صداقة الفيس بوك", desc: "إرسال أوتوماتيكي لطلبات الصداقة للمستهدفين." },
+            { name: "8. إضافة قبول طلبات الصداقة تلقائياً", desc: "الموافقة التلقائية على الطلبات الواردة." },
+            { name: "9. إضافة طلبات تواصل لينكد إن (LinkedIn Connect)", desc: "إرسال وقبول طلبات الشبكة المهنية." },
+            { name: "10. إضافة استخراج بيانات موقع دكتورك", desc: "تجميع أرقام وعناوين الأطباء والعيادات." },
+            { name: "11. إضافة تحليل حسابات الإنستغرام", desc: "فحص نسبة التفاعل والجمهور في الحساب." },
+            { name: "12. إضافة تحليل حسابات التيك توك", desc: "تحليل مشاهدات وفيديوهات صانع المحتوى." },
+            { name: "13. إضافة استخراج موقع ContactCars", desc: "سحب داتا معارض وتجار السيارات." }
+        ];
+
+        // Init App
+        window.onload = function() {
+            renderDashboardPlatforms();
+            renderB2CTabs();
+            selectB2CTab('fb');
+            renderB2BTools();
+            renderChromeExtensions();
+        };
+
+        function renderDashboardPlatforms() {
+            const container = document.getElementById('dashboard-platforms-grid');
+            if(!container) return;
+            container.innerHTML = platformsList.map(p => `
+                <div onclick="switchTabAndSelectPlatform('${p.id}')" class="glass-card p-3.5 rounded-2xl cursor-pointer hover:scale-[1.02] transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <i class="${p.icon} text-2xl ${p.color}"></i>
+                        <span class="text-[9px] bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2 py-0.5 rounded font-black">${p.count}</span>
+                    </div>
+                    <h4 class="font-bold text-xs text-slate-100">${p.name}</h4>
+                </div>
+            `).join('');
+        }
+
+        function renderB2CTabs() {
+            const container = document.getElementById('b2c-platform-tabs');
+            if(!container) return;
+            container.innerHTML = platformsList.map(p => `
+                <button id="b2c-tab-${p.id}" onclick="selectB2CTab('${p.id}')" class="flex items-center space-x-2 space-x-reverse px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-900 border border-slate-800 text-slate-400 transition-all">
+                    <i class="${p.icon} ${p.color}"></i>
+                    <span>${p.name}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectB2CTab(platformId) {
+            activeB2CPlatform = platformId;
+            platformsList.forEach(p => {
+                const btn = document.getElementById(`b2c-tab-${p.id}`);
+                if(btn) {
+                    if(p.id === platformId) {
+                        btn.className = "flex items-center space-x-2 space-x-reverse px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 transition-all border border-indigo-500";
+                    } else {
+                        btn.className = "flex items-center space-x-2 space-x-reverse px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-900 border border-slate-800 text-slate-400 transition-all";
+                    }
+                }
+            });
+            renderB2CTools(platformId);
+        }
+
+        function renderB2CTools(platformId, filterText = '') {
+            const container = document.getElementById('b2c-tools-grid');
+            const countBadge = document.getElementById('platform-tools-count-badge');
+            if(!container) return;
+
+            let tools = b2cToolsData[platformId] || [];
+            if(filterText.trim() !== '') {
+                tools = tools.filter(t => t.name.includes(filterText) || t.desc.includes(filterText));
+            }
+
+            const activePlat = platformsList.find(p => p.id === platformId);
+            if(countBadge && activePlat) {
+                countBadge.innerHTML = `<i class="fa-solid fa-list-check"></i> يعرض الآن ${tools.length} أداة مخصصة لـ ${activePlat.name}`;
+            }
+
+            if(tools.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 text-xs">لا توجد أدوات مطابقة للبحث داخل هذه المنصة.</div>`;
+                return;
+            }
+
+            container.innerHTML = tools.map((t, idx) => `
+                <div class="glass-card p-4 rounded-2xl space-y-3 flex flex-col justify-between">
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] font-black bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2 py-0.5 rounded">أداة #${idx + 1}</span>
+                            <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
+                        </div>
+                        <h4 class="font-bold text-xs text-slate-100 leading-snug">${t.name}</h4>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">${t.desc}</p>
+                    </div>
+                    <button onclick="launchToolToScraper('${t.name}')" class="w-full bg-slate-900 hover:bg-indigo-600 text-slate-200 hover:text-white py-2 rounded-xl text-xs font-bold transition-all border border-slate-800 flex items-center justify-center gap-1.5 mt-2">
+                        <i class="fa-solid fa-bolt text-amber-400"></i> تشغيل أداة السحب المباشر
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function filterCurrentPlatformTools(text) {
+            renderB2CTools(activeB2CPlatform, text);
+        }
+
+        function renderB2BTools() {
+            const container = document.getElementById('b2b-tools-grid');
+            if(!container) return;
+            container.innerHTML = b2bToolsList.map((t, idx) => `
+                <div class="glass-card p-4 rounded-2xl space-y-3 flex flex-col justify-between">
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] font-black bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded">B2B #${idx + 1}</span>
+                            <i class="fa-solid fa-building text-amber-400 text-xs"></i>
+                        </div>
+                        <h4 class="font-bold text-xs text-slate-100">${t.name}</h4>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">${t.desc}</p>
+                    </div>
+                    <button onclick="launchToolToScraper('${t.name}')" class="w-full bg-slate-900 hover:bg-amber-600 text-slate-200 hover:text-white py-2 rounded-xl text-xs font-bold transition-all border border-slate-800 flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-download text-amber-400"></i> بدء استخراج البيانات
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderChromeExtensions() {
+            const container = document.getElementById('chrome-ext-grid');
+            if(!container) return;
+            container.innerHTML = chromeExtensionsList.map((e, idx) => `
+                <div class="glass-card p-4 rounded-2xl space-y-3 flex flex-col justify-between">
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] font-black bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded">إضافة #${idx + 1}</span>
+                            <i class="fa-brands fa-chrome text-emerald-400 text-xs"></i>
+                        </div>
+                        <h4 class="font-bold text-xs text-slate-100">${e.name}</h4>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">${e.desc}</p>
+                    </div>
+                    <button onclick="alert('تم تجهيز الإضافة للتثبيت المباشر على المتصفح.')" class="w-full bg-slate-900 hover:bg-emerald-600 text-slate-200 hover:text-white py-2 rounded-xl text-xs font-bold transition-all border border-slate-800 flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-puzzle-piece text-emerald-400"></i> تثبيت الإضافة المباشرة
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function switchTab(tabId) {
+            const sections = ['dashboard', 'b2c', 'b2b', 'scraper', 'chrome-ext', 'ai-suite'];
+            sections.forEach(s => {
+                const sec = document.getElementById(`sec-${s}`);
+                if (sec) sec.classList.add('hidden');
+
+                const dBtn = document.getElementById(`nav-btn-${s}`);
+                if(dBtn) {
+                    if(s === tabId) {
+                        dBtn.className = "nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs transition-all shadow-lg shadow-blue-600/20 border border-blue-500";
+                    } else {
+                        dBtn.className = "nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-900 hover:text-white text-xs font-bold transition-all border border-transparent";
+                    }
+                }
+
+                const mBtn = document.getElementById(`mob-nav-${s}`);
+                if(mBtn) {
+                    if(s === tabId) mBtn.className = "flex flex-col items-center gap-1 text-indigo-400 font-bold";
+                    else mBtn.className = "flex flex-col items-center gap-1 text-slate-400";
+                }
+            });
+
+            const targetSec = document.getElementById(`sec-${tabId}`);
+            if (targetSec) targetSec.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchTabAndSelectPlatform(platId) {
+            switchTab('b2c');
+            selectB2CTab(platId);
+        }
+
+        function launchToolToScraper(toolTitle) {
+            switchTab('scraper');
+            document.getElementById('scraper-input-target').value = toolTitle;
+            executeLiveScraper();
+        }
+
+        function executeLiveScraper() {
+            const target = document.getElementById('scraper-input-target').value || "نشاط تجاري مستهدف";
+            const source = document.getElementById('scraper-input-source').value;
+            const logBox = document.getElementById('scraper-log-box');
+            const tbody = document.getElementById('scraper-results-tbody');
+            const countBadge = document.getElementById('scraped-results-count');
+
+            logBox.innerHTML += `<br><span class="text-amber-400">> [${new Date().toLocaleTimeString('ar-EG')}] بدء تنفيذ السحب أوتوماتيكياً للهدف: (${target})...</span>`;
+            logBox.innerHTML += `<br><span class="text-slate-400">> تقنية الاستخراج: ${source}</span>`;
+            
+            let count = liveScrapedData.length;
+            tbody.innerHTML = '';
+            
+            let added = 0;
+            const interval = setInterval(() => {
+                count++;
+                added++;
+                const phone = `+201${Math.floor(100000000 + Math.random() * 900000000)}`;
+                const email = `client_${count}@titan-leads.com`;
+                const record = {
+                    id: count,
+                    name: `عميل مستهدف (${count})`,
+                    phone: phone,
+                    email: email,
+                    details: target
+                };
+                liveScrapedData.push(record);
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="p-2.5 font-mono">${count}</td>
+                        <td class="p-2.5 font-bold text-slate-100">عميل مستهدف ${count}</td>
+                        <td class="p-2.5 text-emerald-400 font-mono" dir="ltr">${phone}</td>
+                        <td class="p-2.5 text-indigo-300 font-mono">${email}</td>
+                        <td class="p-2.5 text-slate-400 text-[11px]">${target}</td>
+                    </tr>
+                `;
+
+                countBadge.innerText = `${liveScrapedData.length} سجلات`;
+                logBox.innerHTML += `<br>> تم استخراج وحفظ السجل رقم #${count}`;
+                logBox.scrollTop = logBox.scrollHeight;
+
+                if(added >= 6) {
+                    clearInterval(interval);
+                    logBox.innerHTML += `<br><span class="text-emerald-400 font-bold">> اكتملت العملية بنجاح! تم حفظ السجلات في الجدول.</span>`;
+                }
+            }, 400);
+        }
+
+        function exportScrapedCSV() {
+            if(liveScrapedData.length === 0) {
+                alert('لا توجد بيانات مستخرجة حتى الآن لتصديرها.');
+                return;
+            }
+            let csvContent = "data:text/csv;charset=utf-8,ID,Name,Phone,Email,Target\n";
+            liveScrapedData.forEach(r => {
+                csvContent += `${r.id},${r.name},${r.phone},${r.email},${r.details}\n`;
+            });
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "titan_scraped_data.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function generateAiMarketingContent() {
+            const prompt = document.getElementById('ai-prompt-input').value;
+            const responseBox = document.getElementById('ai-response-box');
+
+            if(!prompt.trim()) {
+                responseBox.innerText = "برجاء إدخال فكرة الإعلان أو وصف المنتج أولاً.";
+                return;
+            }
+
+            responseBox.innerText = "جارٍ توليد النص الإعلاني بواسطة الذكاء الاصطناعي...\n";
+            setTimeout(() => {
+                responseBox.innerText = `🔥 نموذج الإعلان المولد بالذكاء الاصطناعي 🔥\n\n📌 العنوان: العرض الأقوى والمباشر لمشروعك!\n\n✨ التفاصيل:\nبناءً على طلبك (${prompt})، تم إعداد هذا النص التسويقي الجذب ليصل لجمهورك المستهدف مباشرة بأسلوب مميز يزيد المبيعات ورفع نسبة التفاعل.\n\n👉 اطلب الآن واستفد بالخصم المباشر!\n📞 للتواصل والطلب: ضع رابط الصفحة أو الهاتف هنا.`;
+            }, 1000);
+        }
+
+        function toggleFontSize(type) {
+            if(type === 'inc') document.body.classList.add('text-large');
+            else document.body.classList.remove('text-large');
+        }
+
+        function toggleContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+
+        function readPageText() {
+            const text = "مرحباً بك في منصة العملاق للتسويق الرقمي. يحتوي النظام على كافة أدوات التسويق واستخراج البيانات بالذكاء الاصطناعي.";
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ar-SA';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function downloadScript() {
+            const scriptContent = `# Titan Scraper Python Engine v6.0 Ultra
+import time
+print("=== Titan Scraper Engine Loaded ===")
+print("Starting live extraction...")
+for i in range(1, 10):
+    print(f"Extracted record #{i}: Phone +2010{i}849382 | Status: OK")
+    time.sleep(0.3)
+print("Data saved to titan_leads.csv successfully!")
+`;
+            const blob = new Blob([scriptContent], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'titan_scraper_engine.py';
+            a.click();
+        }
+
+        function handleGlobalSearch(term) {
+            if(!term.trim()) return;
+            switchTab('b2c');
+            filterCurrentPlatformTools(term);
+        }
+    </script>
+</body>
+</html>

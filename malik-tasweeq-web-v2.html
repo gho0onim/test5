@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملك التسويق — أدوات التسويق لكل المنصات</title>
+<style>
+/* ملك التسويق v2 — واجهة PC كاملة: داشبورد في تبويب متصفح، سايدبار + مساحة عمل واسعة
+   تركوازي غامق / دهبي ملكي، عربي RTL، بدون أي خطوط أو موارد خارجية */
+:root{
+  --teal:#0F766E; --teal-bright:#14B8A6; --teal-deep:#04211D; --teal-panel:#07302A;
+  --teal-card:#0A3A33; --teal-line:#14534A;
+  --gold:#C9A227; --gold-bright:#E8C84A; --gold-soft:#F5E7B8;
+  --ink:#F3F7F5; --muted:#9FC4BB; --danger:#F87171; --ok:#4ADE80;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif; direction:rtl; text-align:right;
+  background:radial-gradient(1200px 600px at 85% -10%, #0B4A41 0%, var(--teal-deep) 55%) fixed, var(--teal-deep);
+  color:var(--ink); font-size:15px; line-height:1.75; min-height:100vh;
+}
+
+/* ---------- هيكل البرنامج ---------- */
+.app{display:flex; min-height:100vh}
+.sidebar{
+  width:264px; flex:0 0 264px; position:sticky; top:0; height:100vh; overflow-y:auto;
+  background:linear-gradient(180deg,#052A25,#031915);
+  border-left:2px solid var(--gold); padding:20px 14px 16px;
+  display:flex; flex-direction:column; gap:4px; scrollbar-width:thin;
+}
+.brand{text-align:center; padding:6px 4px 14px; border-bottom:1px solid var(--teal-line); margin-bottom:12px}
+.brand .crown{font-size:44px; line-height:1; filter:drop-shadow(0 3px 8px rgba(201,162,39,.45))}
+.brand h1{margin:6px 0 2px; font-size:24px; color:var(--gold-bright); letter-spacing:.2px}
+.brand .sub{font-size:12px; color:var(--muted)}
+.brand .ver{display:inline-block; margin-top:8px; background:var(--gold); color:#3A2E00;
+  border-radius:14px; padding:1px 12px; font-size:12px; font-weight:bold}
+.side-label{font-size:11px; color:var(--muted); margin:12px 8px 4px; font-weight:bold}
+.tabs{display:flex; flex-direction:column; gap:3px}
+.tabs button{
+  display:flex; align-items:center; gap:9px; width:100%; text-align:right;
+  border:1px solid transparent; background:transparent; color:var(--ink);
+  border-radius:10px; padding:9px 12px; font-size:14.5px; cursor:pointer; font-family:inherit;
+  transition:background .15s,border-color .15s;
+}
+.tabs button:hover{background:rgba(20,184,166,.13)}
+.tabs button.active{
+  background:linear-gradient(90deg,rgba(201,162,39,.28),rgba(15,118,110,.35));
+  border-color:var(--gold); color:#fff; font-weight:bold;
+  box-shadow:inset 3px 0 0 var(--gold);
+}
+.side-foot{margin-top:auto; padding-top:14px; font-size:11.5px; color:var(--muted); text-align:center}
+
+.workspace{flex:1; min-width:0; display:flex; flex-direction:column}
+.topbar{
+  position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:14px;
+  padding:14px 28px; background:rgba(4,33,29,.92); backdrop-filter:blur(6px);
+  border-bottom:2px solid var(--gold);
+}
+.topbar h2{margin:0; font-size:21px; color:#fff}
+.topbar .tag{font-size:12.5px; color:var(--gold-soft);
+  border:1px solid var(--gold); border-radius:14px; padding:1px 11px}
+.topbar .spacer{flex:1}
+main{padding:24px 28px 40px; width:100%; max-width:1680px; margin:0 auto}
+footer{padding:16px; text-align:center; font-size:12px; color:var(--muted)}
+
+/* ---------- الأقسام والأدوات: شبكة واسعة ---------- */
+.tab{display:none}
+.tab.active{display:grid; grid-template-columns:repeat(auto-fill,minmax(430px,1fr)); gap:18px; align-items:start}
+.tab .wide{grid-column:1/-1}
+.tool{
+  background:linear-gradient(180deg,var(--teal-card),#08302A);
+  border:1px solid var(--teal-line); border-top:3px solid var(--gold);
+  border-radius:var(--radius); padding:18px 18px 16px;
+  box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+.tool h3{margin:0 0 4px; font-size:17px; color:var(--gold-bright)}
+.tool .hint{font-size:12.5px; color:var(--muted); margin:0 0 10px}
+label{display:block; font-size:13.5px; font-weight:bold; margin:10px 0 4px; color:var(--gold-soft)}
+input[type=text],input[type=tel],input[type=url],input[type=date],textarea,select{
+  width:100%; padding:10px 12px; border:1px solid var(--teal-line); border-radius:9px;
+  font-family:inherit; font-size:14.5px; direction:rtl; background:#052A25; color:var(--ink);
+}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold); outline-offset:0; border-color:var(--gold)}
+::placeholder{color:#6E948B}
+textarea{min-height:78px; resize:vertical}
+.row{display:flex; gap:10px}
+.row>*{flex:1; min-width:0}
+.btn{
+  background:linear-gradient(180deg,var(--teal-bright),var(--teal)); color:#fff; border:none;
+  border-radius:9px; padding:10px 20px; font-size:14.5px; font-weight:bold; cursor:pointer;
+  font-family:inherit; margin-top:12px;
+}
+.btn:hover{filter:brightness(1.12)}
+.btn.gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold)); color:#3A2E00}
+.btn.ghost{background:transparent; color:var(--gold-bright); border:1px solid var(--gold)}
+.btn.small{padding:5px 13px; font-size:12.5px; margin-top:0}
+.btn.danger{background:transparent; color:var(--danger); border:1px solid var(--danger)}
+.output{
+  background:rgba(20,184,166,.12); border:1px dashed var(--teal-bright); border-radius:9px;
+  padding:11px; margin-top:12px; white-space:pre-wrap; word-break:break-word; font-size:13.5px;
+}
+.output:empty{display:none}
+.counter{font-size:12.5px; color:var(--muted); margin-top:4px}
+.counter.over{color:var(--danger); font-weight:bold}
+
+/* ---------- كروت القوالب ---------- */
+.tpl-card{
+  background:rgba(201,162,39,.09); border:1px solid rgba(201,162,39,.4);
+  border-radius:10px; padding:11px 12px; margin-top:9px;
+}
+.tpl-card b{color:var(--gold-bright); font-size:13.5px}
+.tpl-card p{margin:6px 0; white-space:pre-wrap; font-size:13.5px}
+.tpl-card .actions{display:flex; gap:7px; margin-top:7px; flex-wrap:wrap}
+
+/* ---------- داشبورد الرئيسية ---------- */
+.hero{
+  grid-column:1/-1; text-align:center; padding:34px 20px 26px; border-radius:18px;
+  background:linear-gradient(160deg,#0B4A41,#052A25 70%);
+  border:2px solid var(--gold); box-shadow:0 14px 40px rgba(0,0,0,.4);
+}
+.hero .crown{font-size:58px; line-height:1}
+.hero h2{margin:8px 0 4px; font-size:34px; color:var(--gold-bright)}
+.hero p{margin:0; color:var(--muted); font-size:15px}
+.stat{
+  background:linear-gradient(180deg,var(--teal-card),#08302A); border:1px solid var(--teal-line);
+  border-radius:var(--radius); padding:18px; text-align:center;
+}
+.stat .num{font-size:36px; font-weight:bold; color:var(--gold-bright); line-height:1.2}
+.stat .lbl{font-size:13px; color:var(--muted)}
+.jump-grid{grid-column:1/-1; display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px}
+.jump{
+  background:linear-gradient(180deg,var(--teal-card),#08302A); border:1px solid var(--teal-line);
+  border-radius:12px; padding:16px 12px; cursor:pointer; text-align:center; color:var(--ink);
+  font-family:inherit; font-size:15px; font-weight:bold; transition:border-color .15s,transform .15s;
+}
+.jump:hover{border-color:var(--gold); transform:translateY(-2px)}
+.jump .ico{display:block; font-size:28px; margin-bottom:5px}
+.jump .cnt{display:block; font-size:12px; color:var(--muted); font-weight:normal; margin-top:2px}
+
+/* ---------- نقل البيانات ---------- */
+.sync-code{min-height:110px; direction:ltr; text-align:left; font-size:12px; word-break:break-all}
+.sync-actions{display:flex; gap:9px; flex-wrap:wrap; align-items:center}
+.sync-actions .btn{margin-top:12px}
+input[type=file]{width:100%; padding:10px 12px; border:1px dashed var(--teal-line);
+  border-radius:9px; background:#052A25; color:var(--ink); font-family:inherit; font-size:13.5px}
+
+/* ---------- APIs وتنبيهات ---------- */
+.api-card{
+  background:linear-gradient(180deg,var(--teal-card),#08302A); border:1px solid var(--teal-line);
+  border-right:4px solid var(--gold); border-radius:12px; padding:15px 16px;
+}
+.api-card h3{margin:0 0 5px; font-size:16px; color:var(--gold-bright)}
+.api-card p{margin:4px 0; font-size:13.5px}
+.api-card a{color:var(--teal-bright); word-break:break-all}
+.badge{display:inline-block; border-radius:13px; padding:1px 11px; font-size:12px; font-weight:bold}
+.badge.ok{background:rgba(74,222,128,.16); color:var(--ok)}
+.badge.paid{background:rgba(232,200,74,.16); color:var(--gold-bright)}
+.warn{
+  grid-column:1/-1; background:rgba(232,200,74,.12); border:1px solid var(--gold);
+  color:var(--gold-soft); border-radius:12px; padding:12px 15px; font-size:13.5px;
+}
+.note{
+  grid-column:1/-1; background:rgba(20,184,166,.1); border-radius:12px;
+  padding:12px 15px; font-size:12.5px; color:var(--muted);
+}
+.plan-item{
+  background:rgba(201,162,39,.07); border:1px solid rgba(201,162,39,.35);
+  border-radius:10px; padding:11px 12px; margin-top:9px;
+}
+.plan-item .meta{font-size:12.5px; color:var(--gold-bright); font-weight:bold}
+#toast{
+  position:fixed; bottom:22px; right:50%; transform:translateX(50%);
+  background:var(--gold); color:#3A2E00; padding:9px 22px; border-radius:22px;
+  font-size:14px; font-weight:bold; display:none; z-index:99; box-shadow:0 4px 16px rgba(0,0,0,.4);
+}
+
+/* ---------- شاشات أصغر: السايدبار يبقى شريط فوق ---------- */
+@media (max-width:900px){
+  .app{flex-direction:column}
+  .sidebar{width:100%; flex:none; height:auto; position:sticky; top:0; z-index:30;
+    border-left:none; border-bottom:2px solid var(--gold); padding:12px}
+  .brand{padding-bottom:8px; margin-bottom:8px}
+  .brand .crown{font-size:30px}
+  .brand h1{font-size:19px}
+  .side-label,.side-foot{display:none}
+  .tabs{flex-direction:row; overflow-x:auto; padding-bottom:4px; scrollbar-width:thin}
+  .tabs button{flex:0 0 auto; width:auto; white-space:nowrap}
+  .topbar{top:0; padding:12px 16px}
+  main{padding:16px 14px 34px}
+  .tab.active{grid-template-columns:1fr}
+  .row{flex-direction:column}
+  .hero h2{font-size:26px}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="crown">👑</div>
+    <h1>ملك التسويق</h1>
+    <div class="sub">أدوات التسويق لكل المنصات</div>
+    <span class="ver">v2.0.0 — نسخة الكمبيوتر</span>
+  </div>
+  <div class="side-label">الرئيسية</div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="home" class="active">🏠 لوحة التحكم</button>
+  </nav>
+  <div class="side-label">المنصات — 3 أدوات لكل منصة</div>
+  <nav class="tabs" id="tabs-platforms">
+    <button data-tab="whatsapp">💬 واتساب</button>
+    <button data-tab="telegram">✈️ تيليجرام</button>
+    <button data-tab="facebook">📘 فيسبوك</button>
+    <button data-tab="instagram">📷 إنستجرام</button>
+    <button data-tab="tiktok">🎵 تيك توك</button>
+    <button data-tab="youtube">▶️ يوتيوب</button>
+    <button data-tab="x">𝕏 إكس</button>
+    <button data-tab="linkedin">💼 لينكدإن</button>
+    <button data-tab="maps">📍 خرايط جوجل</button>
+    <button data-tab="email">📧 إيميل</button>
+  </nav>
+  <div class="side-label">أدوات عامة</div>
+  <nav class="tabs" id="tabs-general">
+    <button data-tab="templates">📝 قوالب رسائل</button>
+    <button data-tab="seo">🔍 SEO</button>
+    <button data-tab="planner">📅 مخطط المحتوى</button>
+    <button data-tab="sync">🔄 نقل بين الأجهزة</button>
+    <button data-tab="apis">🔌 مرجع APIs</button>
+  </nav>
+  <div class="side-foot">قوالب محلية جاهزة — بدون إنترنت<br>وبدون ذكاء اصطناعي</div>
+</aside>
+<div class="workspace">
+  <div class="topbar">
+    <h2 id="pageTitle">🏠 لوحة التحكم</h2>
+    <span class="tag">محلي 100% — بدون إنترنت</span>
+    <div class="spacer"></div>
+    <span class="tag">👑 ملك التسويق v2.0.0</span>
+  </div>
+  <main>
+<!-- ============ لوحة التحكم ============ -->
+<section class="tab active" id="tab-home">
+  <div class="hero">
+    <div class="crown">👑</div>
+    <h2>ملك التسويق — نسخة الكمبيوتر</h2>
+    <p>33 أداة تسويق محلية لـ10 منصات + قوالب رسائل + SEO + مخطط محتوى — كلها شغالة على جهازك، بدون إنترنت وبدون ذكاء اصطناعي.</p>
+  </div>
+  <div class="stat"><div class="num">33</div><div class="lbl">أداة محلية شغالة</div></div>
+  <div class="stat"><div class="num">10</div><div class="lbl">منصات تسويق</div></div>
+  <div class="stat"><div class="num" id="dashTplCount">0</div><div class="lbl">قالب مخصص محفوظ عندك</div></div>
+  <div class="stat"><div class="num" id="dashPlanCount">0</div><div class="lbl">منشور في مخطط المحتوى</div></div>
+  <div class="jump-grid" id="jumpGrid"></div>
+  <div class="tool wide">
+    <h3>🔄 قوالبك ومخططك على الموبايل كمان</h3>
+    <p class="hint">من قسم «نقل بين الأجهزة» تقدر تصدّر قوالبك المخصصة ومخطط المحتوى ككود أو ملف JSON، وتستوردهم في برنامج الموبايل — والعكس. النقل يدوي بالكود، مفيش سيرفر ولا حساب.</p>
+    <button class="btn gold" data-goto="sync">افتح نقل البيانات</button>
+  </div>
+</section>
+
+
+<!-- ============ واتساب ============ -->
+<section class="tab" id="tab-whatsapp">
+  <div class="tool">
+    <h3>مولّد لينك واتساب</h3>
+    <p class="hint">اكتب الرقم والرسالة، واحصل على رابط جاهز للمشاركة.</p>
+    <label>رقم الواتساب (اختياري — بدون + أو مسافات)</label>
+    <input type="tel" id="waNum" placeholder="مثال: 201012345678">
+    <label>الرسالة</label>
+    <textarea id="waMsg" placeholder="اكتب رسالتك هنا..."></textarea>
+    <button class="btn" id="waLinkGen">توليد اللينك</button>
+    <div class="output" id="waLinkOut"></div>
+    <button class="btn gold" data-copy="waLinkOut" style="display:none" id="waLinkCopy">📋 نسخ اللينك</button>
+  </div>
+  <div class="tool">
+    <h3>عدّاد حروف واتساب</h3>
+    <p class="hint">رسالة واتساب الطويلة (أكتر من 1000 حرف) ممكن تتقص في العرض.</p>
+    <textarea id="waCountText" placeholder="الصق نص الرسالة هنا..."></textarea>
+    <div class="counter" id="waCountOut">0 حرف • 0 كلمة</div>
+  </div>
+  <div class="tool">
+    <h3>قوالب رسائل سريعة</h3>
+    <p class="hint">املأ الخانات وسيتم تعبئة القوالب تلقائياً.</p>
+    <div class="row">
+      <div><label>الاسم</label><input type="text" id="waTName" placeholder="اسم العميل"></div>
+      <div><label>المنتج</label><input type="text" id="waTProduct" placeholder="اسم المنتج"></div>
+      <div><label>السعر</label><input type="text" id="waTPrice" placeholder="السعر"></div>
+    </div>
+    <div id="waTpls"></div>
+  </div>
+</section>
+
+<!-- ============ تيليجرام ============ -->
+<section class="tab" id="tab-telegram">
+  <div class="tool">
+    <h3>مولّد لينك مشاركة تيليجرام</h3>
+    <label>الرابط المراد مشاركته</label>
+    <input type="url" id="tgUrl" placeholder="https://example.com">
+    <label>نص المشاركة</label>
+    <input type="text" id="tgText" placeholder="اكتب نصاً قصيراً مع الرابط">
+    <button class="btn" id="tgShareGen">توليد اللينك</button>
+    <div class="output" id="tgShareOut"></div>
+    <button class="btn gold" data-copy="tgShareOut" style="display:none" id="tgShareCopy">📋 نسخ اللينك</button>
+  </div>
+  <div class="tool">
+    <h3>منشئ استطلاع رأي</h3>
+    <label>السؤال</label>
+    <input type="text" id="tgPollQ" placeholder="ما رأيك في...؟">
+    <label>الاختيارات (حتى 6 — املأ اثنين على الأقل)</label>
+    <input type="text" id="tgOpt1" placeholder="اختيار 1">
+    <input type="text" id="tgOpt2" placeholder="اختيار 2">
+    <input type="text" id="tgOpt3" placeholder="اختيار 3">
+    <input type="text" id="tgOpt4" placeholder="اختيار 4">
+    <input type="text" id="tgOpt5" placeholder="اختيار 5">
+    <input type="text" id="tgOpt6" placeholder="اختيار 6">
+    <button class="btn" id="tgPollGen">إنشاء الاستطلاع</button>
+    <div class="output" id="tgPollOut"></div>
+    <button class="btn gold" data-copy="tgPollOut" style="display:none" id="tgPollCopy">📋 نسخ الاستطلاع</button>
+  </div>
+  <div class="tool">
+    <h3>قوالب منشورات قناة</h3>
+    <div class="row">
+      <div><label>المنتج</label><input type="text" id="tgTProduct" placeholder="اسم المنتج"></div>
+      <div><label>السعر</label><input type="text" id="tgTPrice" placeholder="السعر"></div>
+      <div><label>الرابط</label><input type="text" id="tgTLink" placeholder="رابط المنتج"></div>
+    </div>
+    <div id="tgTpls"></div>
+  </div>
+</section>
+
+<!-- ============ فيسبوك ============ -->
+<section class="tab" id="tab-facebook">
+  <div class="tool">
+    <h3>مولّد روابط UTM</h3>
+    <p class="hint">أضف معلمات UTM لرابطك عشان تعرف مصدر الزيارات.</p>
+    <label>الرابط الأساسي</label>
+    <input type="url" id="utmBase" placeholder="https://example.com/product">
+    <div class="row">
+      <div><label>المصدر source</label><input type="text" id="utmSource" placeholder="facebook"></div>
+      <div><label>الوسيلة medium</label><input type="text" id="utmMedium" placeholder="social"></div>
+    </div>
+    <label>الحملة campaign</label>
+    <input type="text" id="utmCampaign" placeholder="summer_sale">
+    <div class="row">
+      <div><label>الكلمة term (اختياري)</label><input type="text" id="utmTerm" placeholder=""></div>
+      <div><label>المحتوى content (اختياري)</label><input type="text" id="utmContent" placeholder=""></div>
+    </div>
+    <button class="btn" id="utmGen">توليد الرابط</button>
+    <div class="output" id="utmOut"></div>
+    <button class="btn gold" data-copy="utmOut" style="display:none" id="utmCopy">📋 نسخ الرابط</button>
+  </div>
+  <div class="tool">
+    <h3>قوالب منشورات فيسبوك</h3>
+    <div class="row">
+      <div><label>المنتج</label><input type="text" id="fbTProduct" placeholder="اسم المنتج"></div>
+      <div><label>السعر</label><input type="text" id="fbTPrice" placeholder="السعر"></div>
+      <div><label>الرابط</label><input type="text" id="fbTLink" placeholder="رابط المنتج"></div>
+      <div><label>الاسم</label><input type="text" id="fbTName" placeholder="اسم العميل"></div>
+    </div>
+    <div id="fbTpls"></div>
+  </div>
+  <div class="tool">
+    <h3>عدّاد حروف منشور</h3>
+    <p class="hint">حد فيسبوك للمنشور: 63,206 حرف.</p>
+    <textarea id="fbCountText" placeholder="اكتب منشورك هنا..."></textarea>
+    <div class="counter" id="fbCountOut">0 حرف • 0 كلمة</div>
+  </div>
+</section>
+
+<!-- ============ إنستجرام ============ -->
+<section class="tab" id="tab-instagram">
+  <div class="tool">
+    <h3>مولّد هاشتاجات إنستجرام</h3>
+    <label>اختر المجال</label>
+    <select id="igField">
+      <option value="fashion">موضة</option>
+      <option value="food">أكل</option>
+      <option value="travel">سفر</option>
+      <option value="marketing">تسويق</option>
+      <option value="tech">تقنية</option>
+      <option value="sports">رياضة</option>
+      <option value="realestate">عقارات</option>
+      <option value="beauty">تجميل</option>
+    </select>
+    <button class="btn" id="igHashGen">توليد 10 هاشتاجات</button>
+    <div class="output" id="igHashOut"></div>
+    <button class="btn gold" data-copy="igHashOut" style="display:none" id="igHashCopy">📋 نسخ الهاشتاجات</button>
+  </div>
+  <div class="tool">
+    <h3>كاتب كابشن</h3>
+    <p class="hint">قوالب محلية جاهزة — مش ذكاء اصطناعي.</p>
+    <label>الموضوع / المنتج</label>
+    <input type="text" id="igCapTopic" placeholder="مثال: فستان صيفي جديد">
+    <label>الأسلوب</label>
+    <select id="igCapStyle">
+      <option value="excited">حماسي</option>
+      <option value="story">قصصي</option>
+      <option value="question">سؤال</option>
+      <option value="offer">عرض</option>
+    </select>
+    <button class="btn" id="igCapGen">كتابة الكابشن</button>
+    <div class="output" id="igCapOut"></div>
+    <button class="btn gold" data-copy="igCapOut" style="display:none" id="igCapCopy">📋 نسخ الكابشن</button>
+  </div>
+  <div class="tool">
+    <h3>عدّاد البايو والكابشن</h3>
+    <label>البايو (حد 150 حرف)</label>
+    <textarea id="igBioText" placeholder="اكتب البايو..."></textarea>
+    <div class="counter" id="igBioOut">0 / 150 حرف</div>
+    <label>الكابشن (حد 2,200 حرف)</label>
+    <textarea id="igCapText" placeholder="اكتب الكابشن..."></textarea>
+    <div class="counter" id="igCapOut2">0 / 2,200 حرف</div>
+  </div>
+</section>
+
+<!-- ============ تيك توك ============ -->
+<section class="tab" id="tab-tiktok">
+  <div class="tool">
+    <h3>مولّد هاشتاجات تيك توك</h3>
+    <label>اختر المجال</label>
+    <select id="ttField">
+      <option value="fashion">موضة</option>
+      <option value="food">أكل</option>
+      <option value="travel">سفر</option>
+      <option value="marketing">تسويق</option>
+      <option value="tech">تقنية</option>
+      <option value="sports">رياضة</option>
+      <option value="realestate">عقارات</option>
+      <option value="beauty">تجميل</option>
+    </select>
+    <button class="btn" id="ttHashGen">توليد 8 هاشتاجات</button>
+    <div class="output" id="ttHashOut"></div>
+    <button class="btn gold" data-copy="ttHashOut" style="display:none" id="ttHashCopy">📋 نسخ الهاشتاجات</button>
+  </div>
+  <div class="tool">
+    <h3>كاتب كابشن تيك توك</h3>
+    <p class="hint">قوالب محلية جاهزة — مش ذكاء اصطناعي.</p>
+    <label>الموضوع</label>
+    <input type="text" id="ttCapTopic" placeholder="مثال: وصفة كيكة سريعة">
+    <label>الأسلوب</label>
+    <select id="ttCapStyle">
+      <option value="qhook">Hook سؤال</option>
+      <option value="surprise">Hook مفاجأة</option>
+      <option value="challenge">تحدي</option>
+      <option value="story">قصة قصيرة</option>
+    </select>
+    <button class="btn" id="ttCapGen">كتابة الكابشن</button>
+    <div class="output" id="ttCapOut"></div>
+    <button class="btn gold" data-copy="ttCapOut" style="display:none" id="ttCapCopy">📋 نسخ الكابشن</button>
+  </div>
+  <div class="tool">
+    <h3>عدّاد كابشن تيك توك</h3>
+    <p class="hint">حد الكابشن: 2,200 حرف.</p>
+    <textarea id="ttCountText" placeholder="اكتب الكابشن هنا..."></textarea>
+    <div class="counter" id="ttCountOut">0 / 2,200 حرف • 0 هاشتاج</div>
+  </div>
+</section>
+
+<!-- ============ يوتيوب ============ -->
+<section class="tab" id="tab-youtube">
+  <div class="tool">
+    <h3>مولّد عناوين فيديو</h3>
+    <p class="hint">قوالب محلية جاهزة — مش ذكاء اصطناعي.</p>
+    <label>موضوع الفيديو</label>
+    <input type="text" id="ytTopic" placeholder="مثال: تعلم التسويق بالعمولة">
+    <label>أسلوب العنوان</label>
+    <select id="ytStyle">
+      <option value="list">قائمة</option>
+      <option value="question">سؤال</option>
+      <option value="how">كيف</option>
+      <option value="number">رقم</option>
+      <option value="surprise">مفاجأة</option>
+    </select>
+    <button class="btn" id="ytTitlesGen">توليد 5 عناوين</button>
+    <div id="ytTitlesOut"></div>
+  </div>
+  <div class="tool">
+    <h3>مولّد وصف فيديو</h3>
+    <label>عنوان الفيديو</label>
+    <input type="text" id="ytVidTitle" placeholder="عنوان الفيديو">
+    <label>رابط / دعوة (اختياري)</label>
+    <input type="text" id="ytVidLink" placeholder="مثال: رابط المتجر أو تابعني على...">
+    <button class="btn" id="ytDescGen">توليد الوصف</button>
+    <div class="output" id="ytDescOut"></div>
+    <button class="btn gold" data-copy="ytDescOut" style="display:none" id="ytDescCopy">📋 نسخ الوصف</button>
+  </div>
+  <div class="tool">
+    <h3>مولّد تاجز</h3>
+    <label>موضوع الفيديو</label>
+    <input type="text" id="ytTagTopic" placeholder="مثال: التسويق بالعمولة">
+    <button class="btn" id="ytTagsGen">توليد 10 تاجز</button>
+    <div class="output" id="ytTagsOut"></div>
+    <button class="btn gold" data-copy="ytTagsOut" style="display:none" id="ytTagsCopy">📋 نسخ التاجز كلها</button>
+  </div>
+</section>
+
+<!-- ============ إكس ============ -->
+<section class="tab" id="tab-x">
+  <div class="tool">
+    <h3>عدّاد ومقسّم الثريد</h3>
+    <p class="hint">التغريدة الواحدة 280 حرف — النص الطويل يتقسم تلقائياً عند حدود الكلمات.</p>
+    <textarea id="xThreadText" placeholder="اكتب نصك الطويل هنا..."></textarea>
+    <div class="counter" id="xThreadCount">0 حرف</div>
+    <button class="btn" id="xSplitGen">تقسيم الثريد</button>
+    <div id="xPartsOut"></div>
+  </div>
+  <div class="tool">
+    <h3>مولّد هاشتاجات إكس</h3>
+    <label>اختر المجال</label>
+    <select id="xField">
+      <option value="fashion">موضة</option>
+      <option value="food">أكل</option>
+      <option value="travel">سفر</option>
+      <option value="marketing">تسويق</option>
+      <option value="tech">تقنية</option>
+      <option value="sports">رياضة</option>
+      <option value="realestate">عقارات</option>
+      <option value="beauty">تجميل</option>
+    </select>
+    <button class="btn" id="xHashGen">توليد 5 هاشتاجات</button>
+    <div class="output" id="xHashOut"></div>
+    <button class="btn gold" data-copy="xHashOut" style="display:none" id="xHashCopy">📋 نسخ الهاشتاجات</button>
+  </div>
+  <div class="tool">
+    <h3>قوالب تغريدات</h3>
+    <label>الموضوع / المنتج</label>
+    <input type="text" id="xTProduct" placeholder="الموضوع أو المنتج">
+    <div id="xTpls"></div>
+  </div>
+</section>
+
+<!-- ============ لينكدإن ============ -->
+<section class="tab" id="tab-linkedin">
+  <div class="tool">
+    <h3>قوالب منشورات لينكدإن</h3>
+    <div class="row">
+      <div><label>المنتج / الخدمة</label><input type="text" id="liTProduct" placeholder="المنتج أو الخدمة"></div>
+      <div><label>الاسم</label><input type="text" id="liTName" placeholder="اسمك"></div>
+    </div>
+    <div id="liTpls"></div>
+  </div>
+  <div class="tool">
+    <h3>عدّاد منشور لينكدإن</h3>
+    <p class="hint">حد المنشور: 3,000 حرف.</p>
+    <textarea id="liCountText" placeholder="اكتب منشورك هنا..."></textarea>
+    <div class="counter" id="liCountOut">0 / 3,000 حرف</div>
+  </div>
+  <div class="tool">
+    <h3>مولّد هاشتاجات لينكدإن</h3>
+    <label>اختر المجال</label>
+    <select id="liField">
+      <option value="marketing">تسويق</option>
+      <option value="tech">تقنية</option>
+      <option value="business">أعمال وريادة</option>
+      <option value="career">مهنة وتطوير</option>
+      <option value="fashion">موضة</option>
+      <option value="realestate">عقارات</option>
+    </select>
+    <button class="btn" id="liHashGen">توليد هاشتاجات مهنية</button>
+    <div class="output" id="liHashOut"></div>
+    <button class="btn gold" data-copy="liHashOut" style="display:none" id="liHashCopy">📋 نسخ الهاشتاجات</button>
+  </div>
+</section>
+
+<!-- ============ خرايط جوجل ============ -->
+<section class="tab" id="tab-maps">
+  <div class="tool">
+    <h3>مولّد لينك خرايط</h3>
+    <label>اسم المكان / العنوان</label>
+    <input type="text" id="mapsPlace" placeholder="مثال: محل النزهة، شارع الحجاز، القاهرة">
+    <button class="btn" id="mapsGen">توليد الروابط</button>
+    <div class="output" id="mapsSearchOut"></div>
+    <button class="btn gold" data-copy="mapsSearchOut" style="display:none" id="mapsSearchCopy">📋 نسخ رابط البحث</button>
+    <div class="output" id="mapsDirOut"></div>
+    <button class="btn gold" data-copy="mapsDirOut" style="display:none" id="mapsDirCopy">📋 نسخ رابط الاتجاهات</button>
+  </div>
+  <div class="tool">
+    <h3>قوالب الرد على المراجعات</h3>
+    <label>التقييم</label>
+    <select id="mapsRating">
+      <option value="5">⭐⭐⭐⭐⭐ 5 نجوم</option>
+      <option value="4">⭐⭐⭐⭐ 4 نجوم</option>
+      <option value="3">⭐⭐⭐ أو أقل</option>
+    </select>
+    <div class="row">
+      <div><label>اسم العميل</label><input type="text" id="mapsCust" placeholder="اسم العميل"></div>
+      <div><label>اسم المحل</label><input type="text" id="mapsShop" placeholder="اسم المحل"></div>
+    </div>
+    <button class="btn" id="mapsReplyGen">توليد الرد</button>
+    <div class="output" id="mapsReplyOut"></div>
+    <button class="btn gold" data-copy="mapsReplyOut" style="display:none" id="mapsReplyCopy">📋 نسخ الرد</button>
+  </div>
+  <div class="tool">
+    <h3>أسئلة وأجوبة النشاط التجاري</h3>
+    <p class="hint">5 أسئلة شائعة بإجابات جاهزة — عدّل الإجابة ثم انسخها.</p>
+    <div id="mapsQA"></div>
+  </div>
+</section>
+
+<!-- ============ إيميل ============ -->
+<section class="tab" id="tab-email">
+  <div class="tool">
+    <h3>مولّد سطور موضوع</h3>
+    <p class="hint">قوالب محلية جاهزة — مش ذكاء اصطناعي.</p>
+    <label>الغرض</label>
+    <select id="emPurpose">
+      <option value="offer">عرض</option>
+      <option value="new">منتج جديد</option>
+      <option value="reminder">تذكير</option>
+      <option value="welcome">ترحيب</option>
+    </select>
+    <div class="row">
+      <div><label>المنتج</label><input type="text" id="emProduct" placeholder="اسم المنتج"></div>
+      <div><label>الخصم</label><input type="text" id="emDiscount" placeholder="مثال: 20%"></div>
+    </div>
+    <button class="btn" id="emSubjGen">توليد 5 سطور موضوع</button>
+    <div id="emSubjOut"></div>
+  </div>
+  <div class="tool">
+    <h3>قوالب إيميل جاهزة</h3>
+    <div class="row">
+      <div><label>الاسم</label><input type="text" id="emTName" placeholder="اسم المشترك"></div>
+      <div><label>المنتج</label><input type="text" id="emTProduct" placeholder="اسم المنتج"></div>
+      <div><label>الخصم</label><input type="text" id="emTDiscount" placeholder="الخصم"></div>
+    </div>
+    <div id="emTpls"></div>
+  </div>
+  <div class="tool">
+    <h3>منشئ توقيع إيميل</h3>
+    <div class="row">
+      <div><label>الاسم</label><input type="text" id="emSigName" placeholder="اسمك"></div>
+      <div><label>المسمى الوظيفي</label><input type="text" id="emSigTitle" placeholder="مثال: مسؤول تسويق"></div>
+    </div>
+    <div class="row">
+      <div><label>الهاتف</label><input type="text" id="emSigPhone" placeholder="رقم الهاتف"></div>
+      <div><label>الموقع / الرابط</label><input type="text" id="emSigSite" placeholder="رابط موقعك"></div>
+    </div>
+    <button class="btn" id="emSigGen">إنشاء التوقيع</button>
+    <div class="output" id="emSigOut"></div>
+    <button class="btn gold" data-copy="emSigOut" style="display:none" id="emSigCopy">📋 نسخ التوقيع</button>
+  </div>
+</section>
+
+<!-- ============ قوالب رسائل ============ -->
+<section class="tab" id="tab-templates">
+  <div class="tool">
+    <h3>مكتبة القوالب</h3>
+    <p class="hint">12 قالباً جاهزاً عبر كل المنصات + قوالبك المخصصة المحفوظة على جهازك.</p>
+    <label>بحث فوري</label>
+    <input type="text" id="libSearch" placeholder="ابحث بكلمة... مثال: سعر">
+    <div id="libList"></div>
+  </div>
+  <div class="tool">
+    <h3>إضافة قالب مخصص</h3>
+    <label>عنوان القالب</label>
+    <input type="text" id="libNewTitle" placeholder="مثال: رد على استفسار الشحن">
+    <label>التصنيف</label>
+    <select id="libNewCat">
+      <option value="مبيعات">مبيعات</option>
+      <option value="متابعة">متابعة</option>
+      <option value="ترحيب">ترحيب</option>
+      <option value="دعم">دعم</option>
+    </select>
+    <label>نص القالب</label>
+    <textarea id="libNewText" placeholder="اكتب نص القالب..."></textarea>
+    <button class="btn" id="libAddBtn">💾 حفظ القالب</button>
+  </div>
+</section>
+
+<!-- ============ SEO ============ -->
+<section class="tab" id="tab-seo">
+  <div class="tool">
+    <h3>مولّد ميتا تاجز</h3>
+    <p class="hint">عنوان الصفحة المثالي 60 حرفاً، والوصف المثالي 160 حرفاً.</p>
+    <label>عنوان الصفحة</label>
+    <input type="text" id="seoTitle" placeholder="عنوان الصفحة">
+    <div class="counter" id="seoTitleCount">0 / 60 حرف</div>
+    <label>وصف الصفحة</label>
+    <textarea id="seoDesc" placeholder="وصف الصفحة"></textarea>
+    <div class="counter" id="seoDescCount">0 / 160 حرف</div>
+    <label>كلمات مفتاحية (مفصولة بفاصلة)</label>
+    <input type="text" id="seoKeys" placeholder="مثال: تسويق، متجر إلكتروني، عروض">
+    <button class="btn" id="seoGen">توليد الميتا تاجز</button>
+    <div class="output" id="seoOut"></div>
+    <button class="btn gold" data-copy="seoOut" style="display:none" id="seoCopy">📋 نسخ الميتا تاجز</button>
+  </div>
+</section>
+
+<!-- ============ مخطط المحتوى ============ -->
+<section class="tab" id="tab-planner">
+  <div class="tool">
+    <h3>مخطط محتوى أسبوعي</h3>
+    <p class="hint">مخطط فقط — لا نشر تلقائي ولا إشعارات. يُحفظ على جهازك.</p>
+    <label>اليوم</label>
+    <input type="date" id="planDate">
+    <label>المنصة</label>
+    <select id="planPlatform">
+      <option value="فيسبوك">فيسبوك</option>
+      <option value="إنستجرام">إنستجرام</option>
+      <option value="واتساب">واتساب</option>
+      <option value="تيليجرام">تيليجرام</option>
+      <option value="تيك توك">تيك توك</option>
+      <option value="يوتيوب">يوتيوب</option>
+      <option value="إكس">إكس</option>
+      <option value="لينكدإن">لينكدإن</option>
+    </select>
+    <label>نص المنشور</label>
+    <textarea id="planText" placeholder="اكتب نص المنشور المخطط..."></textarea>
+    <button class="btn" id="planAddBtn">💾 حفظ في المخطط</button>
+    <div id="planList"></div>
+  </div>
+</section>
+
+<!-- ============ APIs ============ -->
+<section class="tab" id="tab-apis">
+  <div class="warn">⚠️ مرجع فقط — مفيش اتصال حي بالـ APIs في الإضافة، ومفيش مفاتيح بتتخزن في الإضافة. الربط الحي يحتاج مفاتيح حسابك بعدين.</div>
+  <div id="apiCards" style="display:contents"></div>
+  <div class="note">ملاحظات التحقق (2026-12-02): توثيق X انتقل رسمياً إلى docs.x.com في يناير 2025 (روابط developer.x.com القديمة تُحوَّل). Instagram Basic Display API متوقف من سبتمبر 2025. كل الروابط العشرة أعلاه فُتحت/ظهرت في التوثيق الرسمي للمنصة نفسها أثناء التحقق. لم تُختبَر أي مكالمة API حية (خارج نطاق الإضافة).</div>
+</section>
+
+<!-- ============ نقل بين الأجهزة ============ -->
+<section class="tab" id="tab-sync">
+  <div class="tool">
+    <h3>📤 تصدير بياناتك</h3>
+    <p class="hint">بيصدّر قوالبك المخصصة ومخطط المحتوى بس — انسخ الكود والصقه في برنامج الموبايل، أو نزّل ملف JSON.</p>
+    <button class="btn" id="syncExportBtn">إنشاء كود التصدير</button>
+    <label>كود النقل</label>
+    <textarea class="sync-code" id="syncExportCode" readonly placeholder="الكود هيظهر هنا بعد ما تدوس إنشاء..."></textarea>
+    <div class="sync-actions">
+      <button class="btn gold" data-copy="syncExportCode">📋 نسخ الكود</button>
+      <button class="btn ghost" id="syncDownloadBtn">⬇️ تنزيل ملف JSON</button>
+    </div>
+    <div class="counter" id="syncExportInfo"></div>
+  </div>
+  <div class="tool">
+    <h3>📥 استيراد بيانات</h3>
+    <p class="hint">الصق كود النقل اللي جاي من الموبايل (أو JSON كامل)، أو اختر ملف JSON. «دمج» بيضيف الجديد من غير ما يمسح اللي عندك، و«استبدال» بيخلي بياناتك زي الملف بالظبط.</p>
+    <label>كود النقل / JSON</label>
+    <textarea class="sync-code" id="syncImportCode" placeholder="الصق الكود هنا..."></textarea>
+    <label>أو اختر ملف JSON</label>
+    <input type="file" id="syncImportFile" accept=".json,application/json,text/plain">
+    <label>طريقة الاستيراد</label>
+    <select id="syncImportMode">
+      <option value="merge">دمج مع بياناتي الحالية (الأأمن)</option>
+      <option value="replace">استبدال بياناتي كلها</option>
+    </select>
+    <button class="btn" id="syncImportBtn">استيراد البيانات</button>
+    <div class="counter" id="syncImportInfo"></div>
+  </div>
+  <div class="note">النقل يدوي بالكود أو الملف — مفيش سيرفر ومفيش حساب ومفيش مزامنة تلقائية. بياناتك بتفضل على أجهزتك بس، والكود فيه قوالبك ومخططك فقط، من غير أي باسوردات أو مفاتيح.</div>
+</section>
+
+  </main>
+  <footer>ملك التسويق v2.0.0 — نسخة الكمبيوتر • أدوات محلية 100%، بدون إنترنت، بدون ذكاء اصطناعي</footer>
+</div>
+</div>
+<div id="toast">تم النسخ ✓</div>
+<script>
+'use strict';
+/* ملك التسويق v1 — كل الأدوات محلية 100%: لا fetch ولا شبكة ولا كوكيز */
+function $(id){ return document.getElementById(id); }
+function on(id, ev, fn){ var e = $(id); if(e){ e.addEventListener(ev, fn); } }
+function showToast(msg){
+  var t = $('toast'); if(!t) return;
+  t.textContent = msg || 'تم النسخ ✓';
+  t.style.display = 'block';
+  setTimeout(function(){ t.style.display = 'none'; }, 1600);
+}
+function copyText(text, btn){
+  if(!text){ showToast('لا يوجد نص للنسخ'); return; }
+  function done(){ showToast('تم النسخ ✓'); if(btn){ var old = btn.textContent; btn.textContent = '✓ تم النسخ'; setTimeout(function(){ btn.textContent = old; }, 1200); } }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e){ showToast('تعذر النسخ — انسخ يدوياً'); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else { fallback(); }
+}
+function showOut(id, btnId, text){
+  var o = $(id); if(!o) return;
+  o.textContent = text;
+  var b = btnId ? $(btnId) : null;
+  if(b){ b.style.display = text ? '' : 'none'; }
+}
+function wordCount(s){ var t = (s || '').trim(); return t ? t.split(/\s+/).length : 0; }
+function fill(tpl, map){
+  var out = tpl;
+  Object.keys(map).forEach(function(k){
+    var v = map[k] == null ? '' : String(map[k]);
+    out = out.split(k).join(v);
+  });
+  return out;
+}
+function esc(s){ return String(s == null ? '' : s); }
+
+/* ---------- التخزين: الإضافة chrome.storage.local / الويب localStorage ---------- */
+var IS_EXT = (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local);
+var store = {
+  load: function(){
+    return new Promise(function(res){
+      if(IS_EXT){
+        chrome.storage.local.get('tasweeq_data', function(r){ res(r && r.tasweeq_data ? r.tasweeq_data : { customTemplates: [], planner: [] }); });
+      } else {
+        try {
+          var raw = localStorage.getItem('maliktasweeq_data');
+          var d = raw ? JSON.parse(raw) : null;
+          res(d && typeof d === 'object' ? { customTemplates: d.customTemplates || [], planner: d.planner || [] } : { customTemplates: [], planner: [] });
+        } catch(e){ res({ customTemplates: [], planner: [] }); }
+      }
+    });
+  },
+  save: function(data){
+    return new Promise(function(res){
+      if(IS_EXT){
+        var o = {}; o.tasweeq_data = data;
+        chrome.storage.local.set(o, function(){ res(); });
+      } else {
+        try { localStorage.setItem('maliktasweeq_data', JSON.stringify(data)); } catch(e){}
+        res();
+      }
+    });
+  }
+};
+var DATA = { customTemplates: [], planner: [] };
+function uid(){ return 't' + Date.now().toString(36) + Math.floor(Math.random() * 1000); }
+
+/* ---------- بيانات الهاشتاجات ---------- */
+var HASH = {
+  fashion: { ig: ['#موضة','#أزياء','#ستايل','#fashion','#outfit','#style','#موضة_2026','#أناقة','#ملابس','#إطلالة'], tt: ['#موضة','#ستايل','#fashiontok','#outfit','#أزياء','#ootd','#أناقة','#ترند'], x: ['#موضة','#أزياء','#ستايل','#fashion','#أناقة'], li: ['#موضة','#أزياء','#ريادة_أعمال','#تسويق'] },
+  food: { ig: ['#أكل','#وصفات','#مطبخ','#food','#recipes','#طبخ','#أكلات','#شيف','#وصفة_اليوم','#مذاق'], tt: ['#أكل','#وصفات','#foodtok','#طبخ','#مطبخ','#وصفة','#شيف','#لذيذ'], x: ['#أكل','#وصفات','#مطبخ','#food','#طبخ'], li: ['#طعام','#مطاعم','#ضيافة','#أعمال'] },
+  travel: { ig: ['#سفر','#سياحة','#رحلات','#travel','#مغامرة','#طبيعة','#تصوير','#إجازة','#اكتشف','#جولات'], tt: ['#سفر','#سياحة','#travel','#رحلات','#مغامرة','#طبيعة','#إجازة','#اكتشف'], x: ['#سفر','#سياحة','#رحلات','#travel','#مغامرة'], li: ['#سفر','#سياحة','#ضيافة','#أعمال'] },
+  marketing: { ig: ['#تسويق','#تسويق_رقمي','#تسويق_بالعمولة','#marketing','#سوشيال_ميديا','#إعلانات','#محتوى','#نمو','#مبيعات','#ريادة_أعمال'], tt: ['#تسويق','#تسويق_رقمي','#marketing','#سوشيال_ميديا','#محتوى','#مبيعات','#نمو','#أعمال'], x: ['#تسويق','#تسويق_رقمي','#marketing','#محتوى','#مبيعات'], li: ['#تسويق','#تسويق_رقمي','#محتوى','#مبيعات','#نمو'] },
+  tech: { ig: ['#تقنية','#تكنولوجيا','#tech','#برمجة','#ذكاء_اصطناعي','#هواتف','#تطبيقات','#ابتكار','#رقمي','#مستقبل'], tt: ['#تقنية','#تكنولوجيا','#tech','#برمجة','#ذكاء_اصطناعي','#تطبيقات','#ابتكار','#رقمي'], x: ['#تقنية','#تكنولوجيا','#tech','#برمجة','#ذكاء_اصطناعي'], li: ['#تقنية','#تكنولوجيا','#ذكاء_اصطناعي','#ابتكار','#برمجة'] },
+  sports: { ig: ['#رياضة','#كرة_القدم','#لياقة','#sports','#تمارين','#صحة','#جيم','#كرة','#رياضي','#تحدي'], tt: ['#رياضة','#كرة_القدم','#sports','#لياقة','#جيم','#تمارين','#صحة','#تحدي'], x: ['#رياضة','#كرة_القدم','#sports','#لياقة','#جيم'], li: ['#رياضة','#صحة','#لياقة','#أعمال'] },
+  realestate: { ig: ['#عقارات','#شقق','#عقار','#realestate','#استثمار','#سكن','#فيلا','#بيع','#إيجار','#عقارات_مصر'], tt: ['#عقارات','#شقق','#realestate','#استثمار','#سكن','#فيلا','#بيع','#عقارات_مصر'], x: ['#عقارات','#شقق','#استثمار','#realestate','#سكن'], li: ['#عقارات','#استثمار','#عقار','#أعمال'] },
+  beauty: { ig: ['#تجميل','#جمال','#مكياج','#beauty','#عناية','#بشرة','#skincare','#مكياج_عرايس','#أنوثة','#موضة'], tt: ['#تجميل','#جمال','#مكياج','#beauty','#عناية','#بشرة','#skincare','#أنوثة'], x: ['#تجميل','#جمال','#مكياج','#beauty','#عناية'], li: ['#تجميل','#جمال','#عناية','#أعمال'] },
+  business: { ig: ['#أعمال','#ريادة_أعمال','#استثمار','#business','#نجاح','#إدارة','#مشاريع','#نمو','#قيادة','#تسويق'], tt: ['#أعمال','#ريادة_أعمال','#business','#نجاح','#مشاريع','#نمو','#قيادة','#تسويق'], x: ['#أعمال','#ريادة_أعمال','#business','#نجاح','#قيادة'], li: ['#ريادة_أعمال','#أعمال','#قيادة','#نجاح','#إدارة'] },
+  career: { ig: ['#وظائف','#مهنة','#تطوير','#career','#نجاح','#تعلم','#مهارات','#عمل','#نمو','#قيادة'], tt: ['#وظائف','#مهنة','#career','#تطوير','#مهارات','#تعلم','#نجاح','#عمل'], x: ['#وظائف','#مهنة','#career','#تطوير','#مهارات'], li: ['#وظائف','#مهنة','#تطوير','#مهارات','#تعلم'] }
+};
+
+/* ---------- القوالب ---------- */
+var WA_TPLS = [
+  { t: 'ترحيب', x: 'أهلاً بيك يا [الاسم] 🌹\nنورتنا في متجرنا، إزاي أقدر أساعدك النهاردة؟\nعندنا [المنتج] وكل التفاصيل جاهزة ليك.' },
+  { t: 'سعر', x: 'أهلاً يا [الاسم] 👋\nسعر [المنتج] هو [السعر] فقط.\nالسعر شامل كل حاجة، ولو عندك أي سؤال أنا موجود.' },
+  { t: 'تأكيد طلب', x: 'شكراً يا [الاسم] على طلبك 🙏\nتم تأكيد طلب [المنتج] بسعر [السعر].\nهنبعتلك التفاصيل والتوصيل في أقرب وقت.' },
+  { t: 'متابعة', x: 'أهلاً يا [الاسم] 👋\nكنت حابب أتابع معاك بخصوص [المنتج] بسعر [السعر].\nلسه مهتم؟ أقدر أساعدك في أي استفسار.' },
+  { t: 'شكر', x: 'شكراً جزيلاً يا [الاسم] ❤️\nسعداء بثقتك فينا وشرائك [المنتج].\nنتمنى يعجبك، وأي حاجة تحتاجها إحنا موجودين.' },
+  { t: 'اعتذار', x: 'نعتذر جداً يا [الاسم] 🙏\nحصل تأخير بخصوص [المنتج]، وبنشتغل على حل المشكلة فوراً.\nشكراً لتفهمك وصبرك معانا.' }
+];
+var TG_TPLS = [
+  { t: 'عرض', x: '🔥 عرض خاص!\n[المنتج] بسعر [السعر] بدل السعر الأصلي.\nاطلب دلوقتي: [الرابط]' },
+  { t: 'منتج جديد', x: '✨ وصل حديثاً!\n[المنتج] — جديد عندنا وبسعر [السعر].\nشوف التفاصيل: [الرابط]' },
+  { t: 'تذكير', x: '⏰ تذكير سريع\nلسه العرض على [المنتج] شغال بسعر [السعر].\nمتفوتش الفرصة: [الرابط]' },
+  { t: 'مسابقة', x: '🎁 مسابقة جديدة!\nاكسب [المنتج] — شارك المنشور ده واعمل فولو للقناة.\nالتفاصيل: [الرابط]' },
+  { t: 'خبر', x: '📰 خبر مهم\n[المنتج] بقى متوفر عندنا بسعر [السعر].\nللتفاصيل: [الرابط]' },
+  { t: 'سؤال للمتابعين', x: '💬 سؤال ليكم\nإيه رأيكم في [المنتج]؟\nسعره [السعر] — شاركونا رأيكم في التعليقات 👇' }
+];
+var FB_TPLS = [
+  { t: 'عرض', x: '🔥 عرض اليوم!\n[المنتج] بسعر [السعر] فقط — لفترة محدودة.\nاطلب من هنا: [الرابط]\n#عروض #تخفيضات' },
+  { t: 'قصة منتج', x: '📖 قصة [المنتج]\nبدأنا الفكرة دي عشان نحل مشكلة حقيقية، والنهاردة [المنتج] بقى اختيار ناس كتير.\nجربه بنفسك: [الرابط]' },
+  { t: 'سؤال تفاعلي', x: '💬 سؤال سريع\nلو معاك [السعر]، هتشتري [المنتج] ولا هتستنى عرض أحسن؟\nقولنا رأيك في التعليقات 👇' },
+  { t: 'إعلان مسابقة', x: '🎉 مسابقة!\nاكسب [المنتج] — اعمل لايك وشير للبوست ومنشن صاحبك.\nالسحب قريب، بالتوفيق للجميع!' },
+  { t: 'رأي عميل', x: '⭐ رأي عميلنا [الاسم]\n"اشتريت [المنتج] وكانت تجربة ممتازة، السعر [السعر] يستاهل جداً."\nجرب بنفسك: [الرابط]' },
+  { t: 'تذكير', x: '⏰ تذكير\nلسه تقدر تطلب [المنتج] بسعر [السعر] قبل ما العرض يخلص.\nاطلب دلوقتي: [الرابط]' }
+];
+var X_TPLS = [
+  { t: 'رأي', x: 'رأيي بصراحة: [المنتج] يستاهل التجربة. جربته وفرق معايا فعلاً. إيه رأيكم؟' },
+  { t: 'سؤال', x: 'سؤال سريع 👇\nمين جرب [المنتج] قبل كده؟ وإيه تجربتك معاه؟' },
+  { t: 'نصيحة', x: 'نصيحة اليوم 💡\nقبل ما تشتري [المنتج]، قارن الأسعار وشوف التقييمات. القرار الصح بيوفر عليك كتير.' },
+  { t: 'خبر', x: '📰 خبر: [المنتج] بقى متوفر دلوقتي. التفاصيل كاملة في أول تعليق 👇' },
+  { t: 'عرض', x: '🔥 عرض: [المنتج] بخصم لفترة محدودة. متفوتش الفرصة!' },
+  { t: 'ثريد افتتاحية', x: 'ثريد 🧵\nكل اللي محتاج تعرفه عن [المنتج] في 5 تغريدات 👇\n1/5' }
+];
+var LI_TPLS = [
+  { t: 'درس مستفاد', x: 'درس اتعلمته السنة دي:\nالنجاح مش بييجي من الشغل الكتير بس، بييجي من الشغل الصح.\nوأنا بشتغل على [المنتج]، اكتشفت إن التركيز على العميل هو اللي بيفرق فعلاً.\nإيه الدرس اللي اتعلمته انت السنة دي؟' },
+  { t: 'إعلان منتج / خدمة', x: 'سعيد أعلن عن [المنتج] 🚀\nخدمة جديدة صممناها عشان تحل مشكلة حقيقية لعملائنا.\nلو مهتم تعرف أكتر، ابعتلي رسالة.\n#أعمال #ريادة_أعمال' },
+  { t: 'رأي في ترند', x: 'الترند الحالي في مجالنا بيقول حاجة مهمة:\nاللي بيكسب مش الأسرع، اللي بيكسب هو اللي بيفهم عميله.\nإيه رأيك؟' },
+  { t: 'قصة نجاح', x: 'قصة نجاح قصيرة ✨\nبدأنا [المنتج] بفكرة بسيطة، والنهاردة بنخدم عملاء بيكبروا معانا كل يوم.\nشكراً لكل حد وثق فينا — وأخص بالشكر [الاسم].' },
+  { t: 'نصيحة مهنية', x: 'نصيحة مهنية 💼\n3 حاجات تفرق في شغلك:\n1. اسمع عميلك قبل ما تبيعله\n2. وعد بالقليل ونفذ بالكتير\n3. اتعلم كل يوم حاجة جديدة\nإيه نصيحتك انت؟' },
+  { t: 'سؤال للنقاش', x: 'سؤال للنقاش 💬\nهل [المنتج] لسه بيحقق نفس القيمة زي زمان، ولا السوق اتغير؟\nشاركنا رأيك في التعليقات.' }
+];
+var EM_TPLS = [
+  { t: 'عرض ترويجي', x: 'أهلاً [الاسم]،\n\nعندنا عرض خاص ليك: [المنتج] بخصم [الخصم] لفترة محدودة.\nمتفوتش الفرصة واطلب دلوقتي.\n\nتحياتنا،\nفريق العمل' },
+  { t: 'ترحيب بمشترك جديد', x: 'أهلاً بيك يا [الاسم] 🎉\n\nسعداء بانضمامك لينا. هتوصلك عروض وأخبار [المنتج] أول بأول.\nتابعنا عشان متفوتش أي جديد.\n\nتحياتنا،\nفريق العمل' },
+  { t: 'متابعة بعد شراء', x: 'أهلاً [الاسم]،\n\nشكراً لشرائك [المنتج]. حابين نعرف رأيك في التجربة.\nلو عندك أي ملاحظة أو استفسار، رد على الإيميل ده.\n\nتحياتنا،\nفريق العمل' },
+  { t: 'تذكير بعرض ينتهي', x: 'تذكير أخير يا [الاسم] ⏰\n\nعرض [المنتج] بخصم [الخصم] هينتهي قريب جداً.\nدي آخر فرصة تستفيد بالعرض قبل ما يخلص.\n\nتحياتنا،\nفريق العمل' }
+];
+var LIB_TPLS = [
+  { t: 'عرض سريع', c: 'مبيعات', x: '🔥 عرض خاص النهاردة بس: خصم على كل المنتجات. اطلب دلوقتي قبل ما العرض يخلص!' },
+  { t: 'إغلاق صفقة', c: 'مبيعات', x: 'المنتج متوفر بكمية محدودة، لو حابب أحجزلك واحدة قبل ما تخلص؟' },
+  { t: 'سعر وتفاصيل', c: 'مبيعات', x: 'السعر شامل التوصيل، والدفع عند الاستلام أو بالمحفظة — اللي يريحك.' },
+  { t: 'متابعة بعد استفسار', c: 'متابعة', x: 'أهلاً بيك، كنت حابب أتابع معاك بخصوص استفسارك — لسه مهتم بالمنتج؟' },
+  { t: 'تذكير بالعرض', c: 'متابعة', x: 'تذكير سريع: العرض لسه شغال ليومين كمان، متفوتش الفرصة.' },
+  { t: 'بعد الشراء', c: 'متابعة', x: 'شكراً لثقتك، حابب أتأكد إن المنتج وصلك تمام وعجبك؟' },
+  { t: 'ترحيب بعميل جديد', c: 'ترحيب', x: 'أهلاً وسهلاً بيك 🌹 نورتنا، إزاي أقدر أساعدك النهاردة؟' },
+  { t: 'ترحيب بعد متابعة', c: 'ترحيب', x: 'أهلاً بيك مرة تانية، سعداء برجوعك لينا — عندنا جديد ليك.' },
+  { t: 'ترحيب في القناة', c: 'ترحيب', x: 'أهلاً بيك في قناتنا 🎉 هتلاقي هنا عروض ومنتجات جديدة كل يوم.' },
+  { t: 'حل مشكلة', c: 'دعم', x: 'نعتذر عن المشكلة، وهنحلها ليك في أقرب وقت — شكراً لصبرك معانا.' },
+  { t: 'تأخر توصيل', c: 'دعم', x: 'طلبك في الطريق وهيوصلك خلال 24 ساعة، وهنبعتلك تحديث أول بأول.' },
+  { t: 'استفسار عن منتج', c: 'دعم', x: 'أكيد، المنتج متوفر بالمقاسات والألوان دي — تحب أبعتلك التفاصيل والصور؟' }
+];
+var MAPS_QA = [
+  { q: 'ما هي مواعيد العمل؟', a: 'مواعيد العمل يومياً من 9 صباحاً حتى 11 مساءً.' },
+  { q: 'هل يوجد توصيل؟', a: 'نعم، يوجد توصيل لجميع المناطق، والتوصيل مجاني للطلبات فوق 500 جنيه.' },
+  { q: 'ما هي طرق الدفع المتاحة؟', a: 'الدفع نقداً عند الاستلام، أو بالمحفظة الإلكترونية، أو بالبطاقة البنكية.' },
+  { q: 'هل يوجد حجز مسبق؟', a: 'نعم، يمكنك الحجز المسبق عن طريق الواتساب أو الاتصال بنا مباشرة.' },
+  { q: 'هل يوجد ضمان؟', a: 'نعم، جميع منتجاتنا بضمان، ويمكن الاستبدال أو الاسترجاع خلال 14 يوماً.' }
+];
+var APIS = [
+  { p: 'واتساب', api: 'WhatsApp Business Platform (Cloud API) — Meta', what: 'إرسال واستقبال رسائل واتساب وقوالب ووسائط من تطبيقك', url: 'https://developers.facebook.com/docs/whatsapp', cred: 'تطبيق مطور في Meta + منتج واتساب + رقم تجريبي مجاني للتجربة؛ الإنتاج يحتاج توثيق نشاط تجاري', badge: 'ok', status: '✅ شغال — الإنتاج يحتاج توثيق نشاط' },
+  { p: 'تيليجرام', api: 'Telegram Bot API', what: 'بوتات ترسل وتستقبل رسائل واستطلاعات وأزرار', url: 'https://core.telegram.org/bots/api', cred: 'توكن مجاني من @BotFather داخل تيليجرام، بدون موافقة', badge: 'ok', status: '✅ شغال ومجاني (Bot API 10.5 بتاريخ 22 نوفمبر 2026 — تم التحقق حياً)' },
+  { p: 'فيسبوك', api: 'Facebook Graph API', what: 'قراءة وكتابة الصفحات والمنشورات والتعليقات والإحصائيات', url: 'https://developers.facebook.com/docs/graph-api', cred: 'تطبيق مطور في Meta + Page Access Token؛ صلاحيات كثيرة تحتاج مراجعة التطبيق (App Review)', badge: 'ok', status: '✅ شغال — بعض الصلاحيات تحتاج مراجعة' },
+  { p: 'إنستجرام', api: 'Instagram API (Instagram Platform)', what: 'قراءة ونشر الوسائط والتعليقات والرسائل لحسابات احترافية', url: 'https://developers.facebook.com/docs/instagram-platform', cred: 'تطبيق Meta + حساب إنستجرام احترافي (Business/Creator)؛ النشر والرسائل تحتاج مراجعة', badge: 'ok', status: '✅ شغال — ⚠️ Basic Display API متوقف نهائياً من سبتمبر 2025، لا تستخدمه' },
+  { p: 'تيك توك', api: 'TikTok for Developers (Login Kit + Display API + Content Posting API)', what: 'تسجيل دخول بحساب تيك توك، قراءة فيديوهاتك، نشر فيديوهات ومسودات', url: 'https://developers.tiktok.com', cred: 'حساب مطور + تطبيق + Client key/secret؛ كل منتج يحتاج طلب موافقة ومراجعة', badge: 'ok', status: '✅ شغال — كل منتج يحتاج موافقة' },
+  { p: 'يوتيوب', api: 'YouTube Data API v3', what: 'إدارة القناة والفيديوهات وقوائم التشغيل والتعليقات والبحث', url: 'https://developers.google.com/youtube/v3/getting-started/', cred: 'مشروع Google Cloud + تفعيل الـ API + مفتاح API أو OAuth 2.0؛ حدود حصة (quota) تنطبق', badge: 'ok', status: '✅ شغال' },
+  { p: 'إكس', api: 'X API v2', what: 'قراءة وكتابة المنشورات والبحث والرسائل والترندات', url: 'https://docs.x.com/x-api/introduction', cred: 'حساب مطور في console.x.com + تطبيق؛ OAuth 2.0 / Bearer', badge: 'paid', status: '💰 مدفوع — الباقة المجانية محدودة جداً (دفع حسب الاستخدام)' },
+  { p: 'لينكدإن', api: 'LinkedIn Marketing APIs', what: 'الإعلانات وإدارة المجتمع ومزامنة العملاء والنشر', url: 'https://learn.microsoft.com/en-us/linkedin/marketing/quick-start', cred: 'صفحة لينكدإن + تطبيق مطور في Developer Portal + طلب المنتج المطلوب', badge: 'ok', status: '✅ شغال — معظم المنتجات تحتاج موافقة' },
+  { p: 'خرايط جوجل', api: 'Google Maps Platform', what: 'خرائط وأماكن وطرق وتحويل عناوين لإحداثيات', url: 'https://developers.google.com/maps/apis-by-platform', cred: 'مشروع Google Cloud + تفعيل الفوترة + مفتاح API', badge: 'ok', status: '✅ شغال — يحتاج تفعيل فوترة (الدفع حسب الاستخدام)' },
+  { p: 'إيميل', api: 'Gmail API', what: 'قراءة وإرسال إيميلات ومسودات وتصنيفات Gmail', url: 'https://developers.google.com/workspace/gmail/api/guides', cred: 'مشروع Google Cloud + موافقة OAuth 2.0؛ مجاني ضمن الحصص', badge: 'ok', status: '✅ شغال' }
+];
+
+/* ---------- عرض القوالب ---------- */
+function renderTplList(containerId, templates, fieldsFn){
+  var box = $(containerId); if(!box) return;
+  box.innerHTML = '';
+  templates.forEach(function(tp){
+    var card = document.createElement('div');
+    card.className = 'tpl-card';
+    var b = document.createElement('b'); b.textContent = tp.t;
+    var p = document.createElement('p'); p.textContent = fill(tp.x, fieldsFn());
+    var act = document.createElement('div'); act.className = 'actions';
+    var cp = document.createElement('button'); cp.className = 'btn small gold'; cp.textContent = '📋 نسخ';
+    cp.addEventListener('click', function(){ copyText(fill(tp.x, fieldsFn()), cp); });
+    act.appendChild(cp);
+    card.appendChild(b); card.appendChild(p); card.appendChild(act);
+    box.appendChild(card);
+  });
+}
+function refreshAllTpls(){
+  renderTplList('waTpls', WA_TPLS, function(){ return { '[الاسم]': $('waTName').value || '[الاسم]', '[المنتج]': $('waTProduct').value || '[المنتج]', '[السعر]': $('waTPrice').value || '[السعر]' }; });
+  renderTplList('tgTpls', TG_TPLS, function(){ return { '[المنتج]': $('tgTProduct').value || '[المنتج]', '[السعر]': $('tgTPrice').value || '[السعر]', '[الرابط]': $('tgTLink').value || '[الرابط]' }; });
+  renderTplList('fbTpls', FB_TPLS, function(){ return { '[المنتج]': $('fbTProduct').value || '[المنتج]', '[السعر]': $('fbTPrice').value || '[السعر]', '[الرابط]': $('fbTLink').value || '[الرابط]', '[الاسم]': $('fbTName').value || '[الاسم]' }; });
+  renderTplList('xTpls', X_TPLS, function(){ return { '[المنتج]': $('xTProduct').value || '[المنتج]' }; });
+  renderTplList('liTpls', LI_TPLS, function(){ return { '[المنتج]': $('liTProduct').value || '[المنتج]', '[الاسم]': $('liTName').value || '[الاسم]' }; });
+  renderTplList('emTpls', EM_TPLS, function(){ return { '[الاسم]': $('emTName').value || '[الاسم]', '[المنتج]': $('emTProduct').value || '[المنتج]', '[الخصم]': $('emTDiscount').value || '[الخصم]' }; });
+}
+
+/* ---------- مكتبة القوالب ---------- */
+function renderLibrary(){
+  var q = ($('libSearch').value || '').trim();
+  var box = $('libList'); box.innerHTML = '';
+  var all = LIB_TPLS.map(function(t){ return { t: t.t, c: t.c, x: t.x, custom: false }; })
+    .concat(DATA.customTemplates.map(function(t){ return { t: t.title, c: t.cat, x: t.text, custom: true, id: t.id }; }));
+  var shown = all.filter(function(t){ return !q || (t.t + ' ' + t.x + ' ' + t.c).indexOf(q) !== -1; });
+  if(!shown.length){ box.innerHTML = '<p class="hint">لا توجد نتائج مطابقة.</p>'; return; }
+  shown.forEach(function(tp){
+    var card = document.createElement('div');
+    card.className = 'tpl-card';
+    var b = document.createElement('b'); b.textContent = tp.t + ' — ' + tp.c;
+    var p = document.createElement('p'); p.textContent = tp.x;
+    var act = document.createElement('div'); act.className = 'actions';
+    var cp = document.createElement('button'); cp.className = 'btn small gold'; cp.textContent = '📋 نسخ';
+    cp.addEventListener('click', function(){ copyText(tp.x, cp); });
+    act.appendChild(cp);
+    if(tp.custom){
+      var del = document.createElement('button'); del.className = 'btn small danger'; del.textContent = 'حذف';
+      del.addEventListener('click', function(){
+        DATA.customTemplates = DATA.customTemplates.filter(function(x){ return x.id !== tp.id; });
+        store.save(DATA).then(function(){ renderLibrary(); updateDash(); });
+        showToast('تم حذف القالب');
+      });
+      act.appendChild(del);
+    }
+    card.appendChild(b); card.appendChild(p); card.appendChild(act);
+    box.appendChild(card);
+  });
+}
+
+/* ---------- مخطط المحتوى ---------- */
+function renderPlanner(){
+  var box = $('planList'); box.innerHTML = '';
+  var items = DATA.planner.slice().sort(function(a, b){ return a.date < b.date ? -1 : 1; });
+  if(!items.length){ box.innerHTML = '<p class="hint">لا توجد منشورات مخططة بعد — أضف أول منشور فوق.</p>'; return; }
+  items.forEach(function(it){
+    var d = document.createElement('div');
+    d.className = 'plan-item';
+    var m = document.createElement('div'); m.className = 'meta'; m.textContent = it.date + ' • ' + it.platform;
+    var p = document.createElement('p'); p.style.margin = '6px 0'; p.textContent = it.text;
+    var act = document.createElement('div'); act.className = 'actions';
+    var cp = document.createElement('button'); cp.className = 'btn small gold'; cp.textContent = '📋 نسخ';
+    cp.addEventListener('click', function(){ copyText(it.text, cp); });
+    var del = document.createElement('button'); del.className = 'btn small danger'; del.textContent = 'حذف';
+    del.addEventListener('click', function(){
+      DATA.planner = DATA.planner.filter(function(x){ return x.id !== it.id; });
+      store.save(DATA).then(function(){ renderPlanner(); updateDash(); });
+      showToast('تم الحذف');
+    });
+    act.appendChild(cp); act.appendChild(del);
+    d.appendChild(m); d.appendChild(p); d.appendChild(act);
+    box.appendChild(d);
+  });
+}
+
+/* ---------- تبويب APIs ---------- */
+function renderApis(){
+  var box = $('apiCards'); box.innerHTML = '';
+  APIS.forEach(function(a){
+    var card = document.createElement('div');
+    card.className = 'api-card';
+    var h = document.createElement('h3'); h.textContent = a.p + ' — ' + a.api;
+    var w = document.createElement('p'); w.textContent = 'يتيح: ' + a.what;
+    var link = document.createElement('p');
+    var al = document.createElement('a'); al.href = a.url; al.target = '_blank'; al.rel = 'noopener'; al.textContent = a.url;
+    link.appendChild(document.createTextNode('التوثيق الرسمي: ')); link.appendChild(al);
+    var c = document.createElement('p'); c.textContent = 'كيف تحصل على بيانات الاعتماد: ' + a.cred;
+    var badge = document.createElement('span'); badge.className = 'badge ' + a.badge; badge.textContent = a.status;
+    card.appendChild(h); card.appendChild(w); card.appendChild(link); card.appendChild(c); card.appendChild(badge);
+    box.appendChild(card);
+  });
+}
+
+/* ---------- أسئلة وأجوبة الخرايط ---------- */
+function renderMapsQA(){
+  var box = $('mapsQA'); box.innerHTML = '';
+  MAPS_QA.forEach(function(item){
+    var card = document.createElement('div');
+    card.className = 'tpl-card';
+    var b = document.createElement('b'); b.textContent = 'س: ' + item.q;
+    var ta = document.createElement('textarea'); ta.value = item.a; ta.style.marginTop = '6px';
+    var act = document.createElement('div'); act.className = 'actions';
+    var cp = document.createElement('button'); cp.className = 'btn small gold'; cp.textContent = '📋 نسخ الإجابة';
+    cp.addEventListener('click', function(){ copyText(ta.value, cp); });
+    act.appendChild(cp);
+    card.appendChild(b); card.appendChild(ta); card.appendChild(act);
+    box.appendChild(card);
+  });
+}
+
+/* ---------- عدّادات حية ---------- */
+function bindCounter(inputId, outId, limit, label){
+  var inp = $(inputId), out = $(outId);
+  if(!inp || !out) return;
+  function upd(){
+    var n = inp.value.length, w = wordCount(inp.value);
+    if(limit){
+      out.textContent = n + ' / ' + limit.toLocaleString('en-US') + ' حرف' + (label ? ' • ' + w + ' كلمة' : '');
+      out.classList.toggle('over', n > limit);
+      if(n > limit){ out.textContent += ' ⚠️ تجاوزت الحد!'; }
+    } else {
+      out.textContent = n + ' حرف • ' + w + ' كلمة';
+      out.classList.toggle('over', n > 1000);
+      if(n > 1000){ out.textContent += ' ⚠️ رسالة طويلة (أكثر من 1000 حرف)'; }
+    }
+  }
+  inp.addEventListener('input', upd); upd();
+}
+
+/* ---------- تقسيم الثريد ---------- */
+function splitThread(text, max){
+  var words = text.split(/\s+/).filter(Boolean);
+  var parts = [], cur = '';
+  words.forEach(function(w){
+    if(!cur){ cur = w; }
+    else if((cur + ' ' + w).length <= max){ cur += ' ' + w; }
+    else { parts.push(cur); cur = w; }
+  });
+  if(cur) parts.push(cur);
+  return parts;
+}
+
+
+/* ---------- لوحة التحكم + نقل البيانات (v2) ---------- */
+var TAB_TITLES = {
+  home:'🏠 لوحة التحكم', whatsapp:'💬 واتساب', telegram:'✈️ تيليجرام', facebook:'📘 فيسبوك',
+  instagram:'📷 إنستجرام', tiktok:'🎵 تيك توك', youtube:'▶️ يوتيوب', x:'𝕏 إكس',
+  linkedin:'💼 لينكدإن', maps:'📍 خرايط جوجل', email:'📧 إيميل', templates:'📝 قوالب رسائل',
+  seo:'🔍 SEO', planner:'📅 مخطط المحتوى', sync:'🔄 نقل بين الأجهزة', apis:'🔌 مرجع APIs'
+};
+function gotoTab(name){
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-tab') === name);
+  });
+  document.querySelectorAll('main .tab').forEach(function(s){ s.classList.remove('active'); });
+  var sec = $('tab-' + name);
+  if(sec) sec.classList.add('active');
+  var t = $('pageTitle');
+  if(t && TAB_TITLES[name]) t.textContent = TAB_TITLES[name];
+  window.scrollTo(0, 0);
+}
+function updateDash(){
+  var a = $('dashTplCount'), b = $('dashPlanCount');
+  if(a) a.textContent = DATA.customTemplates.length;
+  if(b) b.textContent = DATA.planner.length;
+}
+function renderJump(){
+  var box = $('jumpGrid'); if(!box) return;
+  var items = [
+    ['whatsapp','💬','واتساب','3 أدوات'], ['telegram','✈️','تيليجرام','3 أدوات'],
+    ['facebook','📘','فيسبوك','3 أدوات'], ['instagram','📷','إنستجرام','3 أدوات'],
+    ['tiktok','🎵','تيك توك','3 أدوات'], ['youtube','▶️','يوتيوب','3 أدوات'],
+    ['x','𝕏','إكس','3 أدوات'], ['linkedin','💼','لينكدإن','3 أدوات'],
+    ['maps','📍','خرايط جوجل','3 أدوات'], ['email','📧','إيميل','3 أدوات'],
+    ['templates','📝','قوالب رسائل','مكتبة + قوالبك'], ['seo','🔍','SEO','ميتا تاجز'],
+    ['planner','📅','مخطط المحتوى','خطط أسبوعك'], ['sync','🔄','نقل بين الأجهزة','كمبيوتر ⇄ موبايل'],
+    ['apis','🔌','مرجع APIs','إرشادات إعداد']
+  ];
+  box.innerHTML = '';
+  items.forEach(function(it){
+    var btn = document.createElement('button');
+    btn.className = 'jump';
+    var ico = document.createElement('span'); ico.className = 'ico'; ico.textContent = it[1];
+    var cnt = document.createElement('span'); cnt.className = 'cnt'; cnt.textContent = it[3];
+    btn.appendChild(ico);
+    btn.appendChild(document.createTextNode(it[2]));
+    btn.appendChild(cnt);
+    btn.addEventListener('click', function(){ gotoTab(it[0]); });
+    box.appendChild(btn);
+  });
+}
+function exportPayload(){
+  return {
+    app: 'malik-al-tasweeq', version: 2,
+    exportedAt: new Date().toISOString(),
+    customTemplates: DATA.customTemplates,
+    planner: DATA.planner
+  };
+}
+function encodeCode(payload){
+  var json = JSON.stringify(payload);
+  var bytes = new TextEncoder().encode(json);
+  var bin = '';
+  bytes.forEach(function(b){ bin += String.fromCharCode(b); });
+  return 'MALIK2:' + btoa(bin);
+}
+function decodeImport(raw){
+  var s = (raw || '').trim();
+  if(!s) throw new Error('empty');
+  var json = s;
+  if(s.indexOf('MALIK2:') === 0){
+    var bin = atob(s.slice(7).replace(/\s+/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    json = new TextDecoder().decode(bytes);
+  }
+  var d = JSON.parse(json);
+  if(!d || typeof d !== 'object') throw new Error('bad');
+  var tpls = Array.isArray(d.customTemplates) ? d.customTemplates : [];
+  var plan = Array.isArray(d.planner) ? d.planner : [];
+  tpls = tpls.filter(function(t){ return t && t.title && t.text; })
+    .map(function(t){ return { id: t.id || uid(), title: String(t.title), cat: String(t.cat || 'مبيعات'), text: String(t.text) }; });
+  plan = plan.filter(function(p){ return p && p.date && p.text; })
+    .map(function(p){ return { id: p.id || uid(), date: String(p.date), platform: String(p.platform || 'فيسبوك'), text: String(p.text) }; });
+  return { customTemplates: tpls, planner: plan };
+}
+function initSync(){
+  on('syncExportBtn', 'click', function(){
+    var payload = exportPayload();
+    $('syncExportCode').value = encodeCode(payload);
+    $('syncExportInfo').textContent = 'الكود فيه ' + payload.customTemplates.length + ' قالب مخصص و' + payload.planner.length + ' عنصر مخطط — انسخه والصقه في برنامج الموبايل.';
+    showToast('اتعمل كود التصدير ✓');
+  });
+  on('syncDownloadBtn', 'click', function(){
+    var payload = exportPayload();
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'malik-al-tasweeq-data.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    showToast('نزل ملف JSON ✓');
+  });
+  on('syncImportFile', 'change', function(){
+    var f = $('syncImportFile').files && $('syncImportFile').files[0];
+    if(!f) return;
+    var r = new FileReader();
+    r.onload = function(){ $('syncImportCode').value = String(r.result || ''); showToast('اتقرأ الملف — دوس استيراد'); };
+    r.readAsText(f);
+  });
+  on('syncImportBtn', 'click', function(){
+    var incoming;
+    try { incoming = decodeImport($('syncImportCode').value); }
+    catch(e){ $('syncImportInfo').textContent = '⚠️ الكود مش سليم — اتأكد إنك نسخته كله من أوله لآخره.'; return; }
+    var mode = $('syncImportMode').value;
+    var addedT = 0, addedP = 0;
+    if(mode === 'replace'){
+      DATA.customTemplates = incoming.customTemplates;
+      DATA.planner = incoming.planner;
+      addedT = incoming.customTemplates.length; addedP = incoming.planner.length;
+    } else {
+      var tIds = {}, pIds = {};
+      DATA.customTemplates.forEach(function(t){ tIds[t.id] = 1; });
+      DATA.planner.forEach(function(p){ pIds[p.id] = 1; });
+      incoming.customTemplates.forEach(function(t){ if(!tIds[t.id]){ DATA.customTemplates.push(t); addedT++; } });
+      incoming.planner.forEach(function(p){ if(!pIds[p.id]){ DATA.planner.push(p); addedP++; } });
+    }
+    store.save(DATA).then(function(){
+      renderLibrary(); renderPlanner(); updateDash();
+      $('syncImportInfo').textContent = '✓ تم الاستيراد: ' + addedT + ' قالب و' + addedP + ' عنصر مخطط' + (mode === 'merge' ? ' اتضافوا لبياناتك.' : ' بقوا بياناتك الحالية.');
+      showToast('تم الاستيراد ✓');
+    });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function(b){
+    b.addEventListener('click', function(){ gotoTab(b.getAttribute('data-goto')); });
+  });
+}
+
+/* ---------- التهيئة ---------- */
+function init(){
+  /* تبديل التبويبات */
+  document.querySelectorAll('.tabs button').forEach(function(btn){
+    btn.addEventListener('click', function(){ gotoTab(btn.getAttribute('data-tab')); });
+  });
+  renderJump();
+  initSync();
+  /* نسخ عام عبر data-copy */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-copy]') : null;
+    if(!b) return;
+    var target = $(b.getAttribute('data-copy'));
+    if(target && target.textContent.trim()){ copyText(target.textContent, b); }
+  });
+
+  /* --- واتساب --- */
+  on('waLinkGen', 'click', function(){
+    var num = ($('waNum').value || '').replace(/[\s+\-()]/g, '');
+    var msg = $('waMsg').value || '';
+    var link = 'https://wa.me/' + num + (msg ? '?text=' + encodeURIComponent(msg) : '');
+    showOut('waLinkOut', 'waLinkCopy', link);
+  });
+  bindCounter('waCountText', 'waCountOut', 0);
+
+  /* --- تيليجرام --- */
+  on('tgShareGen', 'click', function(){
+    var url = ($('tgUrl').value || '').trim();
+    var txt = $('tgText').value || '';
+    if(!url){ showToast('اكتب الرابط أولاً'); return; }
+    var link = 'https://t.me/share/url?url=' + encodeURIComponent(url) + (txt ? '&text=' + encodeURIComponent(txt) : '');
+    showOut('tgShareOut', 'tgShareCopy', link);
+  });
+  on('tgPollGen', 'click', function(){
+    var q = ($('tgPollQ').value || '').trim();
+    var opts = [];
+    for(var i = 1; i <= 6; i++){ var v = ($('tgOpt' + i).value || '').trim(); if(v) opts.push(v); }
+    if(!q){ showToast('اكتب السؤال أولاً'); return; }
+    if(opts.length < 2){ showToast('اكتب اختيارين على الأقل'); return; }
+    var out = '📊 ' + q + '\n';
+    opts.forEach(function(o, i){ out += (i + 1) + '. ' + o + '\n'; });
+    showOut('tgPollOut', 'tgPollCopy', out.trim());
+  });
+
+  /* --- فيسبوك --- */
+  on('utmGen', 'click', function(){
+    var base = ($('utmBase').value || '').trim();
+    if(!base){ showToast('اكتب الرابط الأساسي أولاً'); return; }
+    var p = new URLSearchParams();
+    if($('utmSource').value) p.set('utm_source', $('utmSource').value);
+    if($('utmMedium').value) p.set('utm_medium', $('utmMedium').value);
+    if($('utmCampaign').value) p.set('utm_campaign', $('utmCampaign').value);
+    if($('utmTerm').value) p.set('utm_term', $('utmTerm').value);
+    if($('utmContent').value) p.set('utm_content', $('utmContent').value);
+    var sep = base.indexOf('?') === -1 ? '?' : '&';
+    showOut('utmOut', 'utmCopy', base + (p.toString() ? sep + p.toString() : ''));
+  });
+  bindCounter('fbCountText', 'fbCountOut', 63206, true);
+
+  /* --- إنستجرام --- */
+  on('igHashGen', 'click', function(){
+    var list = (HASH[$('igField').value] || {}).ig || [];
+    showOut('igHashOut', 'igHashCopy', list.join(' '));
+  });
+  on('igCapGen', 'click', function(){
+    var topic = ($('igCapTopic').value || '').trim() || '[الموضوع]';
+    var style = $('igCapStyle').value;
+    var tags = (HASH.marketing.ig || []).slice(0, 3).join(' ');
+    var caps = {
+      excited: '🔥 ' + topic + ' وصل أخيراً!\nمتفوتش الفرصة — الكمية محدودة والطلب كتير.\nاطلب دلوقتي قبل ما يخلص 👇\n' + tags,
+      story: '📖 قصة ' + topic + ' بدأت من فكرة بسيطة...\nوالنهاردة بقى حقيقة قدامك.\nشاركنا رأيك في التعليقات 💬\n' + tags,
+      question: '💬 سؤال ليكم:\nإيه رأيكم في ' + topic + '؟\nجربتوه قبل كده ولا لسه؟ قولولنا في التعليقات 👇\n' + tags,
+      offer: '✨ عرض خاص على ' + topic + '!\nخصم لفترة محدودة — اطلب دلوقتي واستفيد بالعرض.\nللتفاصيل ابعتلنا رسالة 📩\n' + tags
+    };
+    showOut('igCapOut', 'igCapCopy', caps[style] || caps.excited);
+  });
+  bindCounter('igBioText', 'igBioOut', 150);
+  bindCounter('igCapText', 'igCapOut2', 2200);
+
+  /* --- تيك توك --- */
+  on('ttHashGen', 'click', function(){
+    var list = (HASH[$('ttField').value] || {}).tt || [];
+    showOut('ttHashOut', 'ttHashCopy', list.join(' '));
+  });
+  on('ttCapGen', 'click', function(){
+    var topic = ($('ttCapTopic').value || '').trim() || '[الموضوع]';
+    var style = $('ttCapStyle').value;
+    var caps = {
+      qhook: 'تعرف إن ' + topic + ' ممكن يغير يومك؟ 🤔\nشوف الفيديو للآخر وهتعرف السر!\n#تيك_توك #ترند',
+      surprise: 'محدش كان يتوقع ده! 😱\n' + topic + ' — النتيجة في آخر الفيديو!\n#تيك_توك #مفاجأة',
+      challenge: 'تحدي ' + topic + ' 💪\nتقدر تعملها؟ جرب وقولنا نتيجتك في التعليقات!\n#تحدي #تيك_توك',
+      story: 'قصتي مع ' + topic + ' بدأت صدفة...\nوفي 60 ثانية هحكيلك اللي حصل 🎬\n#قصة #تيك_توك'
+    };
+    showOut('ttCapOut', 'ttCapCopy', caps[style] || caps.qhook);
+  });
+  (function(){
+    var inp = $('ttCountText'), out = $('ttCountOut');
+    if(!inp) return;
+    function upd(){
+      var n = inp.value.length;
+      var h = (inp.value.match(/#/g) || []).length;
+      out.textContent = n + ' / 2,200 حرف • ' + h + ' هاشتاج';
+      out.classList.toggle('over', n > 2200);
+      if(n > 2200) out.textContent += ' ⚠️ تجاوزت الحد!';
+    }
+    inp.addEventListener('input', upd); upd();
+  })();
+
+  /* --- يوتيوب --- */
+  on('ytTitlesGen', 'click', function(){
+    var topic = ($('ytTopic').value || '').trim() || '[الموضوع]';
+    var style = $('ytStyle').value;
+    var sets = {
+      list: ['5 أشياء لازم تعرفها عن ' + topic, 'أفضل 7 طرق في ' + topic, '10 نصائح ذهبية في ' + topic, 'أخطاء شائعة في ' + topic + ' تجنبها', 'دليل شامل: ' + topic + ' للمبتدئين'],
+      question: ['هل ' + topic + ' يستاهل؟', 'ليه الكل بيتكلم عن ' + topic + '؟', 'إيه الفرق بين ' + topic + ' وغيره؟', 'هل جربت ' + topic + ' قبل كده؟', 'ليه ' + topic + ' مهم ليك؟'],
+      how: ['كيف تبدأ في ' + topic + ' من الصفر', 'كيف تحقق نتائج في ' + topic + ' بسرعة', 'كيف تتعلم ' + topic + ' في أسبوع', 'كيف تتجنب الأخطاء في ' + topic, 'كيف تختار الأفضل في ' + topic],
+      number: ['3 أسرار في ' + topic + ' محدش بيقولها', '7 خطوات للنجاح في ' + topic, '5 أخطاء في ' + topic + ' بتكلفك كتير', '10 حقائق مدهشة عن ' + topic, '4 طرق سهلة في ' + topic],
+      surprise: ['لن تصدق ما حدث في ' + topic + '!', 'الحقيقة الصادمة عن ' + topic, 'جربت ' + topic + ' والنتيجة صدمتني!', 'سر ' + topic + ' اللي محدش بيقوله', 'اكتشفت حاجة غريبة في ' + topic]
+    };
+    var titles = sets[style] || sets.list;
+    var box = $('ytTitlesOut'); box.innerHTML = '';
+    titles.forEach(function(t){
+      var card = document.createElement('div');
+      card.className = 'tpl-card';
+      var p = document.createElement('p'); p.textContent = t;
+      var act = document.createElement('div'); act.className = 'actions';
+      var cp = document.createElement('button'); cp.className = 'btn small gold'; cp.textContent = '📋 نسخ';
+      cp.addEventListener('click', function(){ copyText(t, cp); });
+      act.appendChild(cp);
+      card.appendChild(p); card.appendChild(act);
+      box.appendChild(card);
+    });
+  });
+  on('ytDescGen', 'click', function(){
+    var title = ($('ytVidTitle').value || '').trim() || '[عنوان الفيديو]';
+    var link = ($('ytVidLink').value || '').trim();
+    var desc = '🎬 ' + title + '\n\nفي الفيديو ده هتعرف كل حاجة عن الموضوع خطوة بخطوة.\n\n📌 النقاط اللي هنغطيها:\n- مقدمة سريعة عن الموضوع\n- أهم النقاط والأمثلة العملية\n- نصائح من تجربتي الشخصية\n\n' + (link ? '🔗 ' + link + '\n\n' : '') + 'لا تنسى تعمل لايك واشتراك في القناة وتفعل الجرس 🔔\n\n#يوتيوب #تعلم #شرح';
+    showOut('ytDescOut', 'ytDescCopy', desc);
+  });
+  on('ytTagsGen', 'click', function(){
+    var topic = ($('ytTagTopic').value || '').trim() || '[الموضوع]';
+    var tags = [topic, topic + ' شرح', topic + ' للمبتدئين', topic + ' 2026', 'تعلم ' + topic, topic + ' بالعربي', 'شرح ' + topic, topic + ' خطوة بخطوة', 'أفضل ' + topic, topic + ' نصائح'];
+    showOut('ytTagsOut', 'ytTagsCopy', tags.join(', '));
+  });
+
+  /* --- إكس --- */
+  (function(){
+    var inp = $('xThreadText'), out = $('xThreadCount');
+    if(!inp) return;
+    function upd(){
+      var n = inp.value.length;
+      out.textContent = n + ' حرف' + (n > 280 ? ' — سيتم التقسيم إلى ' + Math.ceil(n / 280) + ' تغريدة تقريباً' : ' (تغريدة واحدة)');
+      out.classList.toggle('over', n > 280);
+    }
+    inp.addEventListener('input', upd); upd();
+  })();
+  on('xSplitGen', 'click', function(){
+    var text = ($('xThreadText').value || '').trim();
+    if(!text){ showToast('اكتب النص أولاً'); return; }
+    var parts = splitThread(text, 280);
+    var box = $('xPartsOut'); box.innerHTML = '';
+    parts.forEach(function(part, i){
+      var card = document.createElement('div');
+      card.className = 'tpl-card';
+      var b = document.createElement('b'); b.textContent = 'تغريدة ' + (i + 1) + '/' + parts.length + ' (' + part.length + ' حرف)';
+      var p = document.createElement('p'); p.textContent = part;
+      var act = document.createElement('div'); act.className = 'actions';
+      var cp = document.createElement('button'); cp.className = 'btn small gold'; cp.textContent = '📋 نسخ';
+      cp.addEventListener('click', function(){ copyText(part, cp); });
+      act.appendChild(cp);
+      card.appendChild(b); card.appendChild(p); card.appendChild(act);
+      box.appendChild(card);
+    });
+  });
+  on('xHashGen', 'click', function(){
+    var list = (HASH[$('xField').value] || {}).x || [];
+    showOut('xHashOut', 'xHashCopy', list.join(' '));
+  });
+
+  /* --- لينكدإن --- */
+  bindCounter('liCountText', 'liCountOut', 3000);
+  on('liHashGen', 'click', function(){
+    var list = (HASH[$('liField').value] || {}).li || [];
+    showOut('liHashOut', 'liHashCopy', list.join(' '));
+  });
+
+  /* --- خرايط جوجل --- */
+  on('mapsGen', 'click', function(){
+    var place = ($('mapsPlace').value || '').trim();
+    if(!place){ showToast('اكتب اسم المكان أولاً'); return; }
+    showOut('mapsSearchOut', 'mapsSearchCopy', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place));
+    showOut('mapsDirOut', 'mapsDirCopy', 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(place));
+  });
+  on('mapsReplyGen', 'click', function(){
+    var rating = $('mapsRating').value;
+    var cust = ($('mapsCust').value || '').trim() || 'عميلنا العزيز';
+    var shop = ($('mapsShop').value || '').trim() || 'محلنا';
+    var replies = {
+      '5': 'شكراً جزيلاً يا ' + cust + ' على تقييمك الرائع ⭐⭐⭐⭐⭐\nسعداء جداً بتجربتك في ' + shop + '، ونتمنى نشوفك تاني قريب. رأيك بيشجعنا نكمل بنفس المستوى وأحسن.',
+      '4': 'شكراً يا ' + cust + ' على تقييمك ⭐⭐⭐⭐\nسعداء إن تجربتك في ' + shop + ' كانت كويسة، وبنشتغل دايماً عشان نطور من نفسنا ونوصلك لأفضل تجربة.',
+      '3': 'شكراً يا ' + cust + ' على ملاحظتك 🙏\nبنعتذر لو تجربتك في ' + shop + ' مكانتش على المستوى المتوقع، وملاحظتك وصلتنا وهنشتغل على تحسينها. نتمنى تدينا فرصة تانية.'
+    };
+    showOut('mapsReplyOut', 'mapsReplyCopy', replies[rating] || replies['5']);
+  });
+
+  /* --- إيميل --- */
+  on('emSubjGen', 'click', function(){
+    var purpose = $('emPurpose').value;
+    var product = ($('emProduct').value || '').trim() || '[المنتج]';
+    var disc = ($('emDiscount').value || '').trim() || '[الخصم]';
+    var sets = {
+      offer: ['🔥 خصم ' + disc + ' على ' + product + ' — لفترة محدودة!', 'عرض خاص: ' + product + ' بخصم ' + disc, 'متفوتش: ' + product + ' بخصم ' + disc + ' النهاردة بس', 'عرض اليوم: وفّر ' + disc + ' على ' + product, 'خصم ' + disc + ' على ' + product + ' — اطلب دلوقتي'],
+      'new': ['✨ وصل حديثاً: ' + product, 'جديدنا: ' + product + ' — شوفه قبل الكل', 'اكتشف ' + product + ' الجديد', 'لأول مرة: ' + product + ' متوفر دلوقتي', 'جديد: ' + product + ' — التفاصيل بالداخل'],
+      reminder: ['⏰ تذكير: عرض ' + product + ' هينتهي قريب', 'لسه قدامك فرصة: ' + product + ' بخصم ' + disc, 'تذكير أخير: ' + product + ' قبل ما العرض يخلص', 'متفوتش: باقي وقت قليل على عرض ' + product, 'آخر فرصة: ' + product + ' بخصم ' + disc],
+      welcome: ['أهلاً بيك معانا 🎉', 'مرحباً بيك — ' + product + ' مستنيك', 'سعداء بانضمامك — ابدأ مع ' + product, 'أهلاً بيك في عيلتنا 🌹', 'حسابك جاهز — اكتشف ' + product + ' دلوقتي']
+    };
+    var lines = sets[purpose] || sets.offer;
+    var box = $('emSubjOut'); box.innerHTML = '';
+    lines.forEach(function(t){
+      var card = document.createElement('div');
+      card.className = 'tpl-card';
+      var p = document.createElement('p'); p.textContent = t;
+      var act = document.createElement('div'); act.className = 'actions';
+      var cp = document.createElement('button'); cp.className = 'btn small gold'; cp.textContent = '📋 نسخ';
+      cp.addEventListener('click', function(){ copyText(t, cp); });
+      act.appendChild(cp);
+      card.appendChild(p); card.appendChild(act);
+      box.appendChild(card);
+    });
+  });
+  on('emSigGen', 'click', function(){
+    var name = ($('emSigName').value || '').trim() || '[الاسم]';
+    var title = ($('emSigTitle').value || '').trim();
+    var phone = ($('emSigPhone').value || '').trim();
+    var site = ($('emSigSite').value || '').trim();
+    var sig = '---\n' + name + (title ? '\n' + title : '') + (phone ? '\n📞 ' + phone : '') + (site ? '\n🌐 ' + site : '');
+    showOut('emSigOut', 'emSigCopy', sig);
+  });
+
+  /* --- مكتبة القوالب --- */
+  on('libSearch', 'input', renderLibrary);
+  on('libAddBtn', 'click', function(){
+    var title = ($('libNewTitle').value || '').trim();
+    var text = ($('libNewText').value || '').trim();
+    if(!title || !text){ showToast('اكتب عنوان القالب ونصه'); return; }
+    DATA.customTemplates.push({ id: uid(), title: title, cat: $('libNewCat').value, text: text });
+    store.save(DATA).then(function(){
+      $('libNewTitle').value = ''; $('libNewText').value = '';
+      renderLibrary(); updateDash(); showToast('تم حفظ القالب ✓');
+    });
+  });
+
+  /* --- SEO --- */
+  bindCounter('seoTitle', 'seoTitleCount', 60);
+  bindCounter('seoDesc', 'seoDescCount', 160);
+  on('seoGen', 'click', function(){
+    var title = ($('seoTitle').value || '').trim();
+    var desc = ($('seoDesc').value || '').trim();
+    var keys = ($('seoKeys').value || '').trim();
+    if(!title && !desc){ showToast('اكتب العنوان أو الوصف أولاً'); return; }
+    var out = '';
+    if(title) out += '<title>' + title + '</title>\n';
+    if(desc) out += '<meta name="description" content="' + desc.replace(/"/g, '&quot;') + '">\n';
+    if(keys) out += '<meta name="keywords" content="' + keys.replace(/"/g, '&quot;') + '">';
+    showOut('seoOut', 'seoCopy', out.trim());
+  });
+
+  /* --- مخطط المحتوى --- */
+  on('planAddBtn', 'click', function(){
+    var date = $('planDate').value;
+    var text = ($('planText').value || '').trim();
+    if(!date){ showToast('اختر اليوم أولاً'); return; }
+    if(!text){ showToast('اكتب نص المنشور'); return; }
+    DATA.planner.push({ id: uid(), date: date, platform: $('planPlatform').value, text: text });
+    store.save(DATA).then(function(){
+      $('planText').value = '';
+      renderPlanner(); updateDash(); showToast('تم الحفظ في المخطط ✓');
+    });
+  });
+
+  /* إعادة عرض القوالب عند تغيير الخانات */
+  ['waTName','waTProduct','waTPrice','tgTProduct','tgTPrice','tgTLink','fbTProduct','fbTPrice','fbTLink','fbTName','xTProduct','liTProduct','liTName','emTName','emTProduct','emTDiscount'].forEach(function(id){
+    on(id, 'input', refreshAllTpls);
+  });
+
+  /* التاريخ الافتراضي للمخطط = اليوم */
+  var today = new Date();
+  var iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  var pd = $('planDate'); if(pd) pd.value = iso;
+
+  /* عرض أولي */
+  refreshAllTpls();
+  renderMapsQA();
+  renderApis();
+  store.load().then(function(d){
+    DATA = d;
+    renderLibrary();
+    renderPlanner();
+    updateDash();
+  });
+}
+
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+
+</script>
+</body>
+</html>

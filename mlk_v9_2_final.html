@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ملك التسويق — النسخة الاحترافية v9.2 (أوفلاين حقيقي)</title>
+<style>
+  :root {
+    --bg: #070604;
+    --bg2: #120f08;
+    --card: #1a150b;
+    --card2: #221c0f;
+    --border: rgba(245, 197, 66, 0.25);
+    --gold: #f5c542;
+    --gold-soft: #ffe394;
+    --text: #fff8e7;
+    --muted: #cbbd93;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --bad: #f43f5e;
+    --info: #38bdf8;
+    --radius: 14px;
+    --fs: 15px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: var(--fs); }
+  body {
+    margin: 0;
+    font-family: Tahoma, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: radial-gradient(900px 450px at 80% -10%, #3a2c07, var(--bg) 62%);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 40px;
+  }
+  body.high-contrast {
+    background: #000 !important;
+    color: #ffff00 !important;
+  }
+  body.high-contrast .card, body.high-contrast header, body.high-contrast input, body.high-contrast select, body.high-contrast textarea {
+    background: #000 !important;
+    color: #ffff00 !important;
+    border-color: #ffff00 !important;
+  }
+  a { color: var(--gold); }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 14px; }
+
+  /* Toast */
+  #toast-box {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 999; width: 92%; max-width: 380px; display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+  }
+  .toast {
+    background: #1f1a0d; color: var(--gold-soft); border: 1px solid var(--gold);
+    padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; text-align: center;
+    box-shadow: 0 10px 28px rgba(0,0,0,.6); transition: opacity .25s;
+  }
+  .toast.err { background: #3b0d18; color: #fecdd3; border-color: var(--bad); }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(12, 10, 5, 0.94); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
+    background: linear-gradient(135deg, #f5c542, #b8860b); color: #000;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .brand h1 { margin: 0; font-size: 15px; color: var(--gold); line-height: 1.2; }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: rgba(34,197,94,.14); color: #86efac; border: 1px solid rgba(34,197,94,.35); white-space: nowrap;
+  }
+  .badge.gold { background: rgba(245,197,66,.14); color: var(--gold-soft); border-color: var(--border); }
+  .badge.bad { background: rgba(244,63,94,.14); color: #fda4af; border-color: rgba(244,63,94,.35); }
+
+  /* Utility bar */
+  .util-bar {
+    border-top: 1px solid rgba(245,197,66,.16); padding: 7px 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; overflow-x: auto;
+  }
+  .util-group { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .btn-mini {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    padding: 4px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .btn-mini:hover { border-color: var(--gold); }
+
+  /* Tabs */
+  nav.tabs { display: flex; gap: 7px; overflow-x: auto; padding: 12px 0 4px; }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    background: var(--card); color: var(--muted); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: .15s;
+  }
+  .tab.active { background: var(--gold); color: #000; border-color: var(--gold); }
+
+  /* Cards & Layout */
+  .card {
+    background: linear-gradient(160deg, var(--card2), var(--bg2));
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; margin-bottom: 14px;
+    box-shadow: 0 8px 24px -14px rgba(0,0,0,.85);
+  }
+  .card h2 { margin: 0 0 4px; font-size: 17px; color: var(--gold); }
+  .card h3 { margin: 0 0 8px; font-size: 15px; color: var(--gold-soft); }
+  .sub { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .grid { display: grid; gap: 10px; }
+  .g2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .g4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  @media (max-width: 720px) { .g3, .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 520px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } .hdr-top .badge.hide-sm { display: none; } }
+
+  /* Inputs & Buttons */
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+  input[type=text], input[type=number], input[type=date], select, textarea {
+    width: 100%; background: #0a0804; color: var(--text);
+    border: 1px solid rgba(245,197,66,.35); border-radius: 10px;
+    padding: 9px 11px; font-size: 13px; font-family: inherit; outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--gold); color: #000; border: 1px solid var(--gold);
+    padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 800;
+    cursor: pointer; font-family: inherit; transition: .15s;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn-dark { background: #261e0a; color: var(--gold-soft); border-color: var(--border); }
+  .btn-ok { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .btn-bad { background: #be123c; color: #fff; border-color: #be123c; }
+  .btn-info { background: #0284c7; color: #fff; border-color: #0284c7; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .item-box {
+    background: #0b0905; border: 1px solid rgba(245,197,66,.22); border-radius: 12px; padding: 12px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  }
+  .item-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .item-title { font-size: 13.5px; font-weight: 800; color: var(--gold-soft); }
+  .item-text { font-size: 13px; color: #f2ead3; white-space: pre-wrap; margin: 0; }
+
+  .kpi {
+    background: #0a0804; border: 1px solid rgba(245,197,66,.22); border-radius: 12px; padding: 10px; text-align: center;
+  }
+  .kpi .k { font-size: 12px; color: var(--muted); display: block; margin-bottom: 3px; }
+  .kpi .v { font-size: 18px; font-weight: 900; }
+  .v-ok { color: #4ade80; } .v-bad { color: #fb7185; } .v-gold { color: var(--gold); } .v-info { color: var(--info); }
+
+  .status-bar {
+    padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-align: center; margin-top: 10px;
+  }
+  .st-ok { background: rgba(34,197,94,.14); color: #86efac; border: 1px solid rgba(34,197,94,.35); }
+  .st-warn { background: rgba(245,158,11,.14); color: #fde68a; border: 1px solid rgba(245,158,11,.35); }
+  .st-bad { background: rgba(244,63,94,.14); color: #fda4af; border: 1px solid rgba(244,63,94,.35); }
+  .st-info { background: rgba(56,189,248,.14); color: #bae6fd; border: 1px solid rgba(56,189,248,.35); }
+
+  .out-box {
+    background: #0a0804; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    min-height: 110px; white-space: pre-wrap; font-size: 13px; color: var(--text); outline: none;
+  }
+  .out-box:focus { border-color: var(--gold); }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .pill {
+    background: #0b0905; color: var(--muted); border: 1px solid var(--border);
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .pill.active { background: var(--gold); color: #000; border-color: var(--gold); }
+
+  .task-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: #0f0c06; border: 1px solid rgba(245,197,66,.2); border-radius: 10px; padding: 8px 10px; font-size: 13px;
+  }
+  .done { text-decoration: line-through; color: #8a7d5c; }
+  .hidden { display: none !important; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 16px 0 6px; }
+  .hr { height: 1px; background: rgba(245,197,66,.18); margin: 12px 0; }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,.78); z-index: 200;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal { max-width: 520px; width: 100%; max-height: 88vh; overflow-y: auto; }
+  
+  /* Chart Canvas */
+  canvas { max-width: 100%; height: auto; }
+  
+  /* Print styles for invoices/contracts */
+  @media print {
+    header, footer, nav.tabs, .util-bar, .btn, .btn-mini, .pill-row, .hr, .btn-row { display: none !important; }
+    .card { box-shadow: none; border: 1px solid #ccc; background: white; color: black; }
+    body { background: white; }
+    .out-box { border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toast-box"></div>
+
+<!-- Header -->
+<header>
+  <div class="wrap">
+    <div class="hdr-top">
+      <div class="brand">
+        <div class="logo">👑</div>
+        <div>
+          <h1>ملك التسويق — النسخة الاحترافية</h1>
+          <p>إصدار v9.2 • أوفلاين حقيقي (بدون روابط خارجية)</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button class="btn-mini" onclick="openSafetyModal()">🛡️ أمانك</button>
+        <span id="hdr-badge" class="badge gold hide-sm">0 رد مخصص</span>
+      </div>
+    </div>
+    <div class="util-bar">
+      <div class="util-group">
+        <button class="btn-mini" onclick="setFont(17)">A+</button>
+        <button class="btn-mini" onclick="setFont(15)">A</button>
+        <button class="btn-mini" onclick="toggleContrast()">تباين عالي</button>
+        <button class="btn-mini" onclick="speakSummary()">🔊 قراءة النتيجة</button>
+      </div>
+      <div style="min-width:165px;flex:1;max-width:260px;">
+        <input type="text" id="global-search" oninput="globalSearch(this.value)" placeholder="بحث شامل (ردود + منصات + وكالة)..." style="padding:5px 10px;font-size:12px;">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation Tabs -->
+<div class="wrap">
+  <nav class="tabs" id="main-tabs">
+    <button class="tab active" onclick="showTab('home')" id="tb-home">⚡ بداية سريعة</button>
+    <button class="tab" onclick="showTab('replies')" id="tb-replies">💬 الردود المصرية (24+)</button>
+    <button class="tab" onclick="showTab('ai')" id="tb-ai">✨ الحملات والنيتشات</button>
+    <button class="tab" onclick="showTab('calc')" id="tb-calc">📊 حاسبات الأرباح</button>
+    <button class="tab" onclick="showTab('crm')" id="tb-crm">🎯 خطة اليوم و CRM</button>
+    <button class="tab" onclick="showTab('platforms')" id="tb-platforms">🌐 المنصات التفاعلية</button>
+    <button class="tab" onclick="showTab('brand')" id="tb-brand">🏷️ بصمة البراند والنسخ</button>
+    <button class="tab" onclick="showTab('dashboard')" id="tb-dashboard">📈 لوحة التحكم</button>
+    <button class="tab" onclick="showTab('agency')" id="tb-agency">🏢 الوكالة الإعلانية</button>
+  </nav>
+</div>
+
+<main class="wrap" style="margin-top:8px;">
+
+  <!-- 1. HOME / QUICK START -->
+  <section id="sec-home">
+    <div class="card">
+      <h2>أهلاً بيك في ملك التسويق — النسخة الاحترافية 👑</h2>
+      <p class="sub">نجهز لك الرد والبوست والحساب، وأنت تراجع وتنشر بنفسك عشان حسابك يفضل في إيدك. صفر كوكيز، صفر سحب بيانات، صفر نشر تلقائي.</p>
+      <div class="grid g3">
+        <div class="item-box">
+          <div class="item-title">💬 رد مصري جاهز ببصمة براندك</div>
+          <p class="item-text">24 رد جاهز للأسعار، الشحن، المترددين، والأزمات مع ملء الاسم والسعر والواتساب تلقائياً.</p>
+          <button class="btn" onclick="showTab('replies')">افتح الردود</button>
+        </div>
+        <div class="item-box">
+          <div class="item-title">✨ بوست وريلز واستهداف للنيتش</div>
+          <p class="item-text">قوالب مختلفة لكل نيتش (جمال، ملابس، أكل، عقارات، إلكترونيات، أطفال، خدمات) + مراجعة قبل النشر.</p>
+          <button class="btn" onclick="showTab('ai')">صانع الحملات</button>
+        </div>
+        <div class="item-box">
+          <div class="item-title">📊 احسب ربحك الصافي بدقة</div>
+          <p class="item-text">شاملة نسبة التأكيد، المرتجعات، الشحن الراجع، نقطة التعادل، وعمولة الأفيلييت.</p>
+          <button class="btn" onclick="showTab('calc')">افتح الحاسبات</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>إيه اللي بنعمله وإيه اللي ما بنعملوش؟</h3>
+      <div class="grid g2">
+        <div class="item-box" style="border-color:rgba(34,197,94,.4);">
+          <div class="item-title" style="color:#86efac;">✅ بنعمله</div>
+          <p class="item-text">• ردود مصرية مخصصة ببصمة براندك<br>• بوستات وسكريبتات ريلز حسب النيتش<br>• حاسبات ROAS / CPA ومرتجعات وعمولة<br>• متابعة عملاء ومهام يومية أوفلاين<br>• لوحة تحكم وتحليلات مبيعات<br>• تصدير/استيراد بيانات ذكي (Merge)<br>• وكالة إعلانية: عقود، فواتير، تقارير</p>
+        </div>
+        <div class="item-box" style="border-color:rgba(244,63,94,.4);">
+          <div class="item-title" style="color:#fda4af;">🚫 ما بنعملوش أبداً</div>
+          <p class="item-text">• صفر كوكيز أو تسجيل دخول لحساباتك<br>• صفر سحب أرقام أو بيانات مخفية<br>• صفر نشر تلقائي أو سبام<br>• صفر إرسال بياناتك لأي سيرفر خارجي<br>• لا نقرأ الميكروفون أو الكاميرا<br>• لا نتتبع سلوكك</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. REPLIES -->
+  <section id="sec-replies" class="hidden">
+    <div class="card">
+      <h2>💬 ملك برو — بنك الردود المصرية (24+ رد جاهز ومخصص)</h2>
+      <p class="sub">يتم تلقائياً استبدال اسم صفحتك، رقم واتساب، وعرض الشحن من تبويب "بصمة البراند". اضغط نسخ وابعث فوراً!</p>
+      <div class="pill-row" id="reply-cats"></div>
+      <div style="margin-bottom:10px;">
+        <input type="text" id="reply-search" oninput="renderReplies()" placeholder="ابحث جوه الردود (سعر، شحن، مرتجع، تأخير، غاضب، منافس)...">
+      </div>
+      <div class="grid g2" id="replies-grid"></div>
+    </div>
+
+    <div class="card">
+      <h3>➕ إضافة / تعديل رد مصري مخصص</h3>
+      <div class="grid g3">
+        <div>
+          <label>عنوان الرد</label>
+          <input type="text" id="nr-title" placeholder="مثال: رد مقاسات الشتوي">
+        </div>
+        <div>
+          <label>القسم</label>
+          <select id="nr-cat">
+            <option value="أسعار">أسعار</option>
+            <option value="شحن">شحن وتوصيل</option>
+            <option value="اعتراضات">اعتراضات ومتردد</option>
+            <option value="أزمات">أزمات وما بعد البيع</option>
+            <option value="تأكيد">تأكيد وإغلاق</option>
+          </select>
+        </div>
+        <div>
+          <label>متغيرات سريعة (تُستبدل تلقائياً)</label>
+          <div style="font-size:12px;color:var(--muted);padding-top:8px;">[البراند] [الواتساب] [السعر] [الشحن] [المنتج] [الخصم] [الاسم]</div>
+        </div>
+      </div>
+      <div style="margin-top:8px;">
+        <label>نص الرد بالعامية المصرية</label>
+        <textarea id="nr-text" rows="3" placeholder="اكتب نص الرد هنا..."></textarea>
+      </div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn" onclick="saveCustomReply()" id="btn-save-reply">حفظ الرد على جهازي</button>
+        <button class="btn btn-dark hidden" onclick="cancelEditReply()" id="btn-cancel-edit">إلغاء التعديل</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. AI CAMPAIGNS -->
+  <section id="sec-ai" class="hidden">
+    <div class="card">
+      <h2>✨ صانع الحملات بالنيتش والاستهدافات والمراجعة</h2>
+      <p class="sub">اختار النيتش، اكتب منتجك وسعرك وميزته، وهيطلعلك محتوى مخصص مش قالب واحد للكل.</p>
+      <div class="grid g3">
+        <div>
+          <label>النيتش / المجال</label>
+          <select id="ai-niche">
+            <option value="عام">عام / منتجات متنوعة</option>
+            <option value="ملابس">موضة وملابس</option>
+            <option value="جمال">جمال وعناية بالبشرة</option>
+            <option value="أكل">أكل بيتي ومطاعم</option>
+            <option value="عقارات">عقارات وشقق</option>
+            <option value="إلكترونيات">موبايلات وإلكترونيات</option>
+            <option value="أطفال">منتجات أطفال وبيبي</option>
+            <option value="عطور">عطور وبرفانات</option>
+            <option value="أجهزة">أجهزة منزلية ومطبخ</option>
+            <option value="خدمات">خدمات (تصميم / كورسات / خمسات)</option>
+          </select>
+        </div>
+        <div>
+          <label>اسم المنتج أو الخدمة</label>
+          <input type="text" id="ai-product" placeholder="مثال: كوتشي طبي مستورد">
+        </div>
+        <div>
+          <label>السعر (اختياري)</label>
+          <input type="text" id="ai-price" placeholder="مثال: 450 جنيه">
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:8px;">
+        <div>
+          <label>أهم ميزة بتحل مشكلة العميل</label>
+          <input type="text" id="ai-feature" placeholder="مثال: نعل مريح للمشي الطويل وخامة جلد طبيعي">
+        </div>
+        <div>
+          <label>المدينة / نطاق التوصيل (للاستهداف)</label>
+          <input type="text" id="ai-city" placeholder="مثال: القاهرة والجيزة أو جميع المحافظات">
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button class="btn" onclick="genContent('post')">🔥 بوست بيع مخصص</button>
+        <button class="btn btn-ok" onclick="genContent('wa')">💬 رسالة واتساب</button>
+        <button class="btn btn-info" onclick="genContent('reels')">🎬 سكريبت ريلز (30 ثانية)</button>
+        <button class="btn btn-dark" onclick="genContent('hooks')">⚡ 5 عناوين هوك</button>
+        <button class="btn btn-dark" onclick="genContent('tags')"># هاشتاجات النيتش</button>
+        <button class="btn btn-bad" onclick="genContent('target')">🎯 استهدافات واهتمامات</button>
+      </div>
+      <div class="hr"></div>
+      <div class="item-head" style="margin-bottom:6px;">
+        <label style="margin:0;">النتيجة (قابلة للتعديل المباشر قبل النسخ):</label>
+        <div class="btn-row">
+          <button class="btn-mini" onclick="checkPrePost()">✅ مراجعة قبل النشر</button>
+          <button class="btn-mini" onclick="copyEl('ai-out')">📋 نسخ</button>
+          <button class="btn-mini" onclick="document.getElementById('ai-out').innerText=''">مسح</button>
+        </div>
+      </div>
+      <div id="ai-out" class="out-box" contenteditable="true">اكتب بيانات منتجك واضغط على أي زر بالأعلى...</div>
+      <div id="prepost-box" class="status-bar st-info hidden"></div>
+    </div>
+  </section>
+
+  <!-- 4. CALCULATORS -->
+  <section id="sec-calc" class="hidden">
+    <div class="card">
+      <h2>📊 حاسبة ROAS / CPA الصافية (مع التأكيد والمرتجعات)</h2>
+      <p class="sub"><strong>CPA</strong> = تكلفة الطلب الواحد من الإعلان • <strong>ROAS</strong> = العائد على كل جنيه إعلان.</p>
+      <div class="grid g3">
+        <div><label>ميزانية الإعلان (ج)</label><input type="number" id="r-spend" value="1000" oninput="calcROAS()"></div>
+        <div><label>سعر بيع القطعة (ج)</label><input type="number" id="r-price" value="350" oninput="calcROAS()"></div>
+        <div><label>تكلفة القطعة + شحن (ج)</label><input type="number" id="r-cost" value="180" oninput="calcROAS()"></div>
+        <div><label>عدد الطلبات الكلي (Orders)</label><input type="number" id="r-orders" value="15" oninput="calcROAS()"></div>
+        <div><label>نسبة التأكيد والقبول (%)</label><input type="number" id="r-confirm" value="80" oninput="calcROAS()"></div>
+        <div><label>تكلفة شحن راجع للطلب المرتجع (ج)</label><input type="number" id="r-retcost" value="40" oninput="calcROAS()"></div>
+      </div>
+      <div class="grid g4" style="margin-top:12px;">
+        <div class="kpi"><span class="k">طلبات فعلية (مؤكدة)</span><span class="v v-info" id="o-delivered">12</span></div>
+        <div class="kpi"><span class="k">تكلفة الطلب المؤكد (CPA)</span><span class="v v-gold" id="o-cpa">83.3 ج</span></div>
+        <div class="kpi"><span class="k">العائد (ROAS)</span><span class="v v-gold" id="o-roas">4.20x</span></div>
+        <div class="kpi"><span class="k">صافي الربح النهائي</span><span class="v v-ok" id="o-net">920 ج</span></div>
+      </div>
+      <div class="grid g2" style="margin-top:8px;">
+        <div class="kpi"><span class="k">إجمالي المبيعات المحققة</span><span class="v" id="o-rev">4,200 ج</span></div>
+        <div class="kpi"><span class="k">نقطة التعادل (أوردرات تغطي الإعلان)</span><span class="v v-info" id="o-be">6 طلبات</span></div>
+      </div>
+      <div id="o-status" class="status-bar st-ok"></div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn btn-dark" onclick="copyRoasReport()">📋 نسخ تقرير الحملة</button>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>💰 حاسبة صافي ربح القطعة وهامشها (%)</h3>
+        <div class="grid g3">
+          <div><label>سعر البيع (ج)</label><input type="number" id="u-price" value="400" oninput="calcUnit()"></div>
+          <div><label>التكلفة (ج)</label><input type="number" id="u-cost" value="220" oninput="calcUnit()"></div>
+          <div><label>شحن/تغليف/عمولة</label><input type="number" id="u-extra" value="45" oninput="calcUnit()"></div>
+        </div>
+        <div class="grid g2" style="margin-top:10px;">
+          <div class="kpi"><span class="k">صافي ربح القطعة</span><span class="v v-ok" id="u-net">135 ج</span></div>
+          <div class="kpi"><span class="k">هامش الربح (%)</span><span class="v v-gold" id="u-margin">33.8%</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🤝 حاسبة عمولة التسويق بالعمولة (أفيلييت)</h3>
+        <div class="grid g3">
+          <div><label>سعر المنتج (ج)</label><input type="number" id="a-price" value="500" oninput="calcAff()"></div>
+          <div><label>نسبة العمولة (%)</label><input type="number" id="a-rate" value="15" oninput="calcAff()"></div>
+          <div><label>عدد المبيعات</label><input type="number" id="a-sales" value="10" oninput="calcAff()"></div>
+        </div>
+        <div class="grid g2" style="margin-top:10px;">
+          <div class="kpi"><span class="k">عمولتك في القطعة</span><span class="v v-info" id="a-one">75 ج</span></div>
+          <div class="kpi"><span class="k">إجمالي دخلك المتوقع</span><span class="v v-ok" id="a-total">750 ج</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. DAILY PLAN & CRM -->
+  <section id="sec-crm" class="hidden">
+    <div class="grid g2">
+      <div class="card">
+        <div class="item-head">
+          <h2>🎯 مهام اليوم</h2>
+          <span class="badge gold" id="tasks-badge">0 متبقية</span>
+        </div>
+        <div class="btn-row" style="margin:8px 0;">
+          <input type="text" id="new-task" placeholder="اكتب مهمة جديدة..." style="flex:1;min-width:160px;">
+          <button class="btn" onclick="addTask()">إضافة</button>
+          <button class="btn btn-dark" onclick="loadStarterTasks()" title="قالب يوم المسوق">قالب جاهز</button>
+        </div>
+        <div id="tasks-list" class="grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="item-head">
+          <h2>👥 متابعة العملاء (CRM)</h2>
+          <span class="badge" id="crm-badge">0 عميل</span>
+        </div>
+        <div class="grid g2" style="margin-top:8px;">
+          <div><label>اسم العميل</label><input type="text" id="c-name" placeholder="أحمد محمد"></div>
+          <div><label>رقم الواتساب (اختياري)</label><input type="text" id="c-phone" placeholder="01012345678"></div>
+          <div><label>مهتم بـ / ملاحظة</label><input type="text" id="c-note" placeholder="كوتشي مقاس 42"></div>
+          <div>
+            <label>الحالة</label>
+            <select id="c-status">
+              <option value="مهتم">🟡 مهتم</option>
+              <option value="متابعة">🔵 متابعة</option>
+              <option value="تم البيع">🟢 تم البيع</option>
+              <option value="تم الشحن">🚚 تم الشحن</option>
+              <option value="مرتجع">🔴 مرتجع</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn btn-ok" onclick="addClient()">+ إضافة عميل</button>
+          <button class="btn btn-dark" onclick="exportCrmCSV()">تصدير CSV</button>
+          <button class="btn btn-dark" onclick="copyDailyReport()">📋 تقرير اليوم</button>
+        </div>
+        <div class="hr"></div>
+        <div style="margin-bottom:8px;">
+          <select id="crm-filter" onchange="renderCrm()">
+            <option value="الكل">عرض جميع الحالات</option>
+            <option value="مهتم">🟡 مهتم فقط</option>
+            <option value="متابعة">🔵 متابعة فقط</option>
+            <option value="تم البيع">🟢 تم البيع فقط</option>
+            <option value="تم الشحن">🚚 تم الشحن فقط</option>
+            <option value="مرتجع">🔴 مرتجع فقط</option>
+          </select>
+        </div>
+        <div id="crm-list" class="grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. INTERACTIVE SAFE PLATFORMS -->
+  <section id="sec-platforms" class="hidden">
+    <div class="card">
+      <h2>🌐 منصات وأدوات آمنة تفاعلية (White-Hat)</h2>
+      <p class="sub">كل كرت هنا فيه قالب أو خطوة عملية قابلة للنسخ الفوري أو الإضافة لمهام اليوم — مش مجرد وصف نظري.</p>
+      <div class="pill-row" id="plat-pills"></div>
+      <div class="grid g2" id="plat-grid"></div>
+    </div>
+  </section>
+
+  <!-- 7. BRAND PROFILE & BACKUP / PRIVACY -->
+  <section id="sec-brand" class="hidden">
+    <div class="card">
+      <h2>🏷️ بصمة البراند (تُملأ تلقائياً في كل الردود)</h2>
+      <p class="sub">احفظ بيانات صفحتك مرة واحدة وهتتطبق تلقائياً على [البراند] و[الواتساب] و[الشحن] و[السعر] و[المنتج] و[الخصم] في كل بنك الردود.</p>
+      <div class="grid g2">
+        <div><label>اسم الصفحة / البراند</label><input type="text" id="b-name" placeholder="مثال: متجر النخبة"></div>
+        <div><label>رقم الواتساب</label><input type="text" id="b-wa" placeholder="مثال: 01012345678"></div>
+        <div><label>سياسة الشحن والمدة</label><input type="text" id="b-ship" placeholder="مثال: 50 جنيه خلال 48-72 ساعة"></div>
+        <div><label>السعر الافتراضي للمنتج الرئيسي</label><input type="text" id="b-price" placeholder="مثال: 350 جنيه"></div>
+      </div>
+      <button class="btn" style="margin-top:12px;" onclick="saveBrand()">💾 حفظ بصمة البراند</button>
+    </div>
+
+    <div class="card">
+      <h3>📦 النسخ الاحتياطي والخصوصية</h3>
+      <p class="sub">كل بياناتك محفوظة محلياً في متصفحك (localStorage). ننصحك بتحميل نسخة JSON أسبوعياً عشان متضيعش لو مسحت بيانات المتصفح.</p>
+      <div class="btn-row">
+        <button class="btn btn-dark" onclick="exportBackup()">⬇️ تصدير نسخة JSON كاملة</button>
+        <label class="btn btn-ok" style="cursor:pointer;">
+          ⬆️ استيراد نسخة JSON
+          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)">
+        </label>
+        <button class="btn btn-bad" onclick="wipeAllData()">🗑️ مسح جميع بياناتي من الجهاز</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. DASHBOARD -->
+  <section id="sec-dashboard" class="hidden">
+    <div class="card">
+      <h2>📈 لوحة تحكم الأداء</h2>
+      <p class="sub">مؤشرات سريعة مبنية على بياناتك المحلية (CRM + مهام).</p>
+      <div class="grid g4">
+        <div class="kpi"><span class="k">إجمالي العملاء</span><span class="v v-info" id="d-total-clients">0</span></div>
+        <div class="kpi"><span class="k">عمليات بيع ناجحة</span><span class="v v-ok" id="d-sales">0</span></div>
+        <div class="kpi"><span class="k">معدل التحويل (%)</span><span class="v v-gold" id="d-conv">0%</span></div>
+        <div class="kpi"><span class="k">مهام اليوم المتبقية</span><span class="v v-warn" id="d-tasks">0</span></div>
+      </div>
+      <div class="grid g2" style="margin-top:12px;">
+        <div class="item-box">
+          <div class="item-title">📊 مخطط المبيعات حسب الحالة</div>
+          <canvas id="salesChart" height="120" style="width:100%;"></canvas>
+        </div>
+        <div class="item-box">
+          <div class="item-title">📅 أداء الأيام الـ 7 الأخيرة</div>
+          <canvas id="weeklyChart" height="120" style="width:100%;"></canvas>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn btn-dark" onclick="renderDashboard()">🔄 تحديث اللوحة</button>
+        <button class="btn" onclick="exportDashboard()">📥 تصدير تقرير الأداء (JSON)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. AGENCY - الوكالة الإعلانية -->
+  <section id="sec-agency" class="hidden">
+    <div class="card">
+      <h2>🏢 الوكالة الإعلانية — عقود، فواتير، تقارير (للتراخيص الرسمية)</h2>
+      <p class="sub">لأنك مرخص من الحكومة، هذا القسم يتيح لك إدارة عملائك بعقود وفواتير وتقارير رسمية. كل البيانات محلية وآمنة.</p>
+      
+      <!-- Agency Settings -->
+      <div class="card" style="margin-top:12px;">
+        <h3>⚙️ إعدادات الوكالة (تظهر في العقود والفواتير)</h3>
+        <div class="grid g3">
+          <div><label>اسم الوكالة / الترخيص</label><input type="text" id="ag-name" placeholder="مثال: وكالة النخبة للدعاية والإعلان"></div>
+          <div><label>رقم الترخيص</label><input type="text" id="ag-license" placeholder="مثال: ترخيص رقم 12345/2024"></div>
+          <div><label>العنوان</label><input type="text" id="ag-address" placeholder="القاهرة، مصر"></div>
+          <div><label>رقم الهاتف / واتساب</label><input type="text" id="ag-phone" placeholder="01012345678"></div>
+          <div><label>البريد الإلكتروني</label><input type="text" id="ag-email" placeholder="agency@example.com"></div>
+          <div><label>السجل الضريبي (اختياري)</label><input type="text" id="ag-tax" placeholder="رقم التسجيل الضريبي"></div>
+        </div>
+        <button class="btn" style="margin-top:10px;" onclick="saveAgency()">💾 حفظ إعدادات الوكالة</button>
+      </div>
+
+      <!-- Contract Template -->
+      <div class="card" style="margin-top:12px;">
+        <h3>📄 نموذج عقد خدمة إعلانية</h3>
+        <div class="grid g2">
+          <div><label>اسم العميل</label><input type="text" id="ct-client" placeholder="اسم العميل أو الشركة"></div>
+          <div><label>عنوان العميل</label><input type="text" id="ct-client-addr" placeholder="عنوان العميل"></div>
+          <div><label>نوع الخدمة</label>
+            <select id="ct-service">
+              <option value="إدارة صفحات سوشيال ميديا">إدارة صفحات سوشيال ميديا</option>
+              <option value="تصميم محتوى إعلاني">تصميم محتوى إعلاني</option>
+              <option value="إعلانات ممولة (Google/Facebook)">إعلانات ممولة (Google/Facebook)</option>
+              <option value="حملة متكاملة (محتوى + إعلانات + CRM)">حملة متكاملة</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+          <div><label>مدة العقد (أيام)</label><input type="number" id="ct-duration" value="30" min="1"></div>
+          <div><label>قيمة العقد (جنيه)</label><input type="number" id="ct-value" value="2000" min="0"></div>
+          <div><label>طريقة الدفع</label>
+            <select id="ct-payment">
+              <option value="50% مقدماً، 50% عند التسليم">50% مقدماً، 50% عند التسليم</option>
+              <option value="دفعة واحدة مقدماً">دفعة واحدة مقدماً</option>
+              <option value="أقساط شهرية">أقساط شهرية</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+        </div>
+        <div class="hr"></div>
+        <label>بنود العقد (قابلة للتعديل):</label>
+        <textarea id="ct-terms" rows="6" style="width:100%;font-family:inherit;">
+1. يلتزم الطرف الأول (الوكالة) بتقديم الخدمات المتفق عليها وفق أعلى معايير الجودة.
+2. يلتزم الطرف الثاني (العميل) بتوفير المواد والمعلومات اللازمة في الوقت المناسب.
+3. يتم الدفع وفق الجدول المحدد أعلاه، وأي تأخير يخضع لغرامة 1% يومياً.
+4. يحق لأي طرف فسخ العقد بإخطار كتابي قبل 7 أيام مع تسوية المستحقات.
+5. جميع الأعمال المنفذة ملك للعميل بعد السداد الكامل.
+6. السرية: يلتزم الطرفان بعدم إفشاء أسرار العمل.
+7. القانون الحاكم: قانون جمهورية مصر العربية، ومحاكم القاهرة مختصة.
+        </textarea>
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn" onclick="generateContract()">📋 توليد العقد للنسخ/الطباعة</button>
+          <button class="btn btn-dark" onclick="saveContract()">💾 حفظ العقد في السجلات</button>
+          <button class="btn btn-info" onclick="printContract()">🖨️ طباعة العقد</button>
+        </div>
+        <div id="contract-output" class="out-box" style="margin-top:10px;min-height:200px;direction:rtl;"></div>
+      </div>
+
+      <!-- Invoice Generator -->
+      <div class="card" style="margin-top:12px;">
+        <h3>🧾 مولد الفواتير الرسمي</h3>
+        <div class="grid g3">
+          <div><label>اسم العميل</label><input type="text" id="inv-client" placeholder="اسم العميل"></div>
+          <div><label>رقم الفاتورة</label><input type="text" id="inv-number" placeholder="INV-2024-001"></div>
+          <div><label>تاريخ الفاتورة</label><input type="date" id="inv-date"></div>
+        </div>
+        <div class="grid g3" style="margin-top:8px;">
+          <div><label>الوصف</label><input type="text" id="inv-desc" placeholder="خدمة إدارة صفحة فيسبوك - شهر واحد"></div>
+          <div><label>الكمية</label><input type="number" id="inv-qty" value="1" min="1"></div>
+          <div><label>سعر الوحدة (ج)</label><input type="number" id="inv-price" value="2000" min="0"></div>
+        </div>
+        <div class="grid g2" style="margin-top:8px;">
+          <div><label>الضريبة (%)</label><input type="number" id="inv-tax" value="14" min="0" step="0.5"></div>
+          <div><label>خصم (ج) - اختياري</label><input type="number" id="inv-disc" value="0" min="0"></div>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn" onclick="generateInvoice()">📋 توليد الفاتورة للنسخ/الطباعة</button>
+          <button class="btn btn-dark" onclick="saveInvoice()">💾 حفظ الفاتورة في السجلات</button>
+          <button class="btn btn-info" onclick="printInvoice()">🖨️ طباعة الفاتورة</button>
+        </div>
+        <div class="grid g2" style="margin-top:10px;">
+          <div class="kpi"><span class="k">المجموع الفرعي</span><span class="v v-gold" id="inv-subtotal">0 ج</span></div>
+          <div class="kpi"><span class="k">الإجمالي بعد الضريبة</span><span class="v v-ok" id="inv-total">0 ج</span></div>
+        </div>
+        <div id="invoice-output" class="out-box" style="margin-top:10px;min-height:200px;direction:rtl;"></div>
+      </div>
+
+      <!-- Monthly Performance Report -->
+      <div class="card" style="margin-top:12px;">
+        <h3>📊 تقرير الأداء الشهري للعميل</h3>
+        <div class="grid g2">
+          <div><label>اختر العميل</label>
+            <select id="rpt-client">
+              <option value="">-- اختر من عملاء CRM --</option>
+            </select>
+          </div>
+          <div><label>الشهر</label>
+            <input type="month" id="rpt-month">
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn" onclick="generateReport()">📋 توليد التقرير</button>
+          <button class="btn btn-dark" onclick="saveReport()">💾 حفظ التقرير</button>
+          <button class="btn btn-info" onclick="printReport()">🖨️ طباعة التقرير</button>
+        </div>
+        <div id="report-output" class="out-box" style="margin-top:10px;min-height:200px;direction:rtl;"></div>
+      </div>
+
+      <!-- Active Clients List -->
+      <div class="card" style="margin-top:12px;">
+        <h3>📋 العملاء النشطون في الوكالة</h3>
+        <div style="margin-bottom:8px;">
+          <input type="text" id="ag-client-search" placeholder="ابحث بالاسم أو الحالة..." oninput="renderAgencyClients()" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:#0a0804;color:var(--text);">
+        </div>
+        <div id="agency-clients-list" class="grid"></div>
+      </div>
+
+      <!-- Quotation -->
+      <div class="card" style="margin-top:12px;">
+        <h3>💰 نموذج عرض أسعار (Quotation)</h3>
+        <div class="grid g2">
+          <div><label>اسم العميل</label><input type="text" id="qt-client" placeholder="اسم العميل"></div>
+          <div><label>رقم العرض</label><input type="text" id="qt-number" placeholder="QT-2024-001"></div>
+        </div>
+        <div class="grid g3" style="margin-top:8px;">
+          <div><label>الخدمة</label><input type="text" id="qt-service" placeholder="إدارة انستغرام + إعلانات"></div>
+          <div><label>المدة</label><input type="text" id="qt-duration" placeholder="3 شهور"></div>
+          <div><label>السعر (ج)</label><input type="number" id="qt-price" value="5000" min="0"></div>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn" onclick="generateQuotation()">📋 توليد عرض الأسعار</button>
+          <button class="btn btn-dark" onclick="saveQuotation()">💾 حفظ العرض</button>
+          <button class="btn btn-info" onclick="printQuotation()">🖨️ طباعة العرض</button>
+        </div>
+        <div id="quotation-output" class="out-box" style="margin-top:10px;min-height:150px;direction:rtl;"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Safety & Privacy Modal -->
+<div id="safety-modal" class="modal-bg hidden" onclick="if(event.target===this)closeSafetyModal()">
+  <div class="card modal">
+    <h2>🛡️ أمانك وخصوصيتك أولاً</h2>
+    <p class="sub">بصراحة ووضوح كامل:</p>
+    <p class="item-text">• هذا الملف يعمل <strong>أوفلاين بالكامل</strong> بدون أي روابط خارجية (لا Tailwind CDN ولا Google Fonts ولا Font Awesome).
+• <strong>صفر كوكيز، صفر تسجيل دخول، صفر سحب بيانات، صفر نشر تلقائي.</strong>
+• بياناتك (الردود، المهام، العملاء، بصمة البراند، الوكالة) محفوظة على جهازك فقط في localStorage ولا تُرسل لأي سيرفر.
+• إذا كنت تستخدم جهازاً مشتركاً، يمكنك مسح كل بياناتك بضغطة زر من تبويب "بصمة البراند والنسخ".</p>
+    <button class="btn" style="margin-top:12px;width:100%;" onclick="closeSafetyModal()">تمام، فهمت</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    ملك التسويق — النسخة الاحترافية v9.2 • أوفلاين حقيقي 100% بدون أي روابط خارجية • بياناتك على جهازك فقط
+  </div>
+</footer>
+
+<script>
+/* ====== DATA ====== */
+const defaultReplies = [
+  // أسعار
+  { cat: 'أسعار', title: 'الرد على السعر', text: 'أهلاً بحضرتك يا فندم 🌹 سعر المنتج في [البراند] هو [السعر]، شامل معاينة قبل الاستلام وشحن [الشحن]. تحب أحجز لحضرتك قطعة؟' },
+  { cat: 'أسعار', title: 'تفاصيل السعر والعرض', text: 'السعر الحالي [السعر] وفي خصم لو أخدت قطعتين أو أكتر. تقدر تطلب مباشرة على واتساب: [الواتساب].' },
+  { cat: 'أسعار', title: 'عميل بيطلب خصم كبير', text: 'والله يا فندم إحنا عاملين أقل سعر ممكن قصاد الخامة والضمان والمعاينة قبل الاستلام في [البراند]، لكن نقدر نوفر لحضرتك عرض خاص على القطعتين 😊' },
+  { cat: 'أسعار', title: 'مقارنة بمنافس أرخص', text: 'حقك طبعاً تقارن يا فندم! الفرق عندنا في [البراند] إن الخامة مطابقة للصورة + معاينة كاملة قبل ما تدفع + ضمان استبدال حقيقي. وجودك معانا يشرفنا.' },
+  // شحن
+  { cat: 'شحن', title: 'تكلفة وموعد الشحن', text: 'الشحن عندنا: [الشحن] 🚚 والمندوب بيكلم حضرتك قبل ما يوصل بساعة عشان تستلم في الوقت المناسب.' },
+  { cat: 'شحن', title: 'الشحن للمحافظات', text: 'بنوصل لجميع محافظات مصر يا فندم! تفاصيل الشحن: [الشحن] مع ميزة المعاينة قبل الدفع.' },
+  { cat: 'شحن', title: 'الدفع عند الاستلام', text: 'متقلقش خالص، الدفع عند الاستلام بعد ما تعاين المنتج وتتأكد منه بنفسك. تقدر تأكد طلبك على: [الواتساب].' },
+  { cat: 'شحن', title: 'هل في شحن مجاني؟', text: 'تقدر تعرف تفاصيل عروض الشحن المجاني المتاحة اليوم على واتساب: [الواتساب] لأنها بتتغير حسب عدد القطع والمحافظة.' },
+  // اعتراضات
+  { cat: 'اعتراضات', title: 'عميل متردد', text: 'حقك طبعاً تطمن يا فندم 😊 قولّي بس واقف عند نقطة إيه (السعر، المقاس، ولا الشحن) وأنا أساعدك؟' },
+  { cat: 'اعتراضات', title: 'هل المنتج زي الصورة؟', text: 'أكيد يا فندم، الصور حقيقية على الطبيعة، وكمان ليك حق المعاينة الكاملة قبل الاستلام في [البراند].' },
+  { cat: 'اعتراضات', title: 'سياسة الاستبدال', text: 'بنضمنلك الاستبدال خلال 14 يوم لو المنتج فيه أي عيب صناعة أو المقاس غير مناسب بشرط يكون بحالته الأصلية وتغليفه.' },
+  { cat: 'اعتراضات', title: 'هفكر وأرجعلك', text: 'على راحتك تماماً يا فندم 🌹 ولأي استفسار أو حجز في أي وقت، رقمنا على واتساب: [الواتساب].' },
+  { cat: 'اعتراضات', title: 'متابعة متردد بعد أسبوع', text: 'أهلاً بحضرتك يا فندم، حبيت أطمن لو لسه محتاج المنتج اللي سألت عليه في [البراند] أو عندك أي سؤال أقدر أساعدك فيه؟' },
+  // تأكيد
+  { cat: 'تأكيد', title: 'طلب بيانات الحجز', text: 'عشان نأكد أوردر حضرتك في [البراند] ابعتلنا:\n1- الاسم ثلاثي\n2- العنوان بالتفصيل\n3- رقم الموبايل الأساسي\n4- المقاس أو اللون المطلوب.' },
+  { cat: 'تأكيد', title: 'تأكيد الأوردر النهائي', text: 'تم تأكيد طلب حضرتك بنجاح ✅ الإجمالي شامل الشحن: [السعر] + [الشحن]. هيوصلك والمندوب هيكلمك قبلها.' },
+  { cat: 'تأكيد', title: 'الكمية المحدودة (بصدق)', text: 'يا فندم الكمية المتاحة حالياً من اللون/المقاس ده محدودة جداً، لو مناسب لحضرتك ابعت البيانات وأحجزلك أول بأول.' },
+  { cat: 'تأكيد', title: 'طلب تقييم بعد الاستلام', text: 'أهلاً بحضرتك يا فندم 🌹 يا رب يكون المنتج عجبك! لو عندك دقيقة، رأيك وتقييمك هيفرق معانا جداً في [البراند].' },
+  { cat: 'تأكيد', title: 'شكر بعد الشراء', text: 'شكراً لثقتك في [البراند] 🙏 نورتنا وسعيدين بخدمتك دايماً. رقم الدعم: [الواتساب].' },
+  // أزمات
+  { cat: 'أزمات', title: 'تأخير الشحن', text: 'بنعتذر لحضرتك جداً عن التأخير 🙏 إحنا متابعين الشحنة مع شركة الشحن حالياً وهنتواصل مع حضرتك على [الواتساب] بالموعد المحدث فوراً.' },
+  { cat: 'أزمات', title: 'طلب مرتجع أو استبدال', text: 'تحت أمرك يا فندم، عشان نبدأ طلب الاستبدال أو المرتجع ابعتلنا رقم الطلب أو صورة المنتج على [الواتساب] وهنخلصهولك في أسرع وقت.' },
+  { cat: 'أزمات', title: 'عميل غاضب جداً', text: 'حقك علينا تماماً يا فندم وإحنا مقدّرين زعلك. خلينا نحل المشكلة فوراً بشكل يرضيك، ابعتلي رقم الطلب على [الواتساب] وأنا هتابعه بنفسي.' },
+  { cat: 'أزمات', title: 'منتج نفد / خلص', text: 'للأسف القطعة دي خلصت حالياً في [البراند] 😔 لكن متوفر بديل قريب جداً بنفس الخامة والسعر، تحب أبعتلك صوره؟' },
+  { cat: 'أزمات', title: 'رد ذكي على تعليق ساخر', text: 'نورتنا يا فندم 😊 ولو حابب تشوف الخامة والتجربة بنفسك، عندك معاينة قبل الاستلام في [البراند] تحت أمرك في أي وقت.' },
+  { cat: 'أزمات', title: 'مشكلة في المقاس أو الجودة', text: 'متقلقش خالص يا فندم، إحنا في [البراند] مسؤولين عن أي غلطة. ابعتلنا صورة على [الواتساب] وهنبدلهولك فوراً.' }
+];
+
+const safePlatforms = [
+  { id: 'fb', name: 'فيسبوك', icon: '📘', tools: [
+    { t: 'بوست تفاعل (سؤال بسيط)', tpl: 'سؤال سريع لكل متابعينا في [البراند]: إيه أكتر حاجة بتهمك لما تشتري أونلاين؟\n1- السعر\n2- الجودة\n3- سرعة الشحن\nاكتب رقمك في الكومنت 👇' },
+    { t: 'رسالة رد على تعليق "بكام"', tpl: 'أهلاً بحضرتك 🌹 تم إرسال التفاصيل والسعر في رسالة خاصة، وتقدر تطلب مباشرة على واتساب: [الواتساب].' },
+    { t: 'خطة أسبوع بسيطة', tpl: 'السبت: بوست عرض مباشر\nالأحد: فيديو قصير للمنتج\nالإثنين: سؤال تفاعلي\nالثلاثاء: شهادة عميل\nالأربعاء: شرح ميزة\nالخميس: عرض نهاية الأسبوع\nالجمعة: تهنئة وبوست خفيف.' }
+  ]},
+  { id: 'wa_ch', name: 'قنوات واتساب', icon: '💚', tools: [
+    { t: 'رسالة افتتاح قناة واتساب', tpl: 'أهلاً بيكم في قناة [البراند] الرسمية 🎉 هنا هينزل كل جديد وعروض حصرية أول بأول من غير إزعاج.' },
+    { t: 'رسالة عرض سريع للمشتركين', tpl: '🔥 عرض اليوم للمشتركين فقط في [البراند]: السعر [السعر] + شحن [الشحن]. للطلب: [الواتساب].' }
+  ]},
+  { id: 'gbp', name: 'جوجل بيزنس', icon: '🌐', tools: [
+    { t: 'وصف نشاط محلي (SEO)', tpl: '[البراند] — متخصصون في تقديم أفضل المنتجات بجودة مضمونة وأسعار مناسبة مع خدمة عملاء سريعة وتوصيل [الشحن]. للتواصل: [الواتساب].' },
+    { t: 'طلب تقييم 5 نجوم على جوجل ماب', tpl: 'أهلاً بحضرتك 🌹 لو تجربتك مع [البراند] كانت كويسة، تقييمك على خرائط جوجل هيساعدنا جداً نوصل لناس أكتر!' }
+  ]},
+  { id: 'ig', name: 'إنستغرام', icon: '📸', tools: [
+    { t: 'قالب بايو احترافي', tpl: '👑 [البراند]\n✨ جودة مضمونة ومعاينة قبل الاستلام\n🚚 شحن: [الشحن]\n👇 للطلب السريع واتساب: [الواتساب]' },
+    { t: 'فكرة ريلز قبل/بعد', tpl: 'أول 3 ثواني: المشكلة اللي بتضايق العميل\nالنص: عرض المنتج بيحل المشكلة\nالآخر: السعر [السعر] واطلب من البايو.' }
+  ]},
+  { id: 'tk', name: 'تيك توك', icon: '🎵', tools: [
+    { t: 'هوك فيديو قصير (3 ثواني)', tpl: 'لو بتدور على حل سريع ومضمون بسعر [السعر].. الفيديو ده ليك!' },
+    { t: 'رد على كومنت بفيديو', tpl: 'اختار أكتر سؤال متكرر (السعر/الشحن/الجودة) وصوّر فيديو 15 ثانية ترد فيه وتعرض المنتج على الطبيعة.' }
+  ]},
+  { id: 'li', name: 'لينكد إن', icon: '💼', tools: [
+    { t: 'بوست بناء ثقة مهني', tpl: 'من أكتر الأخطاء اللي بتواجه أصحاب الصفحات إنهم يركزوا على البيع فقط من غير متابعة العميل. في [البراند] بنهتم بالتجربة من أول رسالة لحد ما بعد الاستلام.' }
+  ]},
+  { id: 'yt', name: 'يوتيوب', icon: '▶️', tools: [
+    { t: 'صيغة عنوان CTR عالي', tpl: 'تجربتي الحقيقية مع [اسم المنتج]: هل يستاهل [السعر] فعلاً؟ (المميزات والعيوب)' }
+  ]},
+  { id: 'threads', name: 'ثريدز', icon: '🧵', tools: [
+    { t: 'ثريد تفاعلي قصير', tpl: '3 حاجات اتعلمتها من الشغل الأونلاين:\n1- الرد السريع يبيع أكتر من الخصم\n2- الوضوح في الشحن يمنع المرتجع\n3- العميل اللي تخدمه صح يرجعلك تاني.' }
+  ]},
+  // NEW PLATFORMS
+  { id: 'x', name: 'إكس (تويتر)', icon: '✖️', tools: [
+    { t: 'تغريدة عرض سريعة', tpl: 'عايز تطور شغلك؟ جرب [البراند].. جودة + سعر [السعر]. التفاصيل في البايو! 🚀' },
+    { t: 'Thread (سلسلة تغريدات)', tpl: 'ليه تختار [البراند]؟\n1. جودة 100%\n2. ضمان استبدال\n3. شحن سريع.\nاطلب دلوقتي قبل نفاذ الكمية!' },
+    { t: 'استطلاع رأي تفاعلي', tpl: 'أكتر ميزة بتدور عليها في [المنتج]؟\n🔘 جودة\n🔘 سعر\n🔘 سرعة توصيل\nصوتك يفرق!' }
+  ]},
+  { id: 'snap', name: 'سناب شات', icon: '👻', tools: [
+    { t: 'سناب عرض سريع', tpl: 'صورة المنتج + خصم [الخصم] لأول 5 طلبات! 👻' },
+    { t: 'فلتر براند (فكرة)', tpl: 'اقترح على مصمم الفلتر: إطار ب شعار [البراند] + زر "اطلب الآن" بيودي للواتساب.' }
+  ]},
+  { id: 'pin', name: 'بينتريست', icon: '📌', tools: [
+    { t: 'عنوان بين (Pin Title)', tpl: '[البراند] | [اسم المنتج] — جودة عالية، سعر [السعر]، شحن [الشحن] | تسوق الآن' },
+    { t: 'وصف بين غني (Rich Pin)', tpl: 'اكتشف [اسم المنتج] من [البراند]. خامة ممتازة، ضمان استبدال، وتوصيل لجميع المحافظات. 👇 للطلب' }
+  ]},
+  { id: 'tg', name: 'تيليجرام', icon: '📩', tools: [
+    { t: 'رسالة مجموعة/قناة', tpl: '🔔 تنبيه جديد من [البراند]:\nمنتج [اسم المنتج] متاح الآن بسعر [السعر] فقط!\n✅ جودة مضمونة\n🚚 شحن [الشحن]\n👇 للطلب: [الواتساب]' },
+    { t: 'بوت رد تلقائي (فكرة)', tpl: 'يمكنك بناء بوت بسيط على تيليجرام يرد بـ:\n/start → ترحيب + قائمة منتجات\n/product → صور وأسعار\n/order → طلب واتساب مباشر' }
+  ]},
+  { id: 'gads', name: 'جوجل إعلانات', icon: '🎯', tools: [
+    { t: 'عنوان إعلان بحث (30 حرف)', tpl: '[البراند] — [اسم المنتج] بسعر [السعر]' },
+    { t: 'وصف إعلان (90 حرف)', tpl: 'جودة مضمونة + معاينة قبل الدفع + شحن [الشحن]. اطلب الآن من [الواتساب]!' },
+    { t: 'كلمات مفتاحية سلبية', tpl: 'مجاني، رخيص جداً، تقليد، مستعمل، صور فقط' }
+  ]},
+  { id: 'email', name: 'الإيميل/النشرة', icon: '📧', tools: [
+    { t: 'سطر موضوع (Subject Line)', tpl: '🎁 عرض حصري لك: [اسم المنتج] بـ [السعر] فقط!' },
+    { t: 'نص إيميل بيع قصير', tpl: 'مرحباً [الاسم]،\n\nلإنك من عملاء [البراند] المميزين، عندك عرض خاص على [اسم المنتج]:\n✨ السعر: [السعر]\n🚚 الشحن: [الشحن]\n🛡️ ضمان استبدال 14 يوم\n\n[زر: اطلب الآن]\n\nمع التحية،\nفريق [البراند]' }
+  ]},
+  { id: 'yt_shorts', name: 'يوتيوب شورتس', icon: '📱', tools: [
+    { t: 'سكربت شورت (60 ثانية)', tpl: '0-3ث: مشكلة العميل (ألم)\n3-10ث: عرض المنتج في الواقع\n10-25ث: المميزات + السعر [السعر]\n25-40ث: شهادة عميل أو تجربة\n40-55ث: CTA — "اطلب من الوصف"\n55-60ث: شعار [البراند]' },
+    { t: 'عنوان شورت', tpl: 'جربت [اسم المنتج] بـ [السعر].. هل يستاهل؟ 😱' }
+  ]},
+  { id: 'reddit', name: 'ريديت', icon: '🤝', tools: [
+    { t: 'مشاركة قيمة (Value Post)', tpl: 'عنوان: How I solved [مشكلة العميل] with [اسم المنتج]\n\nالنص: كنت بدور على حل لـ [المشكلة].. لقيت [البراند] وخلاص. الجودة، السعر [السعر]، والدعم ممتاز. مش إعلان، بس حبيت أشارك التجربة.' }
+  ]},
+  { id: 'tiktok_shop', name: 'تيك توك شوب', icon: '🛍️', tools: [
+    { t: 'وصف منتج في الشوب', tpl: '🏷️ [اسم المنتج]\n💰 السعر: [السعر]\n🚚 الشحن: [الشحن]\n✅ مميزات: جودة أصلية، ضمان، دعم فني\n👇 اضغط "اشتري الآن"' }
+  ]},
+  { id: 'wa_biz', name: 'واتساب بيزنس API', icon: '📲', tools: [
+    { t: 'قالب ترحيب (Template)', tpl: 'أهلاً {{1}}! 👋\nشكراً لانضمامك لـ [البراند].\n\n🔥 عرض ترحيبي: خصم 10% على أول طلب!\nكود: WELCOME10\n\nللطلب: [الواتساب]' },
+    { t: 'قالب تذكير سلة مهجورة', tpl: '{{1}}، نسيت تكمل طلبك في [البراند]؟ 😊\nمنتجك [اسم المنتج] مستنيك بسعر [السعر].\n\n✅ اكمل طلبك دلوقتي: [رابط الدفع]' }
+  ]}
+];
+
+/* ====== STATE ====== */
+let customReplies = [];
+let dailyTasks = [];
+let crmClients = [];
+let brand = { name: 'متجرنا', wa: '01000000000', ship: '50 ج خلال 48-72 ساعة', price: '350 ج' };
+let activeCat = 'الكل';
+let activePlat = 'fb';
+let editingReplyIdx = -1;
+
+let agency = {
+  name: '',
+  license: '',
+  address: '',
+  phone: '',
+  email: '',
+  tax: ''
+};
+
+let contracts = [];
+let invoices = [];
+let reports = [];
+let quotations = [];
+
+function loadState() {
+  try {
+    customReplies = JSON.parse(localStorage.getItem('ks9_replies') || '[]');
+    dailyTasks = JSON.parse(localStorage.getItem('ks9_tasks') || '[]');
+    crmClients = JSON.parse(localStorage.getItem('ks9_crm') || '[]');
+    const savedBrand = JSON.parse(localStorage.getItem('ks9_brand') || 'null');
+    if (savedBrand) brand = savedBrand;
+    
+    const savedAgency = JSON.parse(localStorage.getItem('ks9_agency') || 'null');
+    if (savedAgency) agency = savedAgency;
+    
+    contracts = JSON.parse(localStorage.getItem('ks9_contracts') || '[]');
+    invoices = JSON.parse(localStorage.getItem('ks9_invoices') || '[]');
+    reports = JSON.parse(localStorage.getItem('ks9_reports') || '[]');
+    quotations = JSON.parse(localStorage.getItem('ks9_quotations') || '[]');
+  } catch (e) {}
+  
+  document.getElementById('b-name').value = brand.name;
+  document.getElementById('b-wa').value = brand.wa;
+  document.getElementById('b-ship').value = brand.ship;
+  document.getElementById('b-price').value = brand.price;
+  
+  // Load agency settings
+  document.getElementById('ag-name').value = agency.name;
+  document.getElementById('ag-license').value = agency.license;
+  document.getElementById('ag-address').value = agency.address;
+  document.getElementById('ag-phone').value = agency.phone;
+  document.getElementById('ag-email').value = agency.email;
+  document.getElementById('ag-tax').value = agency.tax;
+  document.getElementById('inv-date').valueAsDate = new Date();
+  document.getElementById('rpt-month').value = new Date().toISOString().slice(0, 7);
+}
+
+function applyBrand(txt) {
+  return String(txt || '')
+    .replaceAll('[البراند]', brand.name || 'متجرنا')
+    .replaceAll('[الواتساب]', brand.wa || 'واتساب')
+    .replaceAll('[الشحن]', brand.ship || 'حسب المحافظة')
+    .replaceAll('[السعر]', brand.price || 'السعر حسب العرض')
+    .replaceAll('[الخصم]', 'خصم 15%')
+    .replaceAll('[اسم المنتج]', brand.name || 'المنتج')
+    .replaceAll('[الاسم]', 'عميلنا العزيز');
+}
+
+function saveBrand() {
+  brand = {
+    name: document.getElementById('b-name').value.trim() || 'متجرنا',
+    wa: document.getElementById('b-wa').value.trim() || '01000000000',
+    ship: document.getElementById('b-ship').value.trim() || 'حسب المحافظة',
+    price: document.getElementById('b-price').value.trim() || '350 ج'
+  };
+  localStorage.setItem('ks9_brand', JSON.stringify(brand));
+  renderReplies();
+  renderPlatforms();
+  renderDashboard();
+  toast('تم حفظ بصمة البراند وتطبيقها على كل الردود ✅');
+}
+
+/* ====== UI HELPERS ====== */
+function toast(msg, err = false) {
+  const box = document.getElementById('toast-box');
+  const d = document.createElement('div');
+  d.className = 'toast' + (err ? ' err' : '');
+  d.innerText = msg;
+  box.appendChild(d);
+  setTimeout(() => { d.style.opacity = '0'; setTimeout(() => d.remove(), 260); }, 2500);
+}
+
+function copyText(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try { document.execCommand('copy'); toast('تم النسخ للحافظة 📋'); }
+  catch (e) { toast('تعذر النسخ تلقائياً', true); }
+  document.body.removeChild(ta);
+}
+
+function copyEl(id) {
+  const el = document.getElementById(id);
+  if (el) copyText(el.innerText.trim());
+}
+
+function showTab(id) {
+  ['home','replies','ai','calc','crm','platforms','brand','dashboard','agency'].forEach(s => {
+    document.getElementById('sec-' + s).classList.toggle('hidden', s !== id);
+    document.getElementById('tb-' + s).classList.toggle('active', s === id);
+  });
+  if (id === 'dashboard') renderDashboard();
+  if (id === 'agency') { renderAgencyClients(); populateClientSelect(); }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setFont(px) { document.documentElement.style.setProperty('--fs', px + 'px'); }
+function toggleContrast() { document.body.classList.toggle('high-contrast'); }
+function openSafetyModal() { document.getElementById('safety-modal').classList.remove('hidden'); }
+function closeSafetyModal() { document.getElementById('safety-modal').classList.add('hidden'); }
+
+function speakSummary() {
+  if (!('speechSynthesis' in window)) { toast('القارئ الصوتي غير مدعوم هنا', true); return; }
+  const out = document.getElementById('ai-out');
+  const txt = (!document.getElementById('sec-ai').classList.contains('hidden') && out.innerText.trim())
+    ? out.innerText.trim().slice(0, 260)
+    : 'مرحباً بك في ملك التسويق النسخة الآمنة أوفلاين بالكامل.';
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = 'ar-EG';
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+  toast('جارٍ القراءة الصوتية 🔊');
+}
+
+function globalSearch(term) {
+  const q = term.trim();
+  if (!q) return;
+  document.getElementById('reply-search').value = q;
+  activeCat = 'الكل'; renderReplyCats(); renderReplies();
+  showTab('replies');
+}
+
+/* ====== REPLIES ====== */
+function renderReplyCats() {
+  const cats = ['الكل', 'مخصص', 'أسعار', 'شحن', 'اعتراضات', 'تأكيد', 'أزمات'];
+  document.getElementById('reply-cats').innerHTML = cats.map(c =>
+    `<button class="pill ${activeCat === c ? 'active' : ''}" onclick="activeCat='${c}';renderReplyCats();renderReplies();">${c}</button>`
+  ).join('');
+}
+
+function renderReplies() {
+  document.getElementById('hdr-badge').innerText = `${customReplies.length} رد مخصص`;
+  const q = (document.getElementById('reply-search').value || '').trim().toLowerCase();
+  const list = [
+    ...customReplies.map((r, i) => ({ ...r, custom: true, idx: i })),
+    ...defaultReplies.map(r => ({ ...r, custom: false }))
+  ].filter(r => {
+    const matchCat = activeCat === 'الكل' || (activeCat === 'مخصص' ? r.custom : r.cat === activeCat);
+    const body = applyBrand(r.text).toLowerCase();
+    const matchQ = !q || r.title.toLowerCase().includes(q) || body.includes(q) || r.cat.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  const grid = document.getElementById('replies-grid');
+  if (!list.length) {
+    grid.innerHTML = `<div class="item-box" style="grid-column:1/-1;text-align:center;color:var(--muted);">لا توجد ردود مطابقة للبحث.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(r => {
+    const finalTxt = applyBrand(r.text);
+    const esc = JSON.stringify(finalTxt).replace(/"/g, '&quot;');
+    return `<div class="item-box">
+      <div>
+        <div class="item-head">
+          <div class="item-title">${r.title}</div>
+          <span class="badge ${r.custom ? 'gold' : ''}">${r.custom ? 'مخصص' : r.cat}</span>
+        </div>
+        <p class="item-text" style="margin-top:6px;">${finalTxt}</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn" style="flex:1;" onclick="copyText(${esc})">📋 نسخ الرد</button>
+        ${r.custom ? `<button class="btn btn-dark" onclick="editReply(${r.idx})">تعديل</button>
+                      <button class="btn btn-bad" onclick="delReply(${r.idx})">حذف</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function saveCustomReply() {
+  const title = document.getElementById('nr-title').value.trim();
+  const cat = document.getElementById('nr-cat').value;
+  const text = document.getElementById('nr-text').value.trim();
+  if (!title || !text) { toast('اكتب عنوان الرد ونصه الأول', true); return; }
+  if (editingReplyIdx >= 0) {
+    customReplies[editingReplyIdx] = { title, cat, text };
+    editingReplyIdx = -1;
+    document.getElementById('btn-save-reply').innerText = 'حفظ الرد على جهازي';
+    document.getElementById('btn-cancel-edit').classList.add('hidden');
+    toast('تم تحديث الرد بنجاح ✅');
+  } else {
+    customReplies.unshift({ title, cat, text });
+    toast('تم إضافة الرد وحفظه على جهازك ✅');
+  }
+  localStorage.setItem('ks9_replies', JSON.stringify(customReplies));
+  document.getElementById('nr-title').value = '';
+  document.getElementById('nr-text').value = '';
+  renderReplies();
+}
+
+function editReply(i) {
+  const r = customReplies[i];
+  editingReplyIdx = i;
+  document.getElementById('nr-title').value = r.title;
+  document.getElementById('nr-cat').value = r.cat;
+  document.getElementById('nr-text').value = r.text;
+  document.getElementById('btn-save-reply').innerText = 'حفظ التعديل';
+  document.getElementById('btn-cancel-edit').classList.remove('hidden');
+}
+
+function cancelEditReply() {
+  editingReplyIdx = -1;
+  document.getElementById('btn-save-reply').innerText = 'حفظ الرد على جهازي';
+  document.getElementById('btn-cancel-edit').classList.add('hidden');
+  document.getElementById('nr-title').value = '';
+  document.getElementById('nr-text').value = '';
+}
+
+function delReply(i) {
+  if (!confirm('حذف الرد ده؟')) return;
+  customReplies.splice(i, 1);
+  localStorage.setItem('ks9_replies', JSON.stringify(customReplies));
+  renderReplies();
+  toast('تم حذف الرد 🗑️');
+}
+
+/* ====== AI CONTENT GENERATOR ====== */
+function genContent(type) {
+  const niche = document.getElementById('ai-niche').value;
+  const product = document.getElementById('ai-product').value.trim() || 'المنتج';
+  const price = document.getElementById('ai-price').value.trim() || brand.price;
+  const feature = document.getElementById('ai-feature').value.trim() || 'جودة عالية ومميزات فريدة';
+  const city = document.getElementById('ai-city').value.trim() || 'جميع المحافظات';
+  
+  let out = '';
+  const brandName = brand.name;
+  
+  switch(type) {
+    case 'post':
+      out = `🔥 ${brandName} — ${product} الحصري!\n\n✨ المميزات:\n• ${feature}\n• خامة أصلية 100%\n• ضمان استبدال 14 يوم\n\n💰 السعر: ${price}\n🚚 الشحن: ${brand.ship}\n📍 التوصيل: ${city}\n\n👇 للطلب والاستفسار:\n${brand.wa}\n\n#${brandName} #${niche} #عرض_حصري #جودة_مضمونة`;
+      break;
+    case 'wa':
+      out = `أهلاً يا فندم! 🌹\n\nعرض خاص من ${brandName} على ${product}:\n✨ ${feature}\n💰 السعر: ${price}\n🚚 الشحن: ${brand.ship}\n\nللتأكيد والاستفسار، ابعتلي على الواتساب:\n${brand.wa}\n\nفي خدمتك دايماً! 🤝`;
+      break;
+    case 'reels':
+      out = `🎬 سكريبت ريلز (30 ثانية) — ${product}\n\n⏱ 0-3ث (Hook): "محتار في ${feature}؟ خليني أريك الحل..."\n⏱ 3-10ث: عرض المنتج في الواقع + تفاصيل الجودة\n⏱ 10-20ث: المميزات + السعر ${price}\n⏱ 20-25ث: شهادة/تجربة عميل أو تجربة شخصية\n⏱ 25-30ث (CTA): "اطلب دلوقتي من البايو/الواتساب: ${brand.wa}"\n\n🎵 مقترح موسيقى: حماسية/سريعة\n🏷️ هاشتاجات: #${brandName} #${niche} #ريلز #عرض_خاص`;
+      break;
+    case 'hooks':
+      out = `⚡ 5 عناوين هوك قوية لـ ${product}:\n\n1. "ليه ${product} دي بتفرق معاك؟" (فضول)\n2. "السر اللي مخبيهوش عنك في ${price}..." (غموض)\n3. "أخطاء بتعملها وانت بتشتري ${niche}..." (تعليمي/خوف)\n4. "${feature} — ده اللي محتاجه فعلاً" (وعد بالحل)\n5. "عرض محدود: ${price} بس لليوم..." (عجلة/ندرة)`;
+      break;
+    case 'tags':
+      const baseTags = [brandName, niche, 'تسويق', 'مبيعات', 'عروض', 'جودة', 'شحن_سريع'];
+      const nicheTags = {
+        'ملابس': ['موضة', 'ستايل', 'أزياء', 'ملابس_نسائية', 'ملابس_رجالية'],
+        'جمال': ['عناية_بالبشرة', 'مكياج', 'روتين', 'جمال', 'سكن_كير'],
+        'أكل': ['أكل_بيتي', 'مطاعم', 'وصفات', 'أكل_صحي', 'فطور'],
+        'عقارات': ['عقارات', 'شقق_للبيع', 'استثمار', 'شقق', 'تمليك'],
+        'إلكترونيات': ['موبايلات', 'تقنية', 'جادجت', 'عروض_موبايل', 'اكسسوارات'],
+        'أطفال': ['أطفال', 'بيبي', 'أمهات', 'مستلزمات_أطفال', 'ألعاب'],
+        'عطور': ['عطور', 'برفانات', 'رائحة', 'هدايا', 'عطر_ثابت'],
+        'أجهزة': ['أجهزة_منزلية', 'مطبخ', 'أجهزة_ذكية', 'عروض_أجهزة'],
+        'خدمات': ['خمسات', 'فريلانسر', 'خدمات_رقمية', 'تصميم', 'برمجة'],
+      };
+      out = `# هاشتاجات مقترحة لـ ${niche}:\n\n` + [...baseTags, ...(nicheTags[niche] || [])].map(t => '#' + t).join(' ');
+      break;
+    case 'target':
+      out = `🎯 استهدافات مقترحة لـ ${niche} — ${product}:\n\n📍 الجغرافية: ${city}\n👥 العمر: 22-45 سنة (الأكثر شراء)\n👤 الجنس: ${niche === 'جمال' || niche === 'عطور' ? 'إناث 70% / ذكور 30%' : 'الكل'}\n💡 الاهتمامات:\n`;
+      const interests = {
+        'ملابس': 'موضة، تسوق أونلاين، ستايل، ماركات، أزياء',
+        'جمال': 'عناية بالبشرة، مكياج، منتجات طبيعية، روتين يومي',
+        'أكل': 'وصفات، مطاعم، أكل صحي، طبخ، توصيل طعام',
+        'عقارات': 'استثمار عقاري، شقق، تمليك، تمويل عقاري',
+        'إلكترونيات': 'تقنية، موبايلات، جادجت، مراجعات تقنية',
+        'أطفال': 'أمهات، تربية، مستلزمات أطفال، تعليم',
+        'عطور': 'عطور، برفانات، هدايا، رائحة، رجال/نساء',
+        'أجهزة': 'أجهزة منزلية، مطبخ ذكي، تحسين المنزل',
+        'خدمات': 'فريلانس، خمسات، أعمال حرة، تطوير ذات',
+      };
+      out += interests[niche] || 'تسوق أونلاين، عروض، خصومات، جودة';
+      out += '\n\n💡 نصيحة: جرب Lookalike Audience من عملاء "تم البيع" الحاليين.';
+      break;
+  }
+  document.getElementById('ai-out').innerText = out;
+  document.getElementById('prepost-box').classList.add('hidden');
+}
+
+function checkPrePost() {
+  const txt = document.getElementById('ai-out').innerText;
+  if (!txt.trim()) { toast('مفيش محتوى للمراجعة', true); return; }
+  const issues = [];
+  const price = (document.getElementById('ai-price').value || '').trim();
+  if (!txt.includes('السعر') && !txt.includes(price)) issues.push('⚠️ مفيش سعر واضح');
+  if (!txt.includes('واتساب') && !txt.includes('الواتساب') && !txt.includes('010') && !txt.includes('011') && !txt.includes('012') && !txt.includes('015')) issues.push('⚠️ مفيش وسيلة تواصل (واتساب)');
+  if (!txt.includes('🚚') && !txt.includes('شحن')) issues.push('⚠️ مفيش ذكر للشحن/التوصيل');
+  if (txt.length > 2200) issues.push('⚠️ النص طويل جداً (فوق 2200 حرف) — ممكن يتقص على فيسبوك/إنستا');
+  const box = document.getElementById('prepost-box');
+  if (issues.length) {
+    box.className = 'status-bar st-warn';
+    box.innerHTML = '🔍 <strong>مراجعة قبل النشر:</strong><br>' + issues.join('<br>');
+  } else {
+    box.className = 'status-bar st-ok';
+    box.innerHTML = '✅ <strong>المحتوى جاهز للنشر!</strong> — فيه سعر، تواصل، وشحن.';
+  }
+  box.classList.remove('hidden');
+}
+
+/* ====== CALCULATORS ====== */
+function calcROAS() {
+  const spend = parseFloat(document.getElementById('r-spend').value) || 0;
+  const price = parseFloat(document.getElementById('r-price').value) || 0;
+  const cost = parseFloat(document.getElementById('r-cost').value) || 0;
+  const orders = parseFloat(document.getElementById('r-orders').value) || 0;
+  const confirmPct = parseFloat(document.getElementById('r-confirm').value) || 0;
+  const retCost = parseFloat(document.getElementById('r-retcost').value) || 0;
+  
+  const delivered = Math.round(orders * confirmPct / 100);
+  const returned = orders - delivered;
+  const revenue = delivered * price;
+  const cogs = delivered * cost;
+  const adSpend = spend;
+  const returnCost = returned * retCost;
+  const net = revenue - cogs - adSpend - returnCost;
+  const cpa = delivered > 0 ? adSpend / delivered : 0;
+  const roas = adSpend > 0 ? revenue / adSpend : 0;
+  const be = cost > 0 ? Math.ceil(adSpend / (price - cost)) : 0;
+  
+  document.getElementById('o-delivered').innerText = delivered;
+  document.getElementById('o-cpa').innerText = cpa.toFixed(1) + ' ج';
+  document.getElementById('o-roas').innerText = roas.toFixed(2) + 'x';
+  document.getElementById('o-net').innerText = Math.round(net) + ' ج';
+  document.getElementById('o-rev').innerText = revenue.toLocaleString() + ' ج';
+  document.getElementById('o-be').innerText = be + ' طلبات';
+  
+  const status = document.getElementById('o-status');
+  if (roas >= 3 && net > 0) { status.className = 'status-bar st-ok'; status.innerText = '✅ حملة مربحة — ROAS ممتاز'; }
+  else if (roas >= 1.5 && net > 0) { status.className = 'status-bar st-warn'; status.innerText = '⚠️ حملة بتغطي تكاليفها — قابل للتحسين'; }
+  else { status.className = 'status-bar st-bad'; status.innerText = '❌ حملة خاسرة — راجع الاستهداف أو السعر'; }
+}
+
+function calcUnit() {
+  const price = parseFloat(document.getElementById('u-price').value) || 0;
+  const cost = parseFloat(document.getElementById('u-cost').value) || 0;
+  const extra = parseFloat(document.getElementById('u-extra').value) || 0;
+  const net = price - cost - extra;
+  const margin = price > 0 ? (net / price * 100) : 0;
+  document.getElementById('u-net').innerText = Math.round(net) + ' ج';
+  document.getElementById('u-margin').innerText = margin.toFixed(1) + '%';
+}
+
+function calcAff() {
+  const price = parseFloat(document.getElementById('a-price').value) || 0;
+  const rate = parseFloat(document.getElementById('a-rate').value) || 0;
+  const sales = parseFloat(document.getElementById('a-sales').value) || 0;
+  const one = price * rate / 100;
+  const total = one * sales;
+  document.getElementById('a-one').innerText = Math.round(one) + ' ج';
+  document.getElementById('a-total').innerText = Math.round(total) + ' ج';
+}
+
+function copyRoasReport() {
+  const txt = `📊 تقرير حملة ${brand.name}
+💰 مصاريف الإعلان: ${document.getElementById('r-spend').value} ج
+📦 طلبات مؤكدة: ${document.getElementById('o-delivered').innerText}
+💸 تكلفة الطلب (CPA): ${document.getElementById('o-cpa').innerText}
+📈 العائد (ROAS): ${document.getElementById('o-roas').innerText}
+💵 صافي الربح: ${document.getElementById('o-net').innerText}
+🔄 نقطة التعادل: ${document.getElementById('o-be').innerText}`;
+  copyText(txt);
+}
+
+/* ====== TASKS ====== */
+function renderTasks() {
+  document.getElementById('tasks-badge').innerText = `${dailyTasks.filter(t => !t.done).length} متبقية`;
+  document.getElementById('tasks-list').innerHTML = dailyTasks.map((t, i) =>
+    `<div class="task-row ${t.done ? 'done' : ''}">
+      <span onclick="toggleTask(${i})" style="cursor:pointer;flex:1;">${t.text}</span>
+      <button class="btn-mini" onclick="delTask(${i})">🗑️</button>
+    </div>`
+  ).join('');
+}
+
+function addTask() {
+  const txt = document.getElementById('new-task').value.trim();
+  if (!txt) return;
+  dailyTasks.unshift({ text: txt, done: false, createdAt: Date.now() });
+  localStorage.setItem('ks9_tasks', JSON.stringify(dailyTasks));
+  document.getElementById('new-task').value = '';
+  renderTasks();
+}
+
+function toggleTask(i) {
+  dailyTasks[i].done = !dailyTasks[i].done;
+  localStorage.setItem('ks9_tasks', JSON.stringify(dailyTasks));
+  renderTasks();
+}
+
+function delTask(i) {
+  dailyTasks.splice(i, 1);
+  localStorage.setItem('ks9_tasks', JSON.stringify(dailyTasks));
+  renderTasks();
+}
+
+function loadStarterTasks() {
+  const today = new Date().toLocaleDateString('ar-EG');
+  const starter = [
+    `📅 خطة ${today}: رد على كل رسائل "بكام" خلال ساعة`,
+    '📸 تصوير 3 ريلز/ستوريز للمنتج الأفضل مبيعاً',
+    '📊 مراجعة حاسبة ROAS للحملة الحالية',
+    '📞 متابعة 5 عملاء حالتهم "مهتم" أو "متابعة"',
+    '📝 كتابة بوست تفاعلي جديد للفيسبوك/ثريدز',
+    '⭐ طلب تقييم من 3 عملاء "تم الشحن"',
+    '💾 عمل نسخة احتياطية للبيانات (JSON)'
+  ];
+  starter.forEach(t => dailyTasks.unshift({ text: t, done: false, createdAt: Date.now() }));
+  localStorage.setItem('ks9_tasks', JSON.stringify(dailyTasks));
+  renderTasks();
+  toast('تم إضافة قالب مهام يوم المسوق ✅');
+}
+
+/* ====== CRM ====== */
+function renderCrm() {
+  const filter = document.getElementById('crm-filter').value;
+  const list = crmClients.filter(c => filter === 'الكل' || c.status === filter);
+  document.getElementById('crm-badge').innerText = `${crmClients.length} عميل`;
+  document.getElementById('crm-list').innerHTML = list.map((c) => {
+    const origIdx = crmClients.indexOf(c);
+    const cleanPhone = (c.phone || '').replace(/[^\d]/g, '');
+    const waLink = cleanPhone ? `https://wa.me/${cleanPhone.startsWith('0') ? '2'+cleanPhone : cleanPhone}` : '';
+    const statusColors = {
+      'مهتم': '🟡', 'متابعة': '🔵', 'تم البيع': '🟢', 'تم الشحن': '🚚', 'مرتجع': '🔴'
+    };
+    return `<div class="item-box" style="padding:10px;">
+      <div class="item-head">
+        <div>
+          <div class="item-title">${c.name} ${statusColors[c.status] || ''}</div>
+          <div style="font-size:12px;color:var(--muted);">${c.note || ''} ${c.phone ? '• ' + c.phone : ''}</div>
+        </div>
+        <select onchange="updateClientStatus(${origIdx}, this.value)" style="width:auto;padding:4px 6px;font-size:12px;">
+          ${['مهتم','متابعة','تم البيع','تم الشحن','مرتجع'].map(s => `<option value="${s}" ${c.status===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+      </div>
+      <div class="btn-row">
+        ${waLink ? `<a class="btn btn-ok" style="padding:5px 10px;font-size:12px;text-decoration:none;" href="${waLink}" target="_blank">واتساب</a>` : ''}
+        <button class="btn-mini" onclick="copyText(${JSON.stringify(applyBrand('أهلاً بحضرتك يا ' + c.name + '، حبيت أطمن لو لسه محتاج طلبك من [البراند] أو عندك أي استفسار؟')).replace(/"/g,'&quot;')})">نسخ متابعة</button>
+        <button class="btn-mini" onclick="delClient(${origIdx})">حذف</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addClient() {
+  const name = document.getElementById('c-name').value.trim();
+  if (!name) { toast('اكتب اسم العميل الأول', true); return; }
+  crmClients.unshift({
+    name,
+    phone: document.getElementById('c-phone').value.trim(),
+    note: document.getElementById('c-note').value.trim(),
+    status: document.getElementById('c-status').value,
+    createdAt: Date.now()
+  });
+  localStorage.setItem('ks9_crm', JSON.stringify(crmClients));
+  document.getElementById('c-name').value = '';
+  document.getElementById('c-phone').value = '';
+  document.getElementById('c-note').value = '';
+  renderCrm();
+  renderDashboard();
+  renderAgencyClients();
+  populateClientSelect();
+  toast('تم إضافة العميل ✅');
+}
+
+function updateClientStatus(i, val) {
+  crmClients[i].status = val;
+  crmClients[i].updatedAt = Date.now();
+  localStorage.setItem('ks9_crm', JSON.stringify(crmClients));
+  renderCrm();
+  renderDashboard();
+  renderAgencyClients();
+  toast('تم تحديث حالة العميل');
+}
+
+function delClient(i) {
+  if (!confirm('حذف العميل ده؟')) return;
+  crmClients.splice(i, 1);
+  localStorage.setItem('ks9_crm', JSON.stringify(crmClients));
+  renderCrm();
+  renderDashboard();
+  renderAgencyClients();
+}
+
+function exportCrmCSV() {
+  if (!crmClients.length) { toast('لا يوجد عملاء للتصدير', true); return; }
+  let csv = '\uFEFFالاسم,الهاتف,الملاحظة,الحالة,تاريخ الإضافة\n';
+  crmClients.forEach(c => {
+    const date = c.createdAt ? new Date(c.createdAt).toLocaleDateString('ar-EG') : '';
+    csv += `"${c.name}","${c.phone||''}","${c.note||''}","${c.status}","${date}"\n`;
+  });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'king_crm_clients.csv'; a.click();
+  toast('تم تصدير ملف CSV بنجاح 📊');
+}
+
+function copyDailyReport() {
+  const done = dailyTasks.filter(t => t.done).length;
+  const sold = crmClients.filter(c => c.status === 'تم البيع').length;
+  const txt = `📋 تقرير اليوم — ${brand.name}\n• المهام المنجزة: ${done} من ${dailyTasks.length}\n• إجمالي العملاء المسجلين: ${crmClients.length}\n• عملاء تم البيع: ${sold}`;
+  copyText(txt);
+}
+
+/* ====== PLATFORMS ====== */
+function renderPlatforms() {
+  document.getElementById('plat-pills').innerHTML = safePlatforms.map(p =>
+    `<button class="pill ${activePlat === p.id ? 'active' : ''}" onclick="activePlat='${p.id}';renderPlatforms();">${p.icon} ${p.name}</button>`
+  ).join('');
+  const p = safePlatforms.find(x => x.id === activePlat) || safePlatforms[0];
+  document.getElementById('plat-grid').innerHTML = p.tools.map(t => {
+    const body = applyBrand(t.tpl);
+    const esc = JSON.stringify(body).replace(/"/g, '&quot;');
+    const escTask = JSON.stringify(`${p.name}: ${t.t}`).replace(/"/g, '&quot;');
+    return `<div class="item-box">
+      <div>
+        <div class="item-title">${p.icon} ${t.t}</div>
+        <p class="item-text" style="margin-top:6px;">${body}</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn" style="flex:1;" onclick="copyText(${esc})">📋 نسخ القالب</button>
+        <button class="btn btn-dark" onclick="quickAddTask(${escTask})">+ مهام اليوم</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function quickAddTask(txt) {
+  dailyTasks.unshift({ text: txt, done: false, createdAt: Date.now() });
+  localStorage.setItem('ks9_tasks', JSON.stringify(dailyTasks));
+  renderTasks(); toast('تمت الإضافة إلى مهام اليوم ✅');
+}
+
+/* ====== BACKUP / WIPE / SEARCH ====== */
+function exportBackup() {
+  const data = { 
+    version: '9.2', 
+    brand, 
+    customReplies, 
+    dailyTasks, 
+    crmClients,
+    agency,
+    contracts,
+    invoices,
+    reports,
+    quotations,
+    exportedAt: new Date().toISOString() 
+  };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  a.download = 'king_marketing_pro_v9.2_backup.json'; a.click();
+  toast('تم تحميل النسخة الاحتياطية ✅');
+}
+
+function importBackup(ev) {
+  const f = ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      const d = JSON.parse(e.target.result);
+      if (d.brand) { brand = { ...brand, ...d.brand }; localStorage.setItem('ks9_brand', JSON.stringify(brand)); }
+      
+      // SMART MERGE for customReplies
+      if (Array.isArray(d.customReplies)) {
+        const existingTitles = new Set(customReplies.map(r => r.title));
+        const newReplies = d.customReplies.filter(r => r.title && !existingTitles.has(r.title));
+        customReplies = [...newReplies, ...customReplies];
+        localStorage.setItem('ks9_replies', JSON.stringify(customReplies));
+      }
+      
+      // SMART MERGE for dailyTasks
+      if (Array.isArray(d.dailyTasks)) {
+        const existingTasks = new Set(dailyTasks.map(t => t.text));
+        const newTasks = d.dailyTasks.filter(t => t.text && !existingTasks.has(t.text));
+        dailyTasks = [...newTasks, ...dailyTasks];
+        localStorage.setItem('ks9_tasks', JSON.stringify(dailyTasks));
+      }
+      
+      // SMART MERGE for crmClients (by phone + name)
+      if (Array.isArray(d.crmClients)) {
+        const existingKeys = new Set(crmClients.map(c => `${c.name}|${c.phone}`));
+        const newClients = d.crmClients.filter(c => c.name && !existingKeys.has(`${c.name}|${c.phone}`));
+        crmClients = [...newClients, ...crmClients];
+        localStorage.setItem('ks9_crm', JSON.stringify(crmClients));
+      }
+      
+      if (d.agency) { agency = { ...agency, ...d.agency }; localStorage.setItem('ks9_agency', JSON.stringify(agency)); }
+      if (Array.isArray(d.contracts)) { contracts = [...d.contracts, ...contracts]; localStorage.setItem('ks9_contracts', JSON.stringify(contracts)); }
+      if (Array.isArray(d.invoices)) { invoices = [...d.invoices, ...invoices]; localStorage.setItem('ks9_invoices', JSON.stringify(invoices)); }
+      if (Array.isArray(d.reports)) { reports = [...d.reports, ...reports]; localStorage.setItem('ks9_reports', JSON.stringify(reports)); }
+      if (Array.isArray(d.quotations)) { quotations = [...d.quotations, ...quotations]; localStorage.setItem('ks9_quotations', JSON.stringify(quotations)); }
+      
+      loadState(); 
+      renderReplyCats(); renderReplies(); renderTasks(); renderCrm(); renderPlatforms(); renderDashboard();
+      toast('تم استيراد بياناتك ودمجها ذكياً (بدون تكرار) 🎉');
+    } catch (err) { toast('ملف JSON غير صالح', true); }
+  };
+  r.readAsText(f); ev.target.value = '';
+}
+
+function wipeAllData() {
+  if (!confirm('تحذير: سيتم مسح جميع الردود المخصصة والمهام والعملاء وبصمة البراند والوكالة من هذا الجهاز. متأكد؟')) return;
+  ['ks9_replies','ks9_tasks','ks9_crm','ks9_brand','ks9_agency','ks9_contracts','ks9_invoices','ks9_reports','ks9_quotations'].forEach(k => localStorage.removeItem(k));
+  customReplies = []; dailyTasks = []; crmClients = [];
+  agency = { name: '', license: '', address: '', phone: '', email: '', tax: '' };
+  contracts = []; invoices = []; reports = []; quotations = [];
+  brand = { name: 'متجرنا', wa: '01000000000', ship: '50 ج خلال 48-72 ساعة', price: '350 ج' };
+  document.getElementById('b-name').value = brand.name;
+  document.getElementById('b-wa').value = brand.wa;
+  document.getElementById('b-ship').value = brand.ship;
+  document.getElementById('b-price').value = brand.price;
+  document.getElementById('ag-name').value = '';
+  document.getElementById('ag-license').value = '';
+  document.getElementById('ag-address').value = '';
+  document.getElementById('ag-phone').value = '';
+  document.getElementById('ag-email').value = '';
+  document.getElementById('ag-tax').value = '';
+  renderReplies(); renderTasks(); renderCrm(); renderPlatforms(); renderDashboard(); renderAgencyClients(); populateClientSelect();
+  toast('تم مسح جميع بياناتك من الجهاز 🧹');
+}
+
+/* ====== DASHBOARD ====== */
+function drawBarChart(ctx, labels, values, color) {
+  const w = ctx.canvas.width;
+  const h = ctx.canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  if (!values.length) return;
+  const maxVal = Math.max(...values, 1);
+  const barW = w / labels.length * 0.6;
+  const gap = w / labels.length * 0.4;
+  ctx.font = '11px Tahoma';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'bottom';
+  values.forEach((v, i) => {
+    const x = i * (barW + gap) + gap/2 + barW/2;
+    const bh = (v / maxVal) * (h - 30);
+    const y = h - 15 - bh;
+    ctx.fillStyle = color;
+    ctx.fillRect(x - barW/2, y, barW, bh);
+    ctx.fillStyle = '#fff';
+    ctx.fillText(v, x, y - 2);
+    ctx.fillStyle = '#cbbd93';
+    ctx.fillText(labels[i], x, h - 2);
+  });
+}
+
+function renderDashboard() {
+  const total = crmClients.length;
+  const sold = crmClients.filter(c => c.status === 'تم البيع').length;
+  const conv = total > 0 ? Math.round(sold / total * 100) : 0;
+  const pendingTasks = dailyTasks.filter(t => !t.done).length;
+  
+  document.getElementById('d-total-clients').innerText = total;
+  document.getElementById('d-sales').innerText = sold;
+  document.getElementById('d-conv').innerText = conv + '%';
+  document.getElementById('d-tasks').innerText = pendingTasks;
+  
+  const statusOrder = ['مهتم', 'متابعة', 'تم البيع', 'تم الشحن', 'مرتجع'];
+  const statusLabels = statusOrder.map(s => s[0]);
+  const statusValues = statusOrder.map(s => crmClients.filter(c => c.status === s).length);
+  const ctx1 = document.getElementById('salesChart');
+  if (ctx1) drawBarChart(ctx1.getContext('2d'), statusLabels, statusValues, '#f5c542');
+  
+  const weekLabels = [];
+  const weekValues = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i); d.setHours(0,0,0,0);
+    const next = new Date(d); next.setDate(d.getDate() + 1);
+    const n = crmClients.filter(c => c.createdAt >= d.getTime() && c.createdAt < next.getTime()).length;
+    weekLabels.push(i === 0 ? 'اليوم' : '-' + i + ' يوم');
+    weekValues.push(n);
+  }
+  const ctx2 = document.getElementById('weeklyChart');
+  if (ctx2) drawBarChart(ctx2.getContext('2d'), weekLabels, weekValues, '#38bdf8');
+}
+
+function exportDashboard() {
+  const total = crmClients.length;
+  const sold = crmClients.filter(c => c.status === 'تم البيع').length;
+  const conv = total > 0 ? Math.round(sold / total * 100) : 0;
+  const data = {
+    brand: brand.name,
+    date: new Date().toISOString(),
+    kpis: { totalClients: total, sales: sold, conversion: conv, pendingTasks: dailyTasks.filter(t => !t.done).length },
+    byStatus: {
+      'مهتم': crmClients.filter(c => c.status === 'مهتم').length,
+      'متابعة': crmClients.filter(c => c.status === 'متابعة').length,
+      'تم البيع': sold,
+      'تم الشحن': crmClients.filter(c => c.status === 'تم الشحن').length,
+      'مرتجع': crmClients.filter(c => c.status === 'مرتجع').length
+    }
+  };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  a.download = 'dashboard_report.json'; a.click();
+  toast('تم تصدير تقرير الأداء ✅');
+}
+
+/* ====== AGENCY ====== */
+function saveAgency() {
+  agency = {
+    name: document.getElementById('ag-name').value.trim(),
+    license: document.getElementById('ag-license').value.trim(),
+    address: document.getElementById('ag-address').value.trim(),
+    phone: document.getElementById('ag-phone').value.trim(),
+    email: document.getElementById('ag-email').value.trim(),
+    tax: document.getElementById('ag-tax').value.trim()
+  };
+  localStorage.setItem('ks9_agency', JSON.stringify(agency));
+  toast('تم حفظ إعدادات الوكالة ✅');
+}
+
+function populateClientSelect() {
+  const select = document.getElementById('rpt-client');
+  if (!select) return;
+  const current = select.value;
+  select.innerHTML = '<option value="">-- اختر من عملاء CRM --</option>' + 
+    crmClients.map(c => `<option value="${c.name}">${c.name} (${c.status})</option>`).join('');
+  if (current) select.value = current;
+}
+
+function renderAgencyClients() {
+  const search = (document.getElementById('ag-client-search').value || '').toLowerCase();
+  const list = crmClients.filter(c => 
+    c.name.toLowerCase().includes(search) || 
+    c.status.toLowerCase().includes(search) ||
+    (c.phone || '').includes(search)
+  );
+  
+  document.getElementById('agency-clients-list').innerHTML = list.map((c, i) => {
+    const statusColors = {
+      'مهتم': '🟡', 'متابعة': '🔵', 'تم البيع': '🟢', 'تم الشحن': '🚚', 'مرتجع': '🔴'
+    };
+    const cleanPhone = (c.phone || '').replace(/[^\d]/g, '');
+    const waLink = cleanPhone ? `https://wa.me/${cleanPhone.startsWith('0') ? '2'+cleanPhone : cleanPhone}` : '';
+    
+    return `<div class="item-box">
+      <div class="item-head">
+        <div class="item-title">${c.name} ${statusColors[c.status] || ''}</div>
+        <span class="badge gold">${c.status}</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+        ${c.note ? '📝 ' + c.note + '<br>' : ''}
+        ${c.phone ? '📞 ' + c.phone + '<br>' : ''}
+        <span style="color:#888;">مضاف: ${c.createdAt ? new Date(c.createdAt).toLocaleDateString('ar-EG') : 'غير معروف'}</span>
+      </div>
+      <div class="btn-row">
+        ${waLink ? `<a class="btn btn-ok" style="padding:5px 10px;font-size:12px;text-decoration:none;" href="${waLink}" target="_blank">💬 واتساب</a>` : ''}
+        <button class="btn btn-dark" onclick="copyText(${JSON.stringify(applyBrand('أهلاً يا ' + c.name + '، حبيت أطمن عليك...')).replace(/"/g,'&quot;')})">📋 متابعة</button>
+        <button class="btn btn-info" onclick="prefillContract('${c.name.replace(/'/g,"\\'")}')">📄 عقد</button>
+        <button class="btn btn-info" onclick="prefillInvoice('${c.name.replace(/'/g,"\\'")}')">🧾 فاتورة</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function prefillContract(clientName) {
+  showTab('agency');
+  document.getElementById('ct-client').value = clientName;
+  toast('تم تعبئة اسم العميل في العقد ✅');
+}
+
+function prefillInvoice(clientName) {
+  showTab('agency');
+  document.getElementById('inv-client').value = clientName;
+  toast('تم تعبئة اسم العميل في الفاتورة ✅');
+}
+
+/* ====== CONTRACT ====== */
+function generateContract() {
+  const client = document.getElementById('ct-client').value.trim();
+  const clientAddr = document.getElementById('ct-client-addr').value.trim();
+  const service = document.getElementById('ct-service').value;
+  const duration = document.getElementById('ct-duration').value;
+  const value = document.getElementById('ct-value').value;
+  const payment = document.getElementById('ct-payment').value;
+  const terms = document.getElementById('ct-terms').value;
+  
+  if (!client) { toast('اكتب اسم العميل أولاً', true); return; }
+  
+  const today = new Date().toLocaleDateString('ar-EG');
+  const endDate = new Date(Date.now() + duration * 24 * 60 * 60 * 1000).toLocaleDateString('ar-EG');
+  
+  const out = `عقد خدمات إعلانية وتسويقية
+رقم العقد: AG-${Date.now().toString().slice(-6)}
+التاريخ: ${today}
+
+الطرف الأول (الوكالة):
+${agency.name || '[اسم الوكالة]'}
+الترخيص: ${agency.license || '[رقم الترخيص]'}
+العنوان: ${agency.address || '[العنوان]'}
+الهاتف: ${agency.phone || '[الهاتف]'}
+البريد: ${agency.email || '[البريد]'}
+السجل الضريبي: ${agency.tax || '[السجل الضريبي]'}
+
+الطرف الثاني (العميل):
+${client}
+العنوان: ${clientAddr || '[عنوان العميل]'}
+
+نوع الخدمة: ${service}
+مدة العقد: ${duration} يوم (من ${today} إلى ${endDate})
+قيمة العقد: ${Number(value).toLocaleString()} جنيه مصري
+طريقة الدفع: ${payment}
+
+البنود والشروط:
+${terms}
+
+التوقيع:
+الطرف الأول (الوكالة): _________________    الطرف الثاني (العميل): _________________
+التاريخ: ${today}                              التاريخ: ${today}
+الختم:                                            الختم:`;
+  
+  document.getElementById('contract-output').innerText = out;
+  toast('تم توليد العقد — اضغط نسخ أو طباعة ✅');
+}
+
+function saveContract() {
+  const client = document.getElementById('ct-client').value.trim();
+  if (!client) { toast('اكتب اسم العميل أولاً', true); return; }
+  
+  const contract = {
+    id: 'CT-' + Date.now(),
+    client,
+    clientAddr: document.getElementById('ct-client-addr').value.trim(),
+    service: document.getElementById('ct-service').value,
+    duration: document.getElementById('ct-duration').value,
+    value: document.getElementById('ct-value').value,
+    payment: document.getElementById('ct-payment').value,
+    terms: document.getElementById('ct-terms').value,
+    createdAt: Date.now(),
+    agency: { ...agency }
+  };
+  contracts.unshift(contract);
+  localStorage.setItem('ks9_contracts', JSON.stringify(contracts));
+  toast('تم حفظ العقد في السجلات ✅');
+}
+
+function printContract() {
+  generateContract();
+  window.print();
+}
+
+/* ====== INVOICE ====== */
+function generateInvoice() {
+  const client = document.getElementById('inv-client').value.trim();
+  const number = document.getElementById('inv-number').value.trim() || 'INV-' + Date.now().toString().slice(-6);
+  const date = document.getElementById('inv-date').value || new Date().toISOString().slice(0, 10);
+  const desc = document.getElementById('inv-desc').value.trim();
+  const qty = parseFloat(document.getElementById('inv-qty').value) || 1;
+  const price = parseFloat(document.getElementById('inv-price').value) || 0;
+  const tax = parseFloat(document.getElementById('inv-tax').value) || 0;
+  const disc = parseFloat(document.getElementById('inv-disc').value) || 0;
+  
+  if (!client || !desc) { toast('اكتب اسم العميل والوصف أولاً', true); return; }
+  
+  const subtotal = qty * price - disc;
+  const taxAmt = subtotal * tax / 100;
+  const total = subtotal + taxAmt;
+  
+  document.getElementById('inv-subtotal').innerText = subtotal.toLocaleString() + ' ج';
+  document.getElementById('inv-total').innerText = total.toLocaleString() + ' ج';
+  
+  const today = new Date().toLocaleDateString('ar-EG');
+  
+  const out = `فاتورة ضريبية مبسطة
+رقم الفاتورة: ${number}
+التاريخ: ${date}
+
+من: ${agency.name || '[اسم الوكالة]'}
+الترخيص: ${agency.license || '[رقم الترخيص]'}
+العنوان: ${agency.address || '[العنوان]'}
+الهاتف: ${agency.phone || '[الهاتف]'}
+السجل الضريبي: ${agency.tax || '[السجل الضريبي]'}
+
+إلى: ${client}
+
+----------------------------------------
+الوصف                    الكمية    السعر    المجموع
+${desc}                      ${qty}       ${Number(price).toLocaleString()}     ${Number(qty * price).toLocaleString()}
+----------------------------------------
+المجموع الفرعي:                        ${Number(qty * price - disc).toLocaleString()} ج
+الخصم:                                 ${Number(disc).toLocaleString()} ج
+الصافي قبل الضريبة:                   ${Number(subtotal).toLocaleString()} ج
+الضريبة (${tax}%):                        ${Number(taxAmt).toLocaleString()} ج
+----------------------------------------
+الإجمالي المستحق:                      ${Number(total).toLocaleString()} ج
+----------------------------------------
+
+طريقة الدفع: نقداً / تحويل بنكي / فودافون كاش
+رقم الحساب: [رقم الحساب البنكي]
+اسم البنك: [اسم البنك]
+
+شكراً لتعامل مع ${agency.name || 'الوكالة'}
+`;
+  
+  document.getElementById('invoice-output').innerText = out;
+  toast('تم توليد الفاتورة — اضغط نسخ أو طباعة ✅');
+}
+
+function saveInvoice() {
+  const client = document.getElementById('inv-client').value.trim();
+  if (!client) { toast('اكتب اسم العميل أولاً', true); return; }
+  
+  const invoice = {
+    id: 'INV-' + Date.now(),
+    number: document.getElementById('inv-number').value.trim(),
+    client,
+    date: document.getElementById('inv-date').value,
+    desc: document.getElementById('inv-desc').value.trim(),
+    qty: document.getElementById('inv-qty').value,
+    price: document.getElementById('inv-price').value,
+    tax: document.getElementById('inv-tax').value,
+    disc: document.getElementById('inv-disc').value,
+    createdAt: Date.now(),
+    agency: { ...agency }
+  };
+  invoices.unshift(invoice);
+  localStorage.setItem('ks9_invoices', JSON.stringify(invoices));
+  toast('تم حفظ الفاتورة في السجلات ✅');
+}
+
+function printInvoice() {
+  generateInvoice();
+  window.print();
+}
+
+/* ====== REPORT ====== */
+function generateReport() {
+  const client = document.getElementById('rpt-client').value;
+  const month = document.getElementById('rpt-month').value;
+  
+  if (!client) { toast('اختر العميل أولاً', true); return; }
+  
+  const clientData = crmClients.find(c => c.name === client);
+  const monthStart = month ? new Date(month + '-01') : new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+  const monthEnd = new Date(monthStart); monthEnd.setMonth(monthEnd.getMonth() + 1);
+  
+  const clientsThisMonth = crmClients.filter(c => 
+    c.createdAt >= monthStart.getTime() && c.createdAt < monthEnd.getTime()
+  );
+  const soldThisMonth = clientsThisMonth.filter(c => c.status === 'تم البيع').length;
+  const interestedThisMonth = clientsThisMonth.filter(c => c.status === 'مهتم').length;
+  
+  const out = `تقرير أداء شهري — ${client}
+الشهر: ${month || new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long' })}
+تاريخ التقرير: ${new Date().toLocaleDateString('ar-EG')}
+
+الوكالة: ${agency.name || '[اسم الوكالة]'}
+الترخيص: ${agency.license || '[رقم الترخيص]'}
+
+ملخص العميل:
+• الاسم: ${client}
+• الحالة الحالية: ${clientData ? clientData.status : 'غير معروف'}
+• مهتم بـ: ${clientData ? clientData.note : 'غير محدد'}
+
+أداء الشهر:
+• إجمالي العملاء الجدد: ${clientsThisMonth.length}
+• عمليات البيع الناجحة: ${soldThisMonth}
+• العملاء المهتمين: ${interestedThisMonth}
+• معدل التحويل: ${clientsThisMonth.length > 0 ? Math.round(soldThisMonth / clientsThisMonth.length * 100) : 0}%
+
+ملاحظات وتوصيات:
+1. ${soldThisMonth > 0 ? 'الأداء جيد، استمر في نفس الاستراتيجية.' : 'يحتاج تحسين في متابعة العملاء المهتمين.'}
+2. يُنصح بزيادة نقاط التواصل مع العملاء في مرحلة "مهتم".
+3. مراجعة إعلانات الشهر القادم لتحسين CPA.
+
+توقيع الوكالة: _________________
+التاريخ: ${new Date().toLocaleDateString('ar-EG')}
+`;
+  
+  document.getElementById('report-output').innerText = out;
+  toast('تم توليد التقرير — اضغط نسخ أو طباعة ✅');
+}
+
+function saveReport() {
+  const client = document.getElementById('rpt-client').value;
+  if (!client) { toast('اختر العميل أولاً', true); return; }
+  
+  const report = {
+    id: 'RPT-' + Date.now(),
+    client,
+    month: document.getElementById('rpt-month').value,
+    content: document.getElementById('report-output').innerText,
+    createdAt: Date.now()
+  };
+  reports.unshift(report);
+  localStorage.setItem('ks9_reports', JSON.stringify(reports));
+  toast('تم حفظ التقرير في السجلات ✅');
+}
+
+function printReport() {
+  generateReport();
+  window.print();
+}
+
+/* ====== QUOTATION ====== */
+function generateQuotation() {
+  const client = document.getElementById('qt-client').value.trim();
+  const number = document.getElementById('qt-number').value.trim() || 'QT-' + Date.now().toString().slice(-6);
+  const service = document.getElementById('qt-service').value.trim();
+  const duration = document.getElementById('qt-duration').value.trim();
+  const price = document.getElementById('qt-price').value;
+  
+  if (!client || !service) { toast('اكتب اسم العميل والخدمة أولاً', true); return; }
+  
+  const out = `عرض أسعار (Quotation)
+رقم العرض: ${number}
+التاريخ: ${new Date().toLocaleDateString('ar-EG')}
+
+من: ${agency.name || '[اسم الوكالة]'}
+الترخيص: ${agency.license || '[رقم الترخيص]'}
+الهاتف: ${agency.phone || '[الهاتف]'}
+
+إلى: ${client}
+
+تفاصيل العرض:
+• الخدمة: ${service}
+• المدة: ${duration}
+• السعر الإجمالي: ${Number(price).toLocaleString()} جنيه مصري
+
+الشروط:
+1. السعر يشمل جميع الخدمات المذكورة أعلاه.
+2. الدفع: 50% عند التوقيع، 50% منتصف المدة.
+3. العرض ساري لمدة 15 يوماً من تاريخه.
+4. أي خدمات إضافية تُحسب بشكل منفصل.
+
+نحن في ${agency.name || 'الوكالة'} نتطلع للعمل معكم.
+
+للتواصل: ${agency.phone || '[الهاتف]'} | ${agency.email || '[البريد]'}
+`;
+  
+  document.getElementById('quotation-output').innerText = out;
+  toast('تم توليد عرض الأسعار — اضغط نسخ أو طباعة ✅');
+}
+
+function saveQuotation() {
+  const client = document.getElementById('qt-client').value.trim();
+  if (!client) { toast('اكتب اسم العميل أولاً', true); return; }
+  
+  const qt = {
+    id: 'QT-' + Date.now(),
+    number: document.getElementById('qt-number').value.trim(),
+    client,
+    service: document.getElementById('qt-service').value.trim(),
+    duration: document.getElementById('qt-duration').value.trim(),
+    price: document.getElementById('qt-price').value,
+    createdAt: Date.now()
+  };
+  quotations.unshift(qt);
+  localStorage.setItem('ks9_quotations', JSON.stringify(quotations));
+  toast('تم حفظ عرض الأسعار في السجلات ✅');
+}
+
+function printQuotation() {
+  generateQuotation();
+  window.print();
+}
+
+/* ====== INIT ====== */
+window.onload = function() {
+  loadState();
+  renderReplyCats();
+  renderReplies();
+  calcROAS();
+  calcUnit();
+  calcAff();
+  renderTasks();
+  renderCrm();
+  renderPlatforms();
+  renderDashboard();
+  renderAgencyClients();
+  populateClientSelect();
+};
+</script>
+</body>
+</html>
